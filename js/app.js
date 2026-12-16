@@ -482,7 +482,7 @@ function initScrollAnimations() {
     opacity: 1,
     stagger: 0.08,
     ease: "none",
-    scrollTrigger: { trigger: "#manifesto", start: "top 85%", end: "bottom 55%", scrub: true },
+    scrollTrigger: { trigger: "#manifesto", start: "top 88%", end: "bottom 68%", scrub: true },
   });
 
   // Subtle architectural expanding unmask (B) on Material Plates
