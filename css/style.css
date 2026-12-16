@@ -2017,7 +2017,7 @@ body.curator-active [data-editable] {
   border-radius: 50%;
 }
 
-.big-idea-k { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; color: var(--gold); margin-bottom: 10px; }
+.big-idea-k { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; color: #f6cf4a; margin-bottom: 10px; }
 .big-idea p { position: relative; z-index: 1; font-family: var(--font-display); font-weight: 600; font-size: clamp(1rem, 1.35vw, 1.18rem); line-height: 1.4; }
 
 .camp-body {
@@ -2420,7 +2420,7 @@ body.curator-active [data-editable] {
    ========================================================= */
 .gallery-room--line {
   background:
-    linear-gradient(180deg, rgba(36, 23, 27, 0.5) 0%, rgba(36, 23, 27, 0.1) 45%, rgba(36, 23, 27, 0.4) 100%),
+    linear-gradient(180deg, rgba(36, 23, 27, 0.72) 0%, rgba(36, 23, 27, 0.25) 40%, rgba(36, 23, 27, 0.4) 100%),
     url("../media/clothesline-sea.jpg") center / cover;
   color: #fbf6ec;
 }
