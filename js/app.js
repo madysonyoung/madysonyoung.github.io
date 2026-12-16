@@ -565,7 +565,7 @@ function initScroll() {
   gsap.from(".about .hero-left > *:not(.about-script)", { y: 24, opacity: 0, stagger: 0.08, duration: 0.7, ease: "power3.out", scrollTrigger: { trigger: ".about .hero-left", start: "top 80%", once: true } });
 
   // Taste: words light up, plates unmask
-  gsap.to(".manifesto .w", { opacity: 1, stagger: 0.08, ease: "none", scrollTrigger: { trigger: "#manifesto", start: "top 88%", end: "bottom 68%", scrub: true } });
+  gsap.to(".manifesto .w", { opacity: 1, stagger: 0.08, ease: "none", scrollTrigger: { trigger: "#manifesto", start: "top 90%", end: "top 35%", scrub: true } });
   $$(".mat-plate-media").forEach((el, i) =>
     gsap.fromTo(el, { clipPath: "inset(18% 12% 18% 12%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1, delay: i * 0.08, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%", once: true } })
   );
