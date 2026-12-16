@@ -24,7 +24,7 @@
     "headlineLine2": "Young",
     "kicker": "BRAND · SOCIAL · CREATIVE · SAN DIEGO & LA 2027",
     "cover": {
-      "src": "media/cover-y2k.jpg",
+      "src": "media/pasted/closet-fur-red.jpg",
       "type": "image"
     }
   },
@@ -97,7 +97,7 @@
         "Conducted targeted outreach to creators and partners aligned with both brands",
         "Engineered a live interactive RSVP microsite to bring the concept off the slide"
       ],
-      "src": "media/popup-riviera.jpg",
+      "src": "media/pasted/backstage-polaroids.jpg",
       "type": "image",
       "liveMicrosite": "edikted-tinder-popup.html",
       "liveMicrositeLabel": "OPEN LIVE MICROSITE",
@@ -172,7 +172,7 @@
         "Built for creator merch drops, beauty and fashion identities, and visual direction",
         "Replace this frame anytime with your own lookbooks, slides, or Pinterest boards"
       ],
-      "src": "media/brand-studio.jpg",
+      "src": "media/pasted/shoe-boxes.jpg",
       "type": "image",
       "liveMicrosite": "",
       "liveMicrositeLabel": "",
@@ -196,13 +196,27 @@
         "Fast concept-to-live-page execution without waiting weeks on engineering",
         "Swap in screenshots or live links as you publish new creator and brand pages"
       ],
-      "src": "media/terrace-workspace.jpg",
+      "src": "media/pasted/paris-cafe.jpg",
       "type": "image",
       "liveMicrosite": "",
       "liveMicrositeLabel": "",
       "caption": "[ LAUNCH PAGES · CURATE ]"
     }
   ],
+  "editorial": {
+    "wall": {
+      "label": "[ STUDIO CASTING WALL · 01 ]",
+      "caption": "Deconstructed lookbook direction, model references & visual moodboarding",
+      "src": "media/pasted/editorial-model-wall.jpg",
+      "type": "image"
+    },
+    "magazine": {
+      "label": "[ PRINTED PORTFOLIO · ISSUE 01 ]",
+      "caption": "Editorial spreads, typography systems & tactile launch decks",
+      "src": "media/pasted/editorial-magazine.jpg",
+      "type": "image"
+    }
+  },
   "reels": [
     {
       "id": "reel-1",
@@ -223,7 +237,7 @@
       "title": "TikTok & Reels Pacing Cut",
       "subtitle": "Upload your short-form edit showing hooks, rhythm, and typography",
       "tools": "TikTok · Instagram · Adobe Illustrator",
-      "src": "media/portrait-y2k.jpg",
+      "src": "media/pasted/zebra-turquoise.jpg",
       "type": "image"
     },
     {
@@ -234,7 +248,7 @@
       "title": "Launch & Visual Concept Reel",
       "subtitle": "High-impact teaser cut for creator drops, podcasts, or brand launches",
       "tools": "Canva · Illustrator · AI Visuals",
-      "src": "media/popup-riviera.jpg",
+      "src": "media/pasted/dresses-window.jpg",
       "type": "image"
     }
   ],
@@ -435,115 +449,208 @@
     "statement": "Building visual worlds, brand identities, and cultural momentum for creators, influencers, and modern founders.",
     "subcopy": "Creative projects, design help, social positioning, social media management, short-form editing, and live launch pages. Based in San Diego and Los Angeles starting January 2027.",
     "focal": {
-      "label": "PLATE 00 · YOU",
-      "caption": "Swap in a photo of you",
-      "src": "media/portrait-y2k.jpg",
+      "label": "EURO VINTAGE LACE · YOU",
+      "caption": "Swap in a photo of you in Curator Mode",
+      "src": "media/pasted/filet-lace-door.jpg",
       "type": "image"
     },
     "swatch": {
-      "label": "MOOD · 01",
-      "caption": "Vintage slips in the window",
-      "src": "media/dresses-window.jpg",
+      "label": "SUNLIT SEA · 01",
+      "caption": "Golden-hour sparkle on the water",
+      "src": "media/pasted/sparkling-sea.jpg",
       "type": "image"
     },
     "third": {
-      "label": "MOOD · 02",
-      "caption": "The shoe lineup",
-      "src": "media/shoe-lineup.jpg",
+      "label": "BEACH LACE · 02",
+      "caption": "Chiffon drifting in sunlit waves",
+      "src": "media/pasted/chiffon-sea.jpg",
       "type": "image"
     }
   },
   "campaigns": [
     {
-      "id": "rhode",
+      "id": "rhode-holiday",
       "brand": "Rhode",
       "handle": "@rhode",
-      "accent": "coral",
-      "campaignName": "Glazed in the Med",
-      "tagline": "A Euro-summer glaze, brought home to the California coast.",
-      "brief": "Launch a limited summer lip shade to Gen Z and millennial beauty fans and own the Euro-summer glow moment.",
-      "bigIdea": "Glazed Hour: every day at golden hour, creators post their glaze in the last light of the day. One look, one sunset, one shade.",
-      "audience": "18 to 30 beauty lovers who save GRWMs, plan summer trips, and buy what their favorite creators actually reapply.",
+      "accent": "cherry",
+      "campaignName": "12 Days of Glaze",
+      "tagline": "A collectible holiday advent calendar built for daily December unboxing rituals.",
+      "brief": "Win the Christmas gifting rush with a limited-edition 12-drawer holiday advent calendar that drives daily organic TikTok unboxings, gift-guide saves, and waitlist sellout.",
+      "bigIdea": "12 Days of Glaze: twelve velvet-lined drawers holding mini peptide glazes, holiday peppermint and spiced-cherry shades, silver bag charms, and gift cards so creators unbox Days 1 through 12 together every morning in December.",
+      "audience": "18 to 30 beauty shoppers building Christmas wishlists, saving advent-calendar unboxings, and picking up viral stocking stuffers for friends.",
       "creators": [
-        "Clean-girl beauty creators",
-        "Euro-summer travel creators",
-        "SoCal lifestyle micro-creators",
-        "Licensed aestheticians"
+        "Beauty advent-unboxing creators",
+        "Holiday GRWM creators",
+        "Cozy winter aesthetic micro-creators",
+        "Gift-guide & lifestyle editors"
       ],
-      "launch": "A Glaze Kiosk on a Malibu pier at sunset: free touch-ups, a lace-draped photo moment, and a golden-hour content hour for invited creators.",
+      "launch": "The Glaze Gift Shop holiday pop-up in West Hollywood and SoHo: ribbon-wrapped advent boxes, spiced-cherry mocktails, a vintage red-velvet photo booth, and an early Day-01 creator unboxing dinner.",
       "kpis": [
-        "#GlazedHour posts in launch week",
-        "Saves and shares per creator post",
-        "Sell-through of the limited shade",
-        "Kiosk visitors and email sign-ups"
+        "#12DaysOfGlaze daily unboxing views (Days 1 to 12)",
+        "Advent calendar waitlist-to-sellout speed",
+        "Holiday gift-guide saves and shares",
+        "Pop-up foot traffic and SMS drop sign-ups"
       ],
       "tiktoks": [
         {
-          "hook": "POV: it's 7:42pm in Positano and your lips are doing the most",
-          "shot": "Golden-hour selfie cam, slow reapply, sunset in the reflection",
-          "format": "7s loop · trending audio"
+          "hook": "Opening Day 1 of the Rhode Holiday Advent Calendar until Christmas",
+          "shot": "Overhead ASMR ribbon untie, velvet drawer slide, instant peppermint-glaze try-on",
+          "format": "12-part daily series · ASMR"
         },
         {
-          "hook": "I only packed one lip product for 10 days in Europe",
-          "shot": "Packing ASMR, then an outfit-by-outfit reapply montage",
-          "format": "Carousel + 20s Reel"
+          "hook": "POV: your Secret Santa actually understood the assignment",
+          "shot": "Candlelight unboxing reveal with handwritten gift tag and holiday party look",
+          "format": "10s loop · festive audio"
         },
         {
-          "hook": "Rating my glaze at every golden hour this week",
-          "shot": "Daily 3s clips stitched into a sunset scorecard",
-          "format": "5-part series"
+          "hook": "Ranking every single shade inside the 12 Days of Glaze box",
+          "shot": "Fast lip-swatch recap from sugar frost to deep cherry velvet",
+          "format": "20s recap · high-save format"
         }
       ],
       "feed": [
         {
           "id": "rh-1",
           "type": "image",
-          "src": "media/rhode-lip.jpg"
+          "src": "media/pasted/closet-fur-red.jpg"
         },
         {
           "id": "rh-2",
           "type": "text",
           "style": "cream",
-          "text": "glazed hour"
+          "text": "12 days of glaze"
         },
         {
           "id": "rh-3",
           "type": "image",
-          "src": "media/rhode-glow.jpg"
+          "src": "media/rhode-lip.jpg"
         },
         {
           "id": "rh-4",
           "type": "text",
-          "style": "coral",
-          "text": "7:42 PM"
+          "style": "cherry",
+          "text": "DAY 01 · UNWRAP"
         },
         {
           "id": "rh-5",
           "type": "image",
-          "src": "media/pink-plaster.jpg"
+          "src": "media/pasted/shoe-boxes.jpg"
         },
         {
           "id": "rh-6",
           "type": "text",
-          "style": "lace",
-          "text": "one shade, every sunset"
+          "style": "satin",
+          "text": "sugar frost & cherry"
         },
         {
           "id": "rh-7",
           "type": "text",
-          "style": "satin",
-          "text": "limited summer shade"
+          "style": "leopard",
+          "text": "HOLIDAY EDITION"
         },
         {
           "id": "rh-8",
           "type": "image",
-          "src": "media/bubbles-sea.jpg"
+          "src": "media/pasted/backstage-polaroids.jpg"
         },
         {
           "id": "rh-9",
           "type": "text",
+          "style": "cobalt",
+          "text": "WEST HOLLYWOOD · DEC"
+        }
+      ]
+    },
+    {
+      "id": "winter-collab",
+      "brand": "Chamberlain × SKIMS",
+      "handle": "@chamberlaincoffee",
+      "accent": "winter",
+      "campaignName": "The Cozy Club",
+      "tagline": "A winter loungewear and peppermint-espresso collab built for December mornings and ski trips.",
+      "brief": "Create a cross-brand holiday collaboration between two Gen Z favorites that turns winter coffee runs, holiday pajama nights, and ski-trip packing into a sell-out seasonal drop.",
+      "bigIdea": "The Cozy Club Holiday Trunk: a limited winter gift box pairing a fleece lounge set with spiced-vanilla espresso tins, a striped ceramic mug, and a 7-day December morning playlist seeded to creators hosting pajama nights.",
+      "audience": "18 to 30 coffee-ritual and loungewear fans shopping aesthetic holiday gifts, après-ski outfits, and cozy December routines.",
+      "creators": [
+        "Morning-routine vloggers",
+        "Après-ski & Aspen travel creators",
+        "Holiday hosting & tablescape creators",
+        "College gift-haul creators"
+      ],
+      "launch": "The Cozy Club Winter Chalet pop-up in Aspen and on Melrose: an iced-peppermint latte window, custom ribbon gift wrapping, vintage fur photo corners, and a creator holiday pajama brunch.",
+      "kpis": [
+        "Co-branded winter trunk sell-through in 48 hours",
+        "Creator holiday unboxing reach and saves",
+        "Cross-brand email and SMS list growth",
+        "Aspen and Melrose pop-up café foot traffic"
+      ],
+      "tiktoks": [
+        {
+          "hook": "Come with me to the Cozy Club winter collab pop-up",
+          "shot": "Winter coat + loungewear fit check, steaming peppermint espresso pour, chalet details",
+          "format": "18s vlog · cozy audio"
+        },
+        {
+          "hook": "Hosting a December pajama night for my friends",
+          "shot": "Polaroid snaps, holiday mugs, espresso martinis, matching winter sets",
+          "format": "22s hosting montage"
+        },
+        {
+          "hook": "What's inside the limited-edition Holiday Collab Trunk",
+          "shot": "Tissue-paper unboxing on a vintage rug straight into a cozy morning try-on",
+          "format": "15s unboxing · high saves"
+        }
+      ],
+      "feed": [
+        {
+          "id": "cc-1",
+          "type": "image",
+          "src": "media/pasted/editorial-magazine.jpg"
+        },
+        {
+          "id": "cc-2",
+          "type": "text",
+          "style": "cherry",
+          "text": "THE COZY CLUB"
+        },
+        {
+          "id": "cc-3",
+          "type": "image",
+          "src": "media/pasted/paris-cafe.jpg"
+        },
+        {
+          "id": "cc-4",
+          "type": "text",
+          "style": "cream",
+          "text": "winter collab"
+        },
+        {
+          "id": "cc-5",
+          "type": "image",
+          "src": "media/pasted/zebra-turquoise.jpg"
+        },
+        {
+          "id": "cc-6",
+          "type": "text",
+          "style": "lace",
+          "text": "ASPEN · MELROSE"
+        },
+        {
+          "id": "cc-7",
+          "type": "text",
           "style": "zebra",
-          "text": "MALIBU PIER · SUNSET"
+          "text": "HOLIDAY TRUNK"
+        },
+        {
+          "id": "cc-8",
+          "type": "image",
+          "src": "media/pasted/editorial-model-wall.jpg"
+        },
+        {
+          "id": "cc-9",
+          "type": "text",
+          "style": "satin",
+          "text": "limited december drop"
         }
       ]
     },
@@ -554,9 +661,9 @@
       "accent": "turquoise",
       "campaignName": "Mamma Mia Summer",
       "tagline": "A swim drop shot like a postcard from a Greek island.",
-      "brief": "Introduce a cobalt-and-lace summer collection and grow a Euro-summer creator community around it.",
-      "bigIdea": "Postcards from the Island: every order ships with a vintage postcard, and creators film the postcard-to-real-life transition.",
-      "audience": "18 to 28 swim shoppers planning a big summer trip, inspired by travel TikTok and vintage film.",
+      "brief": "Introduce a Euro vintage beach-lace swim collection and grow a coastal creator community around sunlit film storytelling.",
+      "bigIdea": "Postcards from the Island: every order ships with a vintage postcard, and creators film the postcard-to-real-life transition on the water.",
+      "audience": "18 to 28 swim shoppers planning a warm-weather getaway, inspired by travel TikTok and vintage 35mm film.",
       "creators": [
         "Travel and swim creators",
         "Vintage fashion stylists",
@@ -566,7 +673,7 @@
       "launch": "A creator trip to a whitewashed Greek villa set, plus a Postcard Shop pop-up in Venice Beach where shoppers mail a real postcard.",
       "kpis": [
         "Content pieces from the creator trip",
-        "Engagement rate vs. the last summer drop",
+        "Engagement rate vs. the last swim drop",
         "Postcard Shop foot traffic",
         "Collection sell-through in 30 days"
       ],
@@ -582,8 +689,8 @@
           "format": "Photo dump + 15s Reel"
         },
         {
-          "hook": "Packing for Mykonos with only cobalt and white",
-          "shot": "Overhead packing, color-coded, lace sarong reveal",
+          "hook": "Packing for Mykonos with only turquoise, cream, and vintage lace",
+          "shot": "Overhead packing, color-coded, filet-lace coverup reveal",
           "format": "Packing ASMR"
         }
       ],
@@ -597,7 +704,7 @@
         {
           "id": "fr-2",
           "type": "image",
-          "src": "media/frankies-steps.jpg"
+          "src": "media/pasted/euro-beach-umbrellas.jpg"
         },
         {
           "id": "fr-3",
@@ -608,23 +715,23 @@
         {
           "id": "fr-4",
           "type": "image",
-          "src": "media/frankies-flat.jpg"
+          "src": "media/pasted/chiffon-sea.jpg"
         },
         {
           "id": "fr-5",
           "type": "text",
           "style": "lace",
-          "text": "cobalt & lace"
+          "text": "sea & vintage lace"
         },
         {
           "id": "fr-6",
           "type": "image",
-          "src": "media/sea-sparkle.jpg"
+          "src": "media/pasted/sparkling-sea.jpg"
         },
         {
           "id": "fr-7",
           "type": "image",
-          "src": "media/lampshades.jpg"
+          "src": "media/pasted/greek-lampshades.jpg"
         },
         {
           "id": "fr-8",
@@ -635,7 +742,7 @@
         {
           "id": "fr-9",
           "type": "image",
-          "src": "media/clothesline-sea.jpg"
+          "src": "media/pasted/greek-clothesline.jpg"
         }
       ]
     },
@@ -643,10 +750,10 @@
       "id": "levis",
       "brand": "Levi's",
       "handle": "@levis",
-      "accent": "velvet",
+      "accent": "coral",
       "campaignName": "Worn In, Passed Down",
       "tagline": "Vintage denim and the stories that come with it.",
-      "brief": "Make vintage-inspired denim feel personal to Gen Z thrifters and grow in-store repair and tailoring.",
+      "brief": "Make vintage-inspired denim feel personal to Gen Z thrifters and grow in-store repair, gifting, and tailoring.",
       "bigIdea": "Every pair has a past: creators trade jeans with a parent or grandparent, restyle them, and tell the story of who wore them first.",
       "audience": "18 to 30 thrifters and vintage lovers who care about quality, sustainability, and style that lasts.",
       "creators": [
@@ -655,7 +762,7 @@
         "Sustainable fashion voices",
         "Local tailors and makers"
       ],
-      "launch": "The Repair Room pop-up in LA: free tailoring, patching, and embroidery, with a wall of handwritten denim stories.",
+      "launch": "The Repair Room pop-up in LA: free tailoring, patching, monogram gift stitching, and a wall of handwritten denim stories.",
       "kpis": [
         "Story submissions and UGC posts",
         "Repair Room appointments",
@@ -669,8 +776,8 @@
           "format": "Storytime · 30s"
         },
         {
-          "hook": "3 ways to wear the same vintage pair this week",
-          "shot": "Outfit changes on the beat, Euro summer to night out",
+          "hook": "3 ways to wear the same vintage pair from holiday dinner to coffee run",
+          "shot": "Outfit changes on the beat, cozy fur coat to crisp tee",
           "format": "Styling Reel"
         },
         {
@@ -694,7 +801,7 @@
         {
           "id": "lv-3",
           "type": "image",
-          "src": "media/levis-sea.jpg"
+          "src": "media/pasted/dresses-window.jpg"
         },
         {
           "id": "lv-4",
@@ -711,7 +818,7 @@
         {
           "id": "lv-6",
           "type": "image",
-          "src": "media/shoe-boxes.jpg"
+          "src": "media/pasted/slip-rack-heels.jpg"
         },
         {
           "id": "lv-7",
@@ -722,106 +829,13 @@
         {
           "id": "lv-8",
           "type": "image",
-          "src": "media/levis-plaster.jpg"
+          "src": "media/pasted/shoe-boxes.jpg"
         },
         {
           "id": "lv-9",
           "type": "text",
           "style": "cherry",
           "text": "since 1998"
-        }
-      ]
-    },
-    {
-      "id": "poppi",
-      "brand": "Poppi",
-      "handle": "@drinkpoppi",
-      "accent": "tomato",
-      "campaignName": "Picnic Club",
-      "tagline": "Soda, sunshine, and a seat at the table.",
-      "brief": "Grow summer awareness with Gen Z by making Poppi the default drink of beach picnics and hangouts.",
-      "bigIdea": "Poppi Picnic Club: a summer series of beach picnics where every flavor gets its own color, playlist, and table setting.",
-      "audience": "18 to 28 social planners who love hosting, picnics, and colorful content.",
-      "creators": [
-        "Hosting and tablescape creators",
-        "SoCal beach lifestyle creators",
-        "Food and recipe creators",
-        "College ambassadors"
-      ],
-      "launch": "Weekly Picnic Club pop-ups on San Diego and Santa Monica beaches with lace-and-gingham setups and a flavor-matching photo booth.",
-      "kpis": [
-        "Picnic Club RSVPs and attendance",
-        "UGC posts using the picnic setups",
-        "Follower growth during the series",
-        "Retail sales lift near pop-up beaches"
-      ],
-      "tiktoks": [
-        {
-          "hook": "Setting up the most aesthetic beach picnic for my friends",
-          "shot": "Time-lapse setup, lace and gingham, friends arriving",
-          "format": "Time-lapse · 20s"
-        },
-        {
-          "hook": "Matching my whole picnic to my soda flavor",
-          "shot": "Color-coded snacks and decor for each flavor",
-          "format": "Series"
-        },
-        {
-          "hook": "Rating every Picnic Club flavor at golden hour",
-          "shot": "Taste test with a sunset scorecard",
-          "format": "Rating video"
-        }
-      ],
-      "feed": [
-        {
-          "id": "pp-1",
-          "type": "image",
-          "src": "media/poppi-picnic.jpg"
-        },
-        {
-          "id": "pp-2",
-          "type": "text",
-          "style": "coral",
-          "text": "picnic club"
-        },
-        {
-          "id": "pp-3",
-          "type": "image",
-          "src": "media/poppi-pour.jpg"
-        },
-        {
-          "id": "pp-4",
-          "type": "text",
-          "style": "cream",
-          "text": "pull up a blanket"
-        },
-        {
-          "id": "pp-5",
-          "type": "text",
-          "style": "cobalt",
-          "text": "SANTA MONICA · SAT 4PM"
-        },
-        {
-          "id": "pp-6",
-          "type": "image",
-          "src": "media/cafe-table.jpg"
-        },
-        {
-          "id": "pp-7",
-          "type": "text",
-          "style": "lace",
-          "text": "lace & gingham"
-        },
-        {
-          "id": "pp-8",
-          "type": "image",
-          "src": "media/zebra-anthurium.jpg"
-        },
-        {
-          "id": "pp-9",
-          "type": "text",
-          "style": "satin",
-          "text": "see you at golden hour"
         }
       ]
     }
@@ -855,67 +869,67 @@
     "Bon Bon"
   ],
   "socialIdeas": {
-    "calendarBrand": "Summer Fridays",
+    "calendarBrand": "Summer Fridays · Holiday Edition",
     "calendar": [
       {
         "day": "MON",
-        "idea": "Get ready with me: Monday desk-to-dinner glow",
-        "format": "GRWM Reel"
+        "idea": "Advent Calendar Day 01 unboxing: slow ribbon untie and first lip glaze try-on",
+        "format": "Advent Reel"
       },
       {
         "day": "TUE",
-        "idea": "Myth or fact: three lip care questions, answered",
+        "idea": "Holiday Gift Guide by personality: the Cozy Girl, the Jet-Setter, the Hostess",
         "format": "Carousel"
       },
       {
         "day": "WED",
-        "idea": "Creator duet: their routine vs. yours",
-        "format": "Duet"
+        "idea": "Winter Collab teaser: matching holiday mugs and lip balm pocket check",
+        "format": "Teaser TikTok"
       },
       {
         "day": "THU",
-        "idea": "Behind the scenes of a product photoshoot",
+        "idea": "Behind the scenes packing creator holiday PR trunks with handwritten gift notes",
         "format": "BTS TikTok"
       },
       {
         "day": "FRI",
-        "idea": "Weekend bag check: what's packed for the coast",
+        "idea": "Stocking stuffer poll: Peppermint Frost or Spiced Cherry glaze?",
         "format": "Story poll"
       },
       {
         "day": "SAT",
-        "idea": "Community repost: best summer selfies",
-        "format": "UGC Reel"
+        "idea": "Après-ski and winter getaway GRWM: cold-air skin barrier routine",
+        "format": "GRWM Reel"
       },
       {
         "day": "SUN",
-        "idea": "Slow Sunday reset routine",
+        "idea": "Cozy Sunday reset: candlelight, fuzzy socks, and December wishlists",
         "format": "Lo-fi vlog"
       }
     ],
     "hooks": [
-      "POV: you finally found the lip balm you'll actually finish",
-      "Things I'd never pack for a Euro summer again",
-      "I wore only vintage for 7 days, here's what happened",
-      "This is your sign to plan the beach picnic",
-      "3 ways to style one pair of vintage jeans",
-      "Rating every coffee order on my street"
+      "Opening Day 1 of the most unhinged beauty advent calendar of 2026",
+      "Holiday gift guide for the girl who already has everything on Pinterest",
+      "POV: your favorite coffee brand and loungewear brand just dropped a winter collab",
+      "Packing for a December ski trip using only vintage fur and cozy basics",
+      "Things I'd never pack for a Euro summer trip again",
+      "3 ways to restyle one vintage coat from holiday parties to coffee runs"
     ],
     "trends": [
       {
-        "name": "Riviera core",
-        "why": "Euro-summer aesthetics (lace, linen, cobalt, lemons) keep showing up in fashion and beauty feeds.",
-        "use": "Shoot drops in whitewashed, sunlit sets and lean into travel storytelling."
+        "name": "Collectible advent unboxings",
+        "why": "Daily Day 1 to 12 calendar unboxings create built-in 12-day return viewership and drive massive December gift-guide saves.",
+        "use": "Design tactile velvet drawers with one surprise mini or charm per day so creators naturally serialize the whole box."
       },
       {
-        "name": "Lo-fi direct flash",
-        "why": "Unpolished flash photo dumps feel personal and get saved and shared.",
-        "use": "Mix flash photos into polished grids so brands feel human."
+        "name": "Cozy winter brand collabs",
+        "why": "Cross-category drops (coffee + loungewear, beauty + candy, skincare + hospitality) double organic reach during Q4 gifting.",
+        "use": "Pair two everyday ritual products into one giftable trunk with an IRL hot-drink pop-up window."
       },
       {
-        "name": "Founder and creator storytelling",
-        "why": "People follow people. Face-to-camera stories build trust faster than ads.",
-        "use": "Build series around one recurring face and one recurring format."
+        "name": "Editorial print-to-feed aesthetic",
+        "why": "Paper-clipped lookbook walls, vintage lace, and direct-flash photo dumps cut through glossy AI ads and get saved to Pinterest boards.",
+        "use": "Mix tactile magazine spreads and candid 35mm party flashes right into polished brand launch grids."
       }
     ]
   }

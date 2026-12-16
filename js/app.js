@@ -67,7 +67,7 @@ function renderCover() {
   const h = state.data.hero;
   const [first, ...rest] = state.data.intro.name.split(" ");
   $("#introScript").textContent = state.data.intro.script;
-  $("#introName").innerHTML = `${first} <span class="leopard-fill">${rest.join(" ")}</span>`;
+  $("#introName").innerHTML = `${first} <span class="cheetah-fill">${rest.join(" ")}</span>`;
 
   $("#coverMedia").innerHTML = `${mediaTag(h.cover.src, h.cover.type, "Portfolio cover")}${uploadSlot("hero.cover", "Drop your cover photo")}`;
   $("#coverScript").textContent = h.script;
@@ -225,7 +225,14 @@ function renderCampaigns(animate = false) {
 }
 
 function accentHex(a) {
-  return { coral: "#d24c3b", turquoise: "#12909b", velvet: "#7a1216", tomato: "#d93a1e" }[a] || "#d24c3b";
+  return {
+    cherry: "#b0182e",
+    winter: "#165c6b",
+    coral: "#d24c3b",
+    turquoise: "#12909b",
+    velvet: "#7a1216",
+    tomato: "#d93a1e",
+  }[a] || "#b0182e";
 }
 
 function renderDream() {
@@ -298,6 +305,31 @@ function renderSocial() {
       showToast("Hook copied");
     })
   );
+}
+
+function renderEditorial() {
+  const el = $("#editorialDiptych");
+  const ed = state.data.editorial;
+  if (!el || !ed) return;
+  const items = [
+    { key: "editorial.wall", cls: "editorial-plate--wall", data: ed.wall, hint: "Drop a model or studio wall photo" },
+    { key: "editorial.magazine", cls: "editorial-plate--mag", data: ed.magazine, hint: "Drop a print spread or lookbook photo" },
+  ].filter((x) => x.data);
+  el.innerHTML = items
+    .map(
+      (item) => `
+      <figure class="editorial-plate ${item.cls} reveal-up">
+        <div class="editorial-frame" data-cursor="LOOKBOOK">
+          ${mediaTag(item.data.src, item.data.type, item.data.caption)}
+          ${uploadSlot(item.key, item.hint)}
+        </div>
+        <figcaption class="editorial-cap">
+          <span>${item.data.label}</span>
+          <small>${item.data.caption}</small>
+        </figcaption>
+      </figure>`
+    )
+    .join("");
 }
 
 function renderScreening() {
@@ -401,6 +433,7 @@ function renderAll() {
   renderDream();
   renderWork();
   renderSocial();
+  renderEditorial();
   renderScreening();
   renderPractice();
   renderResume();

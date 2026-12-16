@@ -166,6 +166,22 @@ em { font-style: normal; }
   filter: drop-shadow(1px 0 0 var(--title-stroke)) drop-shadow(-1px 0 0 var(--title-stroke)) drop-shadow(0 1px 0 var(--title-stroke)) drop-shadow(0 -1px 0 var(--title-stroke));
 }
 
+.cheetah-fill {
+  display: inline-block;
+  background:
+    linear-gradient(rgba(255, 224, 154, 0.28), rgba(242, 192, 92, 0.18)),
+    url("../media/leopard-texture.jpg") center / 260px auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter:
+    brightness(1.22) contrast(1.12)
+    drop-shadow(1.1px 0 0 var(--cheetah-stroke, var(--title-stroke)))
+    drop-shadow(-1.1px 0 0 var(--cheetah-stroke, var(--title-stroke)))
+    drop-shadow(0 1.1px 0 var(--cheetah-stroke, var(--title-stroke)))
+    drop-shadow(0 -1.1px 0 var(--cheetah-stroke, var(--title-stroke)));
+}
+
 .intro-beam-track {
   width: min(360px, 70%);
   height: 2px;
@@ -1806,7 +1822,7 @@ body.curator-active [data-editable] {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 45%;
+  object-position: center 42%;
   transform-origin: center;
 }
 
@@ -1816,8 +1832,8 @@ body.curator-active [data-editable] {
   z-index: -2;
   pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(30, 4, 8, 0.4) 0%, transparent 18%),
-    linear-gradient(180deg, transparent 48%, var(--bg) 97%);
+    linear-gradient(180deg, rgba(30, 4, 8, 0.45) 0%, transparent 20%),
+    linear-gradient(180deg, transparent 46%, rgba(42, 6, 11, 0.72) 78%, var(--bg) 98%);
 }
 
 .cover .sparkle-field { z-index: -1; }
@@ -1874,6 +1890,7 @@ body.curator-active [data-editable] {
   gap: 16px;
   border-top: 1px solid var(--border);
   padding-top: 14px;
+  padding-right: clamp(0px, 18vw, 220px);
   font-family: var(--font-mono);
   font-size: 10.5px;
   letter-spacing: 0.18em;
@@ -1949,6 +1966,8 @@ body.curator-active [data-editable] {
   padding-top: clamp(30px, 4vw, 48px);
 }
 
+.camp-panel[data-accent="cherry"] { --camp: #b0182e; }
+.camp-panel[data-accent="winter"] { --camp: #165c6b; }
 .camp-panel[data-accent="coral"] { --camp: #d24c3b; }
 .camp-panel[data-accent="turquoise"] { --camp: #12909b; }
 .camp-panel[data-accent="velvet"] { --camp: #7a1216; }
@@ -2334,7 +2353,7 @@ body.curator-active [data-editable] {
   .cover-script { font-size: clamp(2.8rem, 15vw, 4rem); }
   .cover-caps { font-size: 0.95rem; text-align: left; display: flex; gap: 8px; padding-left: 6px; }
   .cover-caps span { display: inline; }
-  .cover-foot { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .cover-foot { flex-direction: column; align-items: flex-start; gap: 8px; padding-right: 0; }
   .camp-tabs { gap: 2px 20px; }
   .strat-row { grid-template-columns: 1fr; gap: 4px; }
   .tt-grid { grid-template-columns: 1fr; max-width: 320px; }
@@ -2420,8 +2439,8 @@ body.curator-active [data-editable] {
    ========================================================= */
 .gallery-room--line {
   background:
-    linear-gradient(180deg, rgba(36, 23, 27, 0.72) 0%, rgba(36, 23, 27, 0.25) 40%, rgba(36, 23, 27, 0.4) 100%),
-    url("../media/clothesline-sea.jpg") center / cover;
+    linear-gradient(180deg, rgba(24, 34, 40, 0.68) 0%, rgba(24, 34, 40, 0.22) 42%, rgba(24, 34, 40, 0.42) 100%),
+    url("../media/pasted/greek-clothesline.jpg") center / cover;
   color: #fbf6ec;
 }
 
@@ -2525,4 +2544,227 @@ body.curator-active [data-editable] {
   .gallery-room--line .plate-media { margin: 8px 8px 0; }
   .ig-wrap { padding-left: 0; }
   .v-cap { display: none; }
+}
+
+/* =========================================================
+   ROOM 01 · EURO VINTAGE BEACH LACE (SUNLIT AIRY ROOM)
+   ========================================================= */
+.room--beach-lace {
+  background: linear-gradient(180deg, #faf6ee 0%, #f4ede0 100%);
+  color: #1f1718;
+  border-bottom-color: rgba(31, 23, 24, 0.13);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.beach-lace-veil {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(24, 162, 176, 0.11) 0%, transparent 45%),
+    radial-gradient(circle at 86% 82%, rgba(246, 207, 74, 0.14) 0%, transparent 48%),
+    url("../media/euro-lace.jpg") right center / 520px;
+  opacity: 0.24;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(255deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.25) 55%, transparent 92%);
+  mask-image: linear-gradient(255deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.25) 55%, transparent 92%);
+}
+
+.room--beach-lace .room-bar { border-bottom-color: rgba(31, 23, 24, 0.14); }
+.room--beach-lace .room-code { color: #0f7b89; }
+.room--beach-lace .room-coord { color: #6c5c55; }
+.room--beach-lace .about-script { color: #0f7b89; }
+.room--beach-lace .hero-statement { color: #1f1718; }
+.room--beach-lace .hero-sub { color: #5b4d48; }
+.room--beach-lace .hero-index { border-top-color: rgba(31, 23, 24, 0.16); }
+.room--beach-lace .idx-k { color: #7a6a62; }
+.room--beach-lace .idx-v { color: #1f1718; }
+
+.room--beach-lace .arch-btn--solid {
+  background: #1f1718;
+  color: #faf6ee;
+  border-color: #1f1718;
+}
+
+.room--beach-lace .arch-btn--solid:hover {
+  background: #0f7b89;
+  color: #ffffff;
+  border-color: #0f7b89;
+}
+
+.room--beach-lace .arch-btn--fuchsia {
+  color: #1f1718;
+  border-color: var(--fuchsia);
+}
+
+.room--beach-lace .arch-btn--fuchsia:hover {
+  background: var(--fuchsia);
+  color: #ffffff;
+}
+
+.room--beach-lace .collage .clip-photo {
+  background: #fffdf8;
+  box-shadow: 0 20px 44px rgba(38, 28, 22, 0.18);
+  border: 1px solid rgba(31, 23, 24, 0.08);
+}
+
+.room--beach-lace .collage .clip-photo .clip-media { background: #e8dfd0; }
+.room--beach-lace .clip { color: #9c958b; filter: drop-shadow(0 2px 3px rgba(31, 23, 24, 0.25)); }
+
+/* =========================================================
+   ROOM 06 · MODERN / MODEL EDITORIAL LOOKBOOK & REELS
+   ========================================================= */
+.room--editorial {
+  background: #eeede9;
+  color: #111113;
+  border-bottom-color: rgba(17, 17, 19, 0.14);
+  --cheetah-stroke: #111113;
+}
+
+.room--editorial .room-bar { border-bottom-color: rgba(17, 17, 19, 0.15); }
+.room--editorial .room-code { color: #111113; }
+.room--editorial .room-coord { color: #5b5a5f; }
+.room--editorial .room-title { color: #111113; }
+.room--editorial .room-title em { color: var(--fuchsia); }
+.room--editorial .room-desc { color: #545358; }
+
+.editorial-masthead {
+  border-bottom: 1px solid rgba(17, 17, 19, 0.18);
+  padding-bottom: clamp(20px, 3vw, 34px);
+  margin-bottom: clamp(28px, 4vw, 44px);
+}
+
+.editorial-mast-meta {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: #5b5a5f;
+  margin-bottom: 12px;
+}
+
+.editorial-mast-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: clamp(2.2rem, 8.2vw, 7.6rem);
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 20px;
+}
+
+.editorial-mast-name .cheetah-fill {
+  background:
+    linear-gradient(rgba(255, 224, 150, 0.16), rgba(235, 175, 72, 0.1)),
+    url("../media/leopard-texture.jpg") center / 340px auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter:
+    brightness(1.32) contrast(1.16)
+    drop-shadow(1.2px 0 0 #111113)
+    drop-shadow(-1.2px 0 0 #111113)
+    drop-shadow(0 1.2px 0 #111113)
+    drop-shadow(0 -1.2px 0 #111113);
+}
+
+.editorial-diptych {
+  display: grid;
+  grid-template-columns: 1.22fr 0.78fr;
+  gap: clamp(18px, 2.8vw, 34px);
+  align-items: start;
+  margin-bottom: clamp(54px, 7vw, 88px);
+}
+
+.editorial-plate {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.editorial-frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(17, 17, 19, 0.24);
+  background: #ffffff;
+  padding: 10px;
+  box-shadow: 0 18px 40px rgba(17, 17, 19, 0.08);
+}
+
+.editorial-plate--wall .editorial-frame { aspect-ratio: 4 / 3; }
+.editorial-plate--mag .editorial-frame { aspect-ratio: 1 / 1; }
+
+.editorial-frame img,
+.editorial-frame video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s var(--ease);
+}
+
+.editorial-plate:hover .editorial-frame img { transform: scale(1.03); }
+
+.editorial-cap {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(17, 17, 19, 0.14);
+}
+
+.editorial-cap span {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: #111113;
+}
+
+.editorial-cap small {
+  font-size: 12.5px;
+  color: #5b5a5f;
+}
+
+.editorial-reels-intro {
+  padding-top: clamp(32px, 4.5vw, 52px);
+  border-top: 1px solid rgba(17, 17, 19, 0.16);
+}
+
+.room--editorial .reel-frame {
+  background: #ffffff;
+  color: #111113;
+  border: 1px solid rgba(17, 17, 19, 0.22);
+}
+
+.room--editorial .reel-head,
+.room--editorial .reel-foot {
+  border-color: rgba(17, 17, 19, 0.12);
+}
+
+.room--editorial .reel-tag,
+.room--editorial .reel-tools { color: #67666c; }
+.room--editorial .reel-sub { color: #4e4d53; }
+.room--editorial .reel-frame[data-accent="turquoise"] .reel-idx { color: #0f7b89; }
+.room--editorial .reel-frame[data-accent="chartreuse"] .reel-idx { color: #111113; }
+.room--editorial .reel-frame[data-accent="fuchsia"] .reel-idx { color: var(--fuchsia); }
+
+@media (max-width: 900px) {
+  .editorial-diptych { grid-template-columns: 1fr; }
+  .editorial-plate--wall .editorial-frame { aspect-ratio: 4 / 3; }
+  .editorial-plate--mag .editorial-frame { aspect-ratio: 1 / 1; }
+}
+
+@media (max-width: 720px) {
+  .editorial-mast-name { font-size: clamp(2.1rem, 11vw, 3.4rem); }
+  .editorial-frame { padding: 6px; }
 }
