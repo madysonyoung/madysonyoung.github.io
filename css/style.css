@@ -156,7 +156,7 @@ em { font-style: normal; }
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  -webkit-text-stroke: 1.5px var(--title-stroke);
+  filter: drop-shadow(1px 0 0 var(--title-stroke)) drop-shadow(-1px 0 0 var(--title-stroke)) drop-shadow(0 1px 0 var(--title-stroke)) drop-shadow(0 -1px 0 var(--title-stroke));
 }
 
 .intro-beam-track {
@@ -449,9 +449,10 @@ body.drawer-open .drawer { transform: translateY(0); pointer-events: auto; }
 .hero {
   position: relative;
   min-height: 100svh;
-  padding: calc(var(--nav-h) + clamp(32px, 5vh, 64px)) 0 clamp(56px, 7vh, 92px);
+  padding: calc(var(--nav-h) + clamp(28px, 4.5vh, 56px)) 0 clamp(56px, 7vh, 92px);
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  justify-content: center;
   overflow: hidden;
   border-bottom: 1px solid var(--border);
   isolation: isolate;
@@ -488,8 +489,10 @@ body.drawer-open .drawer { transform: translateY(0); pointer-events: auto; }
   display: grid;
   grid-template-columns: 1.08fr 0.92fr;
   gap: clamp(32px, 5vw, 72px);
-  align-items: center;
+  align-items: end;
 }
+
+.hero-layout > * { min-width: 0; }
 
 .room-tag {
   display: inline-flex;
@@ -525,12 +528,12 @@ body.drawer-open .drawer { transform: translateY(0); pointer-events: auto; }
 .hero-title-mask {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.05em;
+  padding: 0 3px 0.05em;
 }
 
 .hero-title-l1 {
   display: block;
-  font-size: clamp(3.1rem, 8.2vw, 7.6rem);
+  font-size: clamp(2.3rem, 10.2vw, 9rem);
   color: var(--text);
 }
 
@@ -539,15 +542,16 @@ body.drawer-open .drawer { transform: translateY(0); pointer-events: auto; }
   font-family: var(--font-grotesk);
   font-weight: 800;
   text-transform: uppercase;
-  font-size: clamp(3.5rem, 9.4vw, 8.6rem);
+  font-size: clamp(3rem, 13.2vw, 11.6rem);
   letter-spacing: -0.04em;
+  text-align: right;
   background:
     linear-gradient(rgba(255, 210, 150, 0.12), rgba(255, 210, 150, 0.12)),
     url("../media/leopard-texture.jpg") center / 340px auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  -webkit-text-stroke: 1.5px var(--title-stroke);
+  filter: drop-shadow(1.2px 0 0 var(--title-stroke)) drop-shadow(-1.2px 0 0 var(--title-stroke)) drop-shadow(0 1.2px 0 var(--title-stroke)) drop-shadow(0 -1.2px 0 var(--title-stroke));
 }
 
 .hero-statement {
@@ -977,7 +981,7 @@ body.drawer-open .drawer { transform: translateY(0); pointer-events: auto; }
 
 .plate-media {
   position: relative;
-  min-height: 410px;
+  min-height: min(410px, 50vh);
   overflow: hidden;
   background: var(--bg-3);
   border-right: 1px solid var(--border);
@@ -1736,6 +1740,8 @@ body.curator-active [data-editable] {
   :root { --nav-h: 60px; }
   .brand-sub, .theme-squares, .nav-inquire { display: none; }
   .hero-index { grid-template-columns: 1fr; gap: 10px; }
+  .hero-title-l2 { text-align: left; }
+  .hero .sparkle-field { opacity: 0.45; }
   .hero-diptych { grid-template-columns: 1fr; }
   .hero-swatch { aspect-ratio: 16 / 10; }
   .materials-grid { grid-template-columns: 1fr; }

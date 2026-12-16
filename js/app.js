@@ -584,9 +584,10 @@ function initSparkles() {
   if (reduceMotion) return;
   $$(".sparkle-field").forEach((field) => {
     const count = Number(field.dataset.sparkles || 12);
+    const edges = field.dataset.zone === "edges";
     let html = "";
     for (let i = 0; i < count; i++) {
-      const x = Math.random() * 100;
+      const x = edges ? (i % 3 === 0 ? Math.random() * 6 : 64 + Math.random() * 34) : Math.random() * 100;
       const y = Math.random() * 100;
       const s = 8 + Math.random() * 14;
       const d = 2.4 + Math.random() * 3.2;

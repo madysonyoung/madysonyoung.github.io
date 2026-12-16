@@ -95,24 +95,27 @@
     <section class="hero" id="hero">
       <div class="hero-gridlines" aria-hidden="true"></div>
       <div class="hero-lace" aria-hidden="true"></div>
-      <div class="sparkle-field" data-sparkles="18" aria-hidden="true"></div>
+      <div class="sparkle-field" data-sparkles="16" data-zone="edges" aria-hidden="true"></div>
+
+      <div class="container hero-name-block">
+        <div class="room-tag">
+          <span class="chroma-bar" aria-hidden="true">
+            <i style="background:var(--ocean)"></i>
+            <i style="background:var(--turquoise)"></i>
+            <i style="background:var(--chartreuse)"></i>
+            <i style="background:var(--fuchsia)"></i>
+          </span>
+          <span id="heroEyebrow" data-editable="hero.eyebrow"></span>
+        </div>
+
+        <h1 class="hero-title">
+          <span class="hero-title-mask"><span class="hero-title-l1" id="heroL1"></span></span>
+          <span class="hero-title-mask"><span class="hero-title-l2" id="heroL2"></span></span>
+        </h1>
+      </div>
 
       <div class="container hero-layout">
         <div class="hero-left">
-          <div class="room-tag">
-            <span class="chroma-bar" aria-hidden="true">
-              <i style="background:var(--turquoise)"></i>
-              <i style="background:var(--chartreuse)"></i>
-              <i style="background:var(--fuchsia)"></i>
-            </span>
-            <span id="heroEyebrow" data-editable="hero.eyebrow"></span>
-          </div>
-
-          <h1 class="hero-title">
-            <span class="hero-title-mask"><span class="hero-title-l1" id="heroL1"></span></span>
-            <span class="hero-title-mask"><span class="hero-title-l2" id="heroL2"></span></span>
-          </h1>
-
           <p class="hero-statement" id="heroStatement" data-editable="hero.statement"></p>
           <p class="hero-sub" id="heroSub" data-editable="hero.subcopy"></p>
 
@@ -180,8 +183,8 @@
           <div class="gallery-head-right">
             <span class="gallery-counter" id="galleryCounter">PLATE 01 · 05</span>
             <div class="gallery-arrows">
-              <button class="arrow-sq" id="galPrev" type="button" aria-label="Previous plate">←</button>
-              <button class="arrow-sq" id="galNext" type="button" aria-label="Next plate">→</button>
+              <button class="arrow-sq" id="galPrev" type="button" aria-label="Previous plate"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+              <button class="arrow-sq" id="galNext" type="button" aria-label="Next plate"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
             </div>
           </div>
         </div>
