@@ -2361,6 +2361,7 @@ body.curator-active [data-editable] {
 .collage {
   position: relative;
   height: clamp(460px, 50vw, 640px);
+  margin-top: 26px;
 }
 
 .collage .clip-photo {
@@ -2419,7 +2420,7 @@ body.curator-active [data-editable] {
    ========================================================= */
 .gallery-room--line {
   background:
-    linear-gradient(180deg, rgba(27, 10, 12, 0.72) 0%, rgba(27, 10, 12, 0.42) 45%, rgba(27, 10, 12, 0.7) 100%),
+    linear-gradient(180deg, rgba(27, 10, 12, 0.6) 0%, rgba(27, 10, 12, 0.15) 45%, rgba(27, 10, 12, 0.5) 100%),
     url("../media/clothesline-sea.jpg") center / cover;
   color: #fbf6ec;
 }
@@ -2512,7 +2513,7 @@ body.curator-active [data-editable] {
 }
 
 @media (max-width: 960px) {
-  .collage { height: clamp(420px, 110vw, 620px); max-width: 560px; margin: 0 auto; width: 100%; }
+  .collage { height: clamp(460px, 128vw, 640px); max-width: 560px; margin: 30px auto 40px; width: 100%; }
 }
 
 @media (max-width: 720px) {
