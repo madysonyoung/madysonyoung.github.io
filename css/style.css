@@ -89,6 +89,13 @@ em { font-style: normal; }
 
 .cursor-box.is-label span { opacity: 1; }
 
+.cursor-box.is-hover {
+  width: 26px;
+  height: 26px;
+  background: transparent;
+  border: 1.5px solid var(--fuchsia);
+}
+
 @media (hover: none), (pointer: coarse) {
   .cursor-box { display: none !important; }
 }

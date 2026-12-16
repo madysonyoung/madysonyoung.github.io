@@ -548,12 +548,15 @@ function initCursor() {
 
   document.addEventListener("mouseover", (e) => {
     const t = e.target.closest("[data-cursor]");
+    const plain = e.target.closest("a, button");
     if (t && !document.body.classList.contains("curator-active")) {
       txt.textContent = t.dataset.cursor;
       box.classList.add("is-label");
+      box.classList.remove("is-hover");
     } else {
       txt.textContent = "";
       box.classList.remove("is-label");
+      box.classList.toggle("is-hover", Boolean(plain));
     }
   });
 
