@@ -698,7 +698,7 @@ function toggleDrawer(forceClose = false) {
   open ? state.lenis?.stop() : state.lenis?.start();
 }
 
-const sparkleColors = ["#f2c84b", "#d42f86", "var(--turquoise)", "#a8c92f", "#c9b8ff"];
+const sparkleColors = ["rgba(255, 250, 238, 0.85)", "#f6cf4a", "rgba(255, 244, 214, 0.78)", "#fffaf0"];
 const sparkleGlyphs = ["✦", "✧", "⋆", "✦"];
 
 function initSparkles() {
@@ -759,7 +759,6 @@ async function boot() {
   renderAll();
   initCursor();
   initSparkles();
-  initPixieDust();
 
   $$("[data-set-theme]").forEach((b) =>
     b.addEventListener("click", () => {
