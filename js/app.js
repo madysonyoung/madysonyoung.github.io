@@ -49,10 +49,10 @@ function refreshIcons() {
 }
 
 /* ---------------- Theme ---------------- */
-const themeMeta = { satin: "#1a0b10", riviera: "#f7f4ee", lagoon: "#071d3a" };
+const themeMeta = { pearl: "#f6efe9", bluehour: "#14223b", lagoon: "#071d3a" };
 
 function setTheme(name) {
-  if (!themeMeta[name]) name = "satin";
+  if (!themeMeta[name]) name = "pearl";
   document.documentElement.setAttribute("data-theme", name);
   if (state.data) state.data.theme = name;
   $$(".theme-sq").forEach((b) => b.classList.toggle("is-active", b.dataset.setTheme === name));
@@ -665,7 +665,7 @@ function toggleDrawer(forceClose = false) {
   open ? state.lenis?.stop() : state.lenis?.start();
 }
 
-const sparkleColors = ["#fff3c4", "#f5d27a", "var(--turquoise)", "var(--coral)", "#ffffff"];
+const sparkleColors = ["#f2c84b", "#d42f86", "var(--turquoise)", "#a8c92f", "#c9b8ff"];
 const sparkleGlyphs = ["✦", "✧", "⋆", "✦"];
 
 function initSparkles() {
@@ -722,7 +722,7 @@ async function boot() {
     return;
   }
 
-  setTheme(state.data.theme || "satin");
+  setTheme(state.data.theme || "pearl");
   renderAll();
   initCursor();
   initSparkles();

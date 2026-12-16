@@ -159,7 +159,7 @@ em { font-style: normal; }
 .leopard-fill {
   background:
     linear-gradient(rgba(255, 210, 150, 0.12), rgba(255, 210, 150, 0.12)),
-    url("../media/leopard-texture.jpg") center / 320px auto;
+    url("../media/pearl-shell.jpg") center / 320px auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -350,8 +350,8 @@ em { font-style: normal; }
 
 .theme-sq:hover { transform: scale(1.12); }
 .theme-sq.is-active { outline: 2px solid var(--text); outline-offset: 1px; }
-.theme-sq[data-set-theme="satin"] { background: linear-gradient(135deg, #7a1216 50%, #22b2bf 50%); }
-.theme-sq[data-set-theme="riviera"] { background: linear-gradient(135deg, #f7f4ee 50%, #1340a8 50%); }
+.theme-sq[data-set-theme="pearl"] { background: linear-gradient(135deg, #f6efe9 50%, #d42f86 50%); }
+.theme-sq[data-set-theme="bluehour"] { background: linear-gradient(135deg, #14223b 50%, #f2c84b 50%); }
 .theme-sq[data-set-theme="lagoon"] { background: linear-gradient(135deg, #071d3a 50%, #22c7cf 50%); }
 
 .burger {
@@ -557,7 +557,7 @@ body.drawer-open .drawer { transform: translateY(0); pointer-events: auto; }
   text-align: right;
   background:
     linear-gradient(rgba(255, 210, 150, 0.12), rgba(255, 210, 150, 0.12)),
-    url("../media/leopard-texture.jpg") center / 340px auto;
+    url("../media/pearl-shell.jpg") center / 420px auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -1799,7 +1799,7 @@ body.curator-active [data-editable] {
   position: absolute;
   inset: 0;
   z-index: -3;
-  background: #2a0d16;
+  background: var(--bg-3);
 }
 
 .cover-media img, .cover-media video {
@@ -1816,7 +1816,7 @@ body.curator-active [data-editable] {
   z-index: -2;
   pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(10, 4, 6, 0.45) 0%, transparent 22%),
+    linear-gradient(180deg, rgba(246, 239, 233, 0.35) 0%, transparent 18%),
     linear-gradient(180deg, transparent 48%, var(--bg) 97%);
 }
 
@@ -1845,9 +1845,9 @@ body.curator-active [data-editable] {
   font-family: var(--font-script);
   font-size: clamp(3.2rem, 8.4vw, 8rem);
   line-height: 1;
-  color: var(--gold);
+  color: #a8702a;
   transform: rotate(-6deg);
-  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+  text-shadow: 0 0 22px rgba(255, 250, 243, 0.9), 0 0 6px rgba(255, 250, 243, 0.8);
 }
 
 .cover-caps {
@@ -1858,12 +1858,12 @@ body.curator-active [data-editable] {
   line-height: 1.12;
   letter-spacing: 0.02em;
   text-align: center;
-  color: #f5ede3;
-  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+  color: #24171b;
+  text-shadow: 0 0 18px rgba(255, 250, 243, 0.95), 0 0 4px rgba(255, 250, 243, 0.9);
 }
 
 .cover-caps span { display: block; }
-.cover-caps .plus { color: var(--gold); }
+.cover-caps .plus { color: var(--fuchsia); }
 
 .cover .hero-title { margin-bottom: 14px; }
 
@@ -1997,8 +1997,8 @@ body.curator-active [data-editable] {
 
 .big-idea {
   padding: clamp(20px, 2.4vw, 30px);
-  background: #1a0b10;
-  color: #f5ede3;
+  background: var(--cobalt);
+  color: #fffaf3;
   border-top: 4px solid var(--camp);
   position: relative;
   overflow: hidden;
@@ -2113,8 +2113,8 @@ body.curator-active [data-editable] {
 .tile--cream { background: #f3ece0; }
 .tile--cream .tile-text { font-family: var(--font-script); font-size: clamp(1.2rem, 2.3vw, 2.1rem); line-height: 1; color: var(--camp); }
 
-.tile--satin { background: radial-gradient(circle at 30% 25%, #4a1424, #1a0b10 75%); }
-.tile--satin .tile-text { font-family: var(--font-script); font-size: clamp(1.1rem, 2.1vw, 1.9rem); line-height: 1.05; color: var(--gold); }
+.tile--satin { background: linear-gradient(rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.15)), url("../media/pearl-shell.jpg") center / cover; }
+.tile--satin .tile-text { font-family: var(--font-script); font-size: clamp(1.1rem, 2.1vw, 1.9rem); line-height: 1.05; color: #3b2a52; text-shadow: 0 0 10px rgba(255, 255, 255, 0.8); }
 
 .tile--cobalt { background: #0f5866; }
 .tile--cherry { background: #7a1216; }
@@ -2420,7 +2420,7 @@ body.curator-active [data-editable] {
    ========================================================= */
 .gallery-room--line {
   background:
-    linear-gradient(180deg, rgba(27, 10, 12, 0.6) 0%, rgba(27, 10, 12, 0.15) 45%, rgba(27, 10, 12, 0.5) 100%),
+    linear-gradient(180deg, rgba(36, 23, 27, 0.5) 0%, rgba(36, 23, 27, 0.1) 45%, rgba(36, 23, 27, 0.4) 100%),
     url("../media/clothesline-sea.jpg") center / cover;
   color: #fbf6ec;
 }
