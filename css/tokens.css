@@ -5,18 +5,18 @@
   --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
   --font-mono: "DM Mono", ui-monospace, SFMono-Regular, monospace;
 
-  /* Default: PEARL (sun-faded plaster, slips in the window, sea and pearl) */
-  --bg: #f6efe9;
-  --bg-2: #efe4db;
-  --bg-3: #e6d7cc;
-  --text: #24171b;
-  --text-muted: #6c5956;
-  --text-dim: #9b8784;
-  --border: rgba(36, 23, 27, 0.14);
-  --border-strong: rgba(36, 23, 27, 0.4);
-  --glass: rgba(246, 239, 233, 0.86);
-  --title-stroke: rgba(36, 23, 27, 0.85);
-  --gold: #b07a2a;
+  /* Default: CLOSET (moody cherry red, Y2K pop of color) */
+  --bg: #4a0b12;
+  --bg-2: #570e16;
+  --bg-3: #66131c;
+  --text: #fff3e6;
+  --text-muted: #e8c4bb;
+  --text-dim: #b98d85;
+  --border: rgba(255, 243, 230, 0.16);
+  --border-strong: rgba(255, 243, 230, 0.42);
+  --glass: rgba(74, 11, 18, 0.86);
+  --title-stroke: rgba(255, 243, 230, 0.85);
+  --gold: #f6cf4a;
 
   /* Contrast rooms: clear turquoise sea with white lace */
   --surface-light: #0f6f7c;
@@ -55,12 +55,29 @@
   --mint: #8fcbb5;
   --blue-satin: #3a64c8;
 
-  --lace-blend: normal;
-  --lace-opacity: 0.16;
+  --lace-blend: screen;
+  --lace-opacity: 0.12;
 
   --container: 1380px;
   --nav-h: 66px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* PEARL: light, sun-faded plaster */
+[data-theme="pearl"] {
+  --bg: #f6efe9;
+  --bg-2: #efe4db;
+  --bg-3: #e6d7cc;
+  --text: #24171b;
+  --text-muted: #6c5956;
+  --text-dim: #9b8784;
+  --border: rgba(36, 23, 27, 0.14);
+  --border-strong: rgba(36, 23, 27, 0.4);
+  --glass: rgba(246, 239, 233, 0.86);
+  --title-stroke: rgba(36, 23, 27, 0.85);
+  --gold: #b07a2a;
+  --lace-blend: normal;
+  --lace-opacity: 0.16;
 }
 
 /* BLUE HOUR: Greek alley at dusk, lampshades glowing */

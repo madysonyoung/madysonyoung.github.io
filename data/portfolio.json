@@ -1,5 +1,5 @@
 {
-  "theme": "pearl",
+  "theme": "closet",
   "profile": {
     "name": "Madyson Young",
     "monogram": "MY",
@@ -24,7 +24,7 @@
     "headlineLine2": "Young",
     "kicker": "BRAND · SOCIAL · CREATIVE · SAN DIEGO & LA 2027",
     "cover": {
-      "src": "media/cover-slips.jpg",
+      "src": "media/cover-y2k.jpg",
       "type": "image"
     }
   },
@@ -223,7 +223,7 @@
       "title": "TikTok & Reels Pacing Cut",
       "subtitle": "Upload your short-form edit showing hooks, rhythm, and typography",
       "tools": "TikTok · Instagram · Adobe Illustrator",
-      "src": "media/portrait-lace.jpg",
+      "src": "media/portrait-y2k.jpg",
       "type": "image"
     },
     {
@@ -437,7 +437,7 @@
     "focal": {
       "label": "PLATE 00 · YOU",
       "caption": "Swap in a photo of you",
-      "src": "media/portrait-lace.jpg",
+      "src": "media/portrait-y2k.jpg",
       "type": "image"
     },
     "swatch": {

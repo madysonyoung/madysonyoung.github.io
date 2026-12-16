@@ -49,10 +49,10 @@ function refreshIcons() {
 }
 
 /* ---------------- Theme ---------------- */
-const themeMeta = { pearl: "#f6efe9", bluehour: "#14223b", lagoon: "#071d3a" };
+const themeMeta = { closet: "#4a0b12", pearl: "#f6efe9", bluehour: "#14223b" };
 
 function setTheme(name) {
-  if (!themeMeta[name]) name = "pearl";
+  if (!themeMeta[name]) name = "closet";
   document.documentElement.setAttribute("data-theme", name);
   if (state.data) state.data.theme = name;
   $$(".theme-sq").forEach((b) => b.classList.toggle("is-active", b.dataset.setTheme === name));
@@ -722,7 +722,7 @@ async function boot() {
     return;
   }
 
-  setTheme(state.data.theme || "pearl");
+  setTheme(state.data.theme || "closet");
   renderAll();
   initCursor();
   initSparkles();

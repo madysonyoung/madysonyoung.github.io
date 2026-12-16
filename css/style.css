@@ -350,9 +350,9 @@ em { font-style: normal; }
 
 .theme-sq:hover { transform: scale(1.12); }
 .theme-sq.is-active { outline: 2px solid var(--text); outline-offset: 1px; }
+.theme-sq[data-set-theme="closet"] { background: linear-gradient(135deg, #6e1018 50%, #18a2b0 50%); }
 .theme-sq[data-set-theme="pearl"] { background: linear-gradient(135deg, #f6efe9 50%, #d42f86 50%); }
 .theme-sq[data-set-theme="bluehour"] { background: linear-gradient(135deg, #14223b 50%, #f2c84b 50%); }
-.theme-sq[data-set-theme="lagoon"] { background: linear-gradient(135deg, #071d3a 50%, #22c7cf 50%); }
 
 .burger {
   display: none;
@@ -1816,7 +1816,7 @@ body.curator-active [data-editable] {
   z-index: -2;
   pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(246, 239, 233, 0.35) 0%, transparent 18%),
+    linear-gradient(180deg, rgba(30, 4, 8, 0.4) 0%, transparent 18%),
     linear-gradient(180deg, transparent 48%, var(--bg) 97%);
 }
 
@@ -1845,9 +1845,9 @@ body.curator-active [data-editable] {
   font-family: var(--font-script);
   font-size: clamp(3.2rem, 8.4vw, 8rem);
   line-height: 1;
-  color: #a8702a;
+  color: var(--gold);
   transform: rotate(-6deg);
-  text-shadow: 0 0 22px rgba(255, 250, 243, 0.9), 0 0 6px rgba(255, 250, 243, 0.8);
+  text-shadow: 0 4px 22px rgba(30, 4, 8, 0.6), 0 1px 3px rgba(30, 4, 8, 0.5);
 }
 
 .cover-caps {
@@ -1858,12 +1858,12 @@ body.curator-active [data-editable] {
   line-height: 1.12;
   letter-spacing: 0.02em;
   text-align: center;
-  color: #24171b;
-  text-shadow: 0 0 18px rgba(255, 250, 243, 0.95), 0 0 4px rgba(255, 250, 243, 0.9);
+  color: #fff6ea;
+  text-shadow: 0 4px 20px rgba(30, 4, 8, 0.65), 0 1px 3px rgba(30, 4, 8, 0.5);
 }
 
 .cover-caps span { display: block; }
-.cover-caps .plus { color: var(--fuchsia); }
+.cover-caps .plus { color: var(--turquoise); }
 
 .cover .hero-title { margin-bottom: 14px; }
 
@@ -2329,7 +2329,7 @@ body.curator-active [data-editable] {
 }
 
 @media (max-width: 720px) {
-  .cover-media img, .cover-media video { object-position: 30% 50%; }
+  .cover-media img, .cover-media video { object-position: 50% 50%; }
   .cover-row { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px; padding-top: 4vh; }
   .cover-script { font-size: clamp(2.8rem, 15vw, 4rem); }
   .cover-caps { font-size: 0.95rem; text-align: left; display: flex; gap: 8px; padding-left: 6px; }
