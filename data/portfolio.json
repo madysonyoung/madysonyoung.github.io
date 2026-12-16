@@ -1,0 +1,279 @@
+{
+  "theme": "editorial-cream",
+  "profile": {
+    "name": "Madyson Young",
+    "monogram": "MY",
+    "roleLine": "Brand, Events & Creative Content",
+    "location": "San Diego & Los Angeles, CA (Relocating Jan 2027)",
+    "status": "Open to Hybrid, Remote & In-Person Roles",
+    "email": "madsyyoung@gmail.com",
+    "phone": "(602) 471-7909",
+    "linkedin": "https://www.linkedin.com/in/madyson-young0",
+    "linkedinDisplay": "linkedin.com/in/madyson-young0",
+    "resumePdf": "media/Madyson_Young_Resume.pdf"
+  },
+  "hero": {
+    "eyebrow": "BYU MARRIOTT MARKETING · SOCAL 2027 EDITION",
+    "headlineLine1": "Brand worlds, pop-ups,",
+    "headlineLine2": "and scroll-stopping",
+    "headlineAccent": "content.",
+    "subcopy": "Marketing graduate combining Los Angeles experiential event direction, startup brand building, short-form content editing, and live interactive landing pages.",
+    "frames": [
+      {
+        "id": "hero-1",
+        "label": "01 · EDITORIAL DIRECTION",
+        "caption": "Fashion & Lifestyle Aesthetic",
+        "src": "media/hero-editorial.jpg",
+        "type": "image"
+      },
+      {
+        "id": "hero-2",
+        "label": "02 · LA POP-UP CONCEPT",
+        "caption": "Edikted x Tinder · Full Picture",
+        "src": "media/edikted-popup.jpg",
+        "type": "image"
+      },
+      {
+        "id": "hero-3",
+        "label": "03 · SOCAL BRAND WORLD",
+        "caption": "Coastal Activation Direction",
+        "src": "media/coastal-brand.jpg",
+        "type": "image"
+      }
+    ]
+  },
+  "metrics": [
+    { "value": "3.87", "label": "BYU Marriott GPA", "detail": "Dean's List · BS Marketing" },
+    { "value": "+2,000", "label": "Instagram Followers", "detail": "Five Sushi Brothers (4 mos)" },
+    { "value": "+50%", "label": "Engagement Lift", "detail": "Instagram Strategy Revamp" },
+    { "value": "+25%", "label": "Social & Web Lift", "detail": "Coast Property Management" },
+    { "value": "+100%", "label": "Account Growth", "detail": "Youth Community Launch" },
+    { "value": "NYC", "label": "B2B Client Wins", "detail": "View AI Trade Conference" }
+  ],
+  "reels": [
+    {
+      "id": "reel-1",
+      "tag": "REAL COMMERCIAL · ON CAMERA",
+      "title": "View AI Official Brand Ad",
+      "subtitle": "Featured on-camera brand talent & B2B startup content for view-ai.com",
+      "tools": "Canva · AI Content Tools · On-Camera Talent",
+      "src": "media/view-ai-brand.jpg",
+      "type": "image"
+    },
+    {
+      "id": "reel-2",
+      "tag": "SHORT-FORM EDITING · TIKTOK & REELS",
+      "title": "Raw Footage to Final Cut",
+      "subtitle": "Fast-paced beat-synced lifestyle cut with clean hooks, typography, and pacing",
+      "tools": "TikTok · Instagram Reels · Adobe Illustrator",
+      "src": "media/hero-editorial.jpg",
+      "type": "image"
+    },
+    {
+      "id": "reel-3",
+      "tag": "EXPERIENTIAL TEASER · CONCEPT",
+      "title": "LA Pop-Up Launch Reel",
+      "subtitle": "High-energy event invite teaser and visual reveal for brand activations",
+      "tools": "Canva · Adobe Illustrator · AI Visuals",
+      "src": "media/edikted-popup.jpg",
+      "type": "image"
+    }
+  ],
+  "campaigns": [
+    {
+      "id": "camp-edikted",
+      "number": "01",
+      "category": "EXPERIENTIAL & INFLUENCER CAMPAIGN",
+      "org": "Full Picture Productions · Los Angeles, CA",
+      "title": "Edikted x Tinder: The Match House",
+      "summary": "Conceptualized a full Los Angeles pop-up activation pitch deck detailing creative vision, event flow, photo moments, and targeted influencer and partner outreach.",
+      "tools": ["Adobe Illustrator", "Canva", "TikTok", "Instagram", "Influencer Outreach"],
+      "highlights": [
+        "Built a full pitch deck and event plan detailing experiential vision and activation logistics",
+        "Identified and reached out to influencers and brand partners aligned with both audiences",
+        "Brought the concept to life below as an interactive VIP Pop-Up RSVP landing page"
+      ],
+      "src": "media/edikted-popup.jpg",
+      "type": "image",
+      "liveMicrosite": "edikted-tinder-popup.html",
+      "liveMicrositeLabel": "Launch Interactive RSVP Microsite"
+    },
+    {
+      "id": "camp-viewai",
+      "number": "02",
+      "category": "B2B STARTUP BRAND & FIELD EVENTS",
+      "org": "View AI (view-ai.com) · Provo, UT & New York",
+      "title": "Modernizing Dental Tech & NYC Client Acquisition",
+      "summary": "Owned brand design, visual content, and social media for a dental technology startup, starred on camera in their promotional ad, and represented the brand at a New York dental conference.",
+      "tools": ["Brand Design", "Canva", "AI Content Tools", "On-Camera Ad", "B2B Trade Show"],
+      "highlights": [
+        "Elevated startup branding and visual appeal tailored to the dental technology market",
+        "Generated B2B leads using Canva designs and modern AI content generation workflows",
+        "Represented View AI on-site in New York where multiple new B2B clients were acquired"
+      ],
+      "src": "media/view-ai-brand.jpg",
+      "type": "image",
+      "liveMicrosite": "",
+      "liveMicrositeLabel": ""
+    },
+    {
+      "id": "camp-sushi",
+      "number": "03",
+      "category": "SOCIAL GROWTH & CONTENT REVAMP",
+      "org": "Five Sushi Brothers · BYU On-Campus Internship",
+      "title": "+50% Engagement & 2,000+ New Followers",
+      "summary": "Led an Instagram revamp as Strategic Team Leader over four months, pairing refreshed visual storytelling with local promotional campaigns to grow both audience and sales.",
+      "tools": ["Instagram Strategy", "Content Direction", "Local Promotions", "Analytics"],
+      "highlights": [
+        "Increased Instagram engagement by 50% and added 2,000+ followers in four months",
+        "Led strategic team execution from audit through content production and rollout",
+        "Connected social campaigns directly to measurable local brand and sales growth"
+      ],
+      "src": "media/coastal-brand.jpg",
+      "type": "image",
+      "liveMicrosite": "",
+      "liveMicrositeLabel": ""
+    }
+  ],
+  "moodboards": [
+    {
+      "id": "mb-la",
+      "tab": "LA Fashion & Nightlife",
+      "eyebrow": "CREATIVE DIRECTION · CURATE WITH YOUR PINTEREST",
+      "title": "After-Hours Pop-Ups, Concerts & Launch Parties",
+      "description": "Inspired by my Full Picture Productions vision boards for corporate parties, podcasts, pop-ups, and concerts. Drop in your saved Pinterest inspo and Canva templates in Curator Mode.",
+      "palette": ["#11100F", "#E6B8C2", "#D9C7B8", "#F7F3EE", "#7A2E3A"],
+      "images": [
+        { "id": "mb-la-1", "src": "media/edikted-popup.jpg", "caption": "Venue Lighting & Mirror Moment" },
+        { "id": "mb-la-2", "src": "media/hero-editorial.jpg", "caption": "Editorial Print & Invite Styling" }
+      ]
+    },
+    {
+      "id": "mb-coastal",
+      "tab": "SoCal Coastal Pop-Up",
+      "eyebrow": "SAN DIEGO & ENCINITAS BRAND WORLD",
+      "title": "Sunlit Wellness Club & Coastal Brand Drops",
+      "description": "Built for Southern California lifestyle, activewear, and beauty brands. Warm travertine, golden-hour run clubs, matcha bars, and effortless coastal photography.",
+      "palette": ["#F5F1E8", "#D6C5AE", "#B86B4B", "#5E747F", "#1B2429"],
+      "images": [
+        { "id": "mb-co-1", "src": "media/coastal-brand.jpg", "caption": "Coastal Terrace & Coffee Bar" },
+        { "id": "mb-co-2", "src": "media/hero-editorial.jpg", "caption": "Product Texture & Shadow Play" }
+      ]
+    },
+    {
+      "id": "mb-tech",
+      "tab": "Elevated B2B Tech",
+      "eyebrow": "CONSUMER TASTE FOR HIGH-GROWTH TECH",
+      "title": "Making Startup & SaaS Brands Feel Editorial",
+      "description": "Applying fashion and lifestyle design standards to B2B technology, trade shows, and SaaS marketing, proven through View AI and New York conference positioning.",
+      "palette": ["#F7F8FA", "#D8DDE3", "#8E99A6", "#1C2127", "#0B0D10"],
+      "images": [
+        { "id": "mb-tc-1", "src": "media/view-ai-brand.jpg", "caption": "Clean Hardware & Brand Space" },
+        { "id": "mb-tc-2", "src": "media/coastal-brand.jpg", "caption": "Modern Conference Hospitality" }
+      ]
+    }
+  ],
+  "resume": {
+    "education": [
+      {
+        "org": "Brigham Young University, Marriott School of Business",
+        "loc": "Provo, UT",
+        "role": "Bachelor of Science, Marketing",
+        "date": "Apr 2026",
+        "bullets": [
+          "3.87 GPA, BYU Marriott School of Business Dean's List, Member of BYU Marketing Association"
+        ]
+      },
+      {
+        "org": "Business Fundamentals in Europe Study Abroad",
+        "loc": "Italy, England, France",
+        "role": "Global Business Strategy Participant",
+        "date": "Apr - Jul 2023",
+        "bullets": [
+          "Analyzed marketing strategies across nine European companies through on-site visits and discussions"
+        ]
+      }
+    ],
+    "experience": [
+      {
+        "org": "View AI",
+        "orgSub": "view-ai.com, Dental Technology Startup",
+        "loc": "Provo, UT",
+        "role": "Brand Content and Social Media Manager",
+        "date": "Jun 2026 - Present",
+        "tags": ["brand", "events", "analytics"],
+        "bullets": [
+          "Managed brand design, visual content, and social media for a dental tech startup to help generate B2B leads",
+          "Created promotional graphics and marketing content using Canva and AI content generation tools",
+          "Appeared on camera in View AI's promotional advertisement to represent the brand",
+          "Represented View AI at a New York dental conference where multiple B2B clients were acquired"
+        ]
+      },
+      {
+        "org": "Full Picture Productions",
+        "orgSub": "",
+        "loc": "Los Angeles, CA",
+        "role": "Marketing Intern",
+        "date": "Jun - Jul 2025",
+        "tags": ["brand", "events"],
+        "bullets": [
+          "Built a pitch deck and event plan for an Edikted x Tinder pop-up campaign and reached out to influencers and partners",
+          "Created vision boards, creative plans, and slide decks using Adobe Illustrator, Canva, TikTok, and Instagram for corporate parties, podcasts, pop-ups, and concerts",
+          "Tracked daily social and media trends and pitched creative campaign ideas to leadership for client approval"
+        ]
+      },
+      {
+        "org": "Coast Property Management",
+        "orgSub": "",
+        "loc": "Inlet Beach, FL",
+        "role": "Marketing Intern",
+        "date": "May - Jul 2024",
+        "tags": ["brand", "analytics"],
+        "bullets": [
+          "Updated social media and website content, increasing audience engagement by 25%",
+          "Secured new properties by reaching out directly to local realtors and homeowners"
+        ]
+      },
+      {
+        "org": "Five Sushi Brothers",
+        "orgSub": "BYU On-Campus Internship",
+        "loc": "Provo, UT",
+        "role": "Strategic Team Leader",
+        "date": "Jan - Apr 2024",
+        "tags": ["brand", "analytics"],
+        "bullets": [
+          "Revamped the Instagram strategy, increasing engagement by 50% and adding 2,000+ followers in four months",
+          "Drove brand awareness and sales growth through refreshed social media campaigns"
+        ]
+      },
+      {
+        "org": "Crisp Catering",
+        "orgSub": "",
+        "loc": "Provo, UT",
+        "role": "Catering Officer",
+        "date": "Jun - Oct 2022",
+        "tags": ["brand", "events"],
+        "bullets": [
+          "Created daily social media posts and content that increased engagement by 23%",
+          "Coordinated communication between catering staff and clients during events to improve customer satisfaction"
+        ]
+      },
+      {
+        "org": "Community Youth Organization",
+        "orgSub": "",
+        "loc": "Mesa, AZ",
+        "role": "Social Media Coordinator (Volunteer)",
+        "date": "Aug 2021 - Apr 2023",
+        "tags": ["brand"],
+        "bullets": [
+          "Created an Instagram account focused on youth mental health awareness, posting daily content and increasing page engagement by 100%"
+        ]
+      }
+    ],
+    "skills": {
+      "creative": "Canva, Adobe Illustrator, TikTok and Instagram content editing, AI content tools, vision boards, pitch decks, event planning, influencer outreach, interactive landing pages",
+      "analytics": "Excel, Tableau, SQL, VBA, HTML, PowerPoint, Word, market research, accounting",
+      "interests": "Fashion and design marketing, brand events, travel, tennis"
+    }
+  }
+}

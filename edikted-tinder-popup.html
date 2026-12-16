@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EDIKTED x TINDER · The Match House LA Pop-Up Concept</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0a0b;
+      --surface: #151214;
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f8f3f5;
+      --muted: #b5a7ad;
+      --blush: #f29cb4;
+      --flame: #ff5c72;
+      --serif: "Instrument Serif", Georgia, serif;
+      --sans: "Plus Jakarta Sans", -apple-system, sans-serif;
+      --mono: "Space Mono", monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 44px); }
+
+    /* Top Bar */
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 40;
+      padding: 16px 0;
+      background: rgba(11, 10, 11, 0.72);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .back-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      transition: background 0.2s ease;
+    }
+    .back-pill:hover { background: rgba(255, 255, 255, 0.1); }
+    .concept-tag {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.15em;
+      color: var(--blush);
+      text-transform: uppercase;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 92vh;
+      display: grid;
+      align-items: end;
+      padding: 130px 0 64px;
+      position: relative;
+      background:
+        linear-gradient(180deg, rgba(11, 10, 11, 0.42) 0%, rgba(11, 10, 11, 0.75) 62%, #0b0a0b 100%),
+        url("media/edikted-popup.jpg") center / cover no-repeat;
+    }
+    .hero-kicker {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      color: var(--blush);
+      margin-bottom: 16px;
+    }
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(3.4rem, 8.2vw, 7.2rem);
+      line-height: 0.93;
+      font-weight: 400;
+      margin-bottom: 20px;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--blush);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: end;
+    }
+    .hero-sub {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 24px;
+    }
+    .hero-meta-box {
+      padding: 22px 24px;
+      border-radius: 18px;
+      background: rgba(21, 18, 20, 0.78);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .meta-k {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .meta-v { font-size: 14px; font-weight: 600; }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 26px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--blush), var(--flame));
+      color: #0b0a0b;
+      font-weight: 700;
+      font-size: 13.5px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(255, 92, 114, 0.35);
+    }
+
+    /* Zones */
+    .section { padding: 84px 0; border-top: 1px solid var(--border); }
+    .sec-kicker {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      color: var(--blush);
+      margin-bottom: 10px;
+    }
+    .sec-title {
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+      font-weight: 400;
+      line-height: 1.04;
+      margin-bottom: 36px;
+    }
+    .zones-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .zone-card {
+      padding: 24px 20px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: transform 0.35s ease, border-color 0.3s ease;
+    }
+    .zone-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--blush);
+    }
+    .zone-num {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--blush);
+      margin-bottom: 12px;
+    }
+    .zone-card h3 {
+      font-family: var(--serif);
+      font-size: 1.7rem;
+      font-weight: 400;
+      margin-bottom: 8px;
+    }
+    .zone-card p { font-size: 13.5px; color: var(--muted); }
+
+    /* Interactive VIP RSVP */
+    .rsvp-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .rsvp-form {
+      padding: 32px;
+      border-radius: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .field label {
+      display: block;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .field input, .field select {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #0d0b0d;
+      color: var(--text);
+      font: inherit;
+      font-size: 14px;
+    }
+    .field input:focus, .field select:focus {
+      outline: none;
+      border-color: var(--blush);
+    }
+
+    /* Digital VIP Pass Preview */
+    .vip-pass {
+      padding: 30px;
+      border-radius: 24px;
+      background: radial-gradient(circle at top right, rgba(242, 156, 180, 0.22), transparent 55%),
+                  linear-gradient(155deg, #1b1619 0%, #0f0d0f 100%);
+      border: 1px solid rgba(242, 156, 180, 0.4);
+      position: relative;
+      overflow: hidden;
+      min-height: 310px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .pass-top {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.16em;
+      color: var(--blush);
+    }
+    .pass-guest {
+      font-family: var(--serif);
+      font-size: clamp(2.1rem, 4vw, 3.1rem);
+      line-height: 1;
+      margin: 26px 0 8px;
+    }
+    .pass-tier {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .pass-bottom {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.22);
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+    .pass-status {
+      color: #65e39b;
+      font-weight: 700;
+    }
+
+    .credit-bar {
+      padding: 28px 0 48px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid, .rsvp-grid { grid-template-columns: 1fr; }
+      .zones-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 560px) {
+      .zones-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="back-pill">← Back to Madyson Young Portfolio</a>
+      <span class="concept-tag">Experiential Microsite Concept · Full Picture Internship</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-kicker">LOS ANGELES · MELROSE AVENUE · INVITE-ONLY BRAND DROP</div>
+      <h1 class="hero-title">EDIKTED <em>x</em> TINDER<br />The Match House</h1>
+      <div class="hero-grid">
+        <div>
+          <p class="hero-sub">
+            An interactive LA fashion pop-up experience uniting Gen-Z streetwear styling, creator gifting suites, mirror photo moments, and real-life connection. Concept, deck vision, influencer outreach, and live RSVP experience created by Madyson Young.
+          </p>
+          <a href="#rsvp" class="cta-btn">Claim Your VIP Pass ↓</a>
+        </div>
+        <div class="hero-meta-box">
+          <div>
+            <div class="meta-k">LOCATION</div>
+            <div class="meta-v">Melrose Ave, Los Angeles</div>
+          </div>
+          <div>
+            <div class="meta-k">ACTIVATION TYPE</div>
+            <div class="meta-v">2-Day Pop-Up &amp; VIP Preview</div>
+          </div>
+          <div>
+            <div class="meta-k">AUDIENCE</div>
+            <div class="meta-v">LA Creators, Press &amp; Gen-Z</div>
+          </div>
+          <div>
+            <div class="meta-k">CAMPAIGN LEAD</div>
+            <div class="meta-v">Madyson Young · Concept</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="sec-kicker">01 · THE EXPERIENTIAL JOURNEY</div>
+      <h2 class="sec-title">Four Shareable Moments Built for TikTok &amp; Reels</h2>
+      <div class="zones-grid">
+        <div class="zone-card">
+          <div class="zone-num">ZONE 01</div>
+          <h3>The Match Rack</h3>
+          <p>Curated Edikted capsule pieces styled by dating-era aesthetic, complete with custom woven hangtags and QR lookbook drops.</p>
+        </div>
+        <div class="zone-card">
+          <div class="zone-num">ZONE 02</div>
+          <h3>Arched Mirror Room</h3>
+          <p>Twilight blush architectural lighting and oversized chrome mirrors engineered specifically for organic outfit-check Reels.</p>
+        </div>
+        <div class="zone-card">
+          <div class="zone-num">ZONE 03</div>
+          <h3>Spark Matcha Bar</h3>
+          <p>Signature iced strawberry matcha and mocktails served in co-branded cups with conversation-starter sleeves.</p>
+        </div>
+        <div class="zone-card">
+          <div class="zone-num">ZONE 04</div>
+          <h3>VIP Creator Suite</h3>
+          <p>Private gifting lounge for invited LA influencers and brand partners, pairing curated pieces with live content capture.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="rsvp">
+    <div class="container">
+      <div class="sec-kicker">02 · INTERACTIVE RSVP EXPERIENCE</div>
+      <h2 class="sec-title">Generate Your Digital Pop-Up Pass</h2>
+      <div class="rsvp-grid">
+        <form class="rsvp-form" id="rsvpForm">
+          <div class="field">
+            <label for="guestName">YOUR NAME</label>
+            <input id="guestName" type="text" placeholder="e.g. Jordan Rivera" required />
+          </div>
+          <div class="field">
+            <label for="guestHandle">INSTAGRAM OR TIKTOK HANDLE</label>
+            <input id="guestHandle" type="text" placeholder="@yourhandle" required />
+          </div>
+          <div class="field">
+            <label for="guestTier">ACCESS SESSION</label>
+            <select id="guestTier">
+              <option value="VIP CREATOR PREVIEW · 6:00 PM">VIP Creator Preview · 6:00 PM</option>
+              <option value="GOLDEN HOUR POP-UP · 4:00 PM">Golden Hour Pop-Up · 4:00 PM</option>
+              <option value="PRESS & BRAND PARTNERS · 2:00 PM">Press &amp; Brand Partners · 2:00 PM</option>
+            </select>
+          </div>
+          <button type="submit" class="cta-btn" style="justify-content:center;margin-top:6px;">
+            Generate Digital VIP Pass
+          </button>
+        </form>
+
+        <div class="vip-pass" id="vipPass">
+          <div class="pass-top">
+            <span>EDIKTED x TINDER · LA</span>
+            <span id="passNumber">PASS #0427</span>
+          </div>
+          <div>
+            <div class="pass-guest" id="passGuestName">Guest Preview</div>
+            <div class="pass-tier" id="passGuestHandle">@yourhandle · VIP CREATOR PREVIEW · 6:00 PM</div>
+          </div>
+          <div class="pass-bottom">
+            <span>MELROSE AVE · LOS ANGELES</span>
+            <span class="pass-status" id="passStatus">● READY TO CLAIM</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="container credit-bar">
+    <span>INTERACTIVE LANDING PAGE PROTOTYPE BY MADYSON YOUNG</span>
+    <span>CONCEPT DEVELOPED DURING FULL PICTURE PRODUCTIONS INTERNSHIP</span>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script>
+    if (window.gsap) {
+      gsap.from(".hero-kicker, .hero-title, .hero-sub, .cta-btn, .hero-meta-box", {
+        y: 28,
+        opacity: 0,
+        duration: 0.85,
+        stagger: 0.08,
+        ease: "power3.out",
+      });
+    }
+
+    const form = document.getElementById("rsvpForm");
+    const nameInput = document.getElementById("guestName");
+    const handleInput = document.getElementById("guestHandle");
+    const tierInput = document.getElementById("guestTier");
+
+    function updatePreview(confirmed = false) {
+      document.getElementById("passGuestName").textContent = nameInput.value.trim() || "Guest Preview";
+      const handle = handleInput.value.trim() || "@yourhandle";
+      document.getElementById("passGuestHandle").textContent = `${handle} · ${tierInput.value}`;
+      if (confirmed) {
+        const num = String(Math.floor(1000 + Math.random() * 8999));
+        document.getElementById("passNumber").textContent = `PASS #${num}`;
+        document.getElementById("passStatus").textContent = "✓ VIP CONFIRMED";
+        if (window.gsap) {
+          gsap.fromTo("#vipPass", { scale: 0.96 }, { scale: 1, duration: 0.45, ease: "back.out(1.7)" });
+        }
+      }
+    }
+
+    nameInput.addEventListener("input", () => updatePreview(false));
+    handleInput.addEventListener("input", () => updatePreview(false));
+    tierInput.addEventListener("change", () => updatePreview(false));
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      updatePreview(true);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "madyson-young-portfolio",
+  "version": "1.0.0",
+  "description": "Madyson Young interactive editorial portfolio, resume, and experiential campaign showcase.",
+  "private": true,
+  "scripts": {
+    "dev": "python3 server.py",
+    "start": "python3 server.py"
+  },
+  "keywords": [
+    "portfolio",
+    "brand-marketing",
+    "experiential-events",
+    "gsap",
+    "lenis"
+  ]
+}
