@@ -344,7 +344,27 @@ em { font-style: normal; }
 }
 
 .brand-meta { display: flex; flex-direction: column; line-height: 1.15; }
-.brand-name { font-family: var(--font-display); font-size: 15px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.14em; white-space: nowrap; }
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+  display: inline-block;
+  background:
+    linear-gradient(rgba(255, 232, 210, 0.14), rgba(220, 240, 248, 0.1)),
+    url("../media/pearl-shell.jpg") center / 145px auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter:
+    brightness(1.16) contrast(1.08)
+    drop-shadow(0.55px 0 0 rgba(255, 250, 244, 0.62))
+    drop-shadow(-0.55px 0 0 rgba(255, 250, 244, 0.62))
+    drop-shadow(0 0.55px 0 rgba(255, 250, 244, 0.62))
+    drop-shadow(0 -0.55px 0 rgba(255, 250, 244, 0.62));
+}
 .brand-sub { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.14em; color: var(--text-muted); }
 
 .nav-links { display: flex; align-items: center; gap: clamp(16px, 2.2vw, 30px); }
@@ -814,18 +834,19 @@ body.drawer-open .drawer { transform: translateY(0); pointer-events: auto; }
 }
 
 /* =========================================================
-   ROOM II · ETHOS & MATERIAL PLATES (Crisp Sparkling Ocean)
+   ROOM II · ETHOS & MATERIAL PLATES (Sparkling Ocean, No Lace)
    ========================================================= */
 .ethos {
   background:
-    radial-gradient(ellipse at 22% 24%, rgba(168, 232, 240, 0.28) 0%, transparent 48%),
-    radial-gradient(ellipse at 80% 74%, rgba(251, 241, 164, 0.14) 0%, transparent 46%),
-    linear-gradient(148deg, #4eb5c5 0%, #37a0b3 50%, #2a8ca2 100%);
+    linear-gradient(180deg, rgba(10, 36, 46, 0.3) 0%, rgba(12, 42, 52, 0.2) 50%, rgba(10, 34, 44, 0.36) 100%),
+    url("../media/pasted/sparkling-sea.jpg") center / cover;
   --contrast-accent: #fbf1a4;
   --contrast-teal: #fbf1a4;
-  --contrast-hot: #e382ec;
-  --contrast-lace-opacity: 0.22;
+  --contrast-hot: #f6c1ba;
+  --contrast-lace-opacity: 0;
 }
+
+.ethos::before { display: none; }
 
 .ethos .manifesto {
   font-family: "Jost", var(--font-sans);
@@ -834,13 +855,13 @@ body.drawer-open .drawer { transform: translateY(0); pointer-events: auto; }
   line-height: 1.28;
   letter-spacing: -0.005em;
   color: #ffffff;
-  text-shadow: 0 2px 14px rgba(12, 54, 66, 0.26);
+  text-shadow: 0 2px 18px rgba(7, 26, 34, 0.45);
 }
 
 .ethos .manifesto .w.is-hot {
   font-weight: 400;
-  color: #e688f0;
-  text-shadow: 0 1px 12px rgba(20, 26, 48, 0.34);
+  color: #f6c1ba;
+  text-shadow: 0 2px 16px rgba(10, 24, 34, 0.45);
 }
 
 .ethos .manifesto .w.is-teal {
@@ -849,13 +870,13 @@ body.drawer-open .drawer { transform: translateY(0); pointer-events: auto; }
 }
 
 .ethos .chroma-chip {
-  background: rgba(14, 64, 78, 0.24);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  background: rgba(10, 38, 48, 0.34);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
 }
 
 .ethos .chroma-chip:hover {
-  background: rgba(14, 64, 78, 0.4);
+  background: rgba(10, 38, 48, 0.52);
 }
 
 .ethos-grid {
@@ -1786,25 +1807,51 @@ body.curator-active [data-editable] {
   100% { opacity: 0; transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, 30px))) scale(0.2) rotate(140deg); }
 }
 
-/* Chic iridescent glass soap bubbles & pearl glints on cursor move */
+/* Extra-shiny, sparkly, liquid-iridescent soap bubbles & diamond glints */
 .irid-bubble {
   position: fixed;
   top: 0;
   left: 0;
   z-index: 9400;
-  width: var(--sz, 14px);
-  height: var(--sz, 14px);
+  width: var(--sz, 16px);
+  height: var(--sz, 16px);
   border-radius: 50%;
   pointer-events: none;
   background:
-    radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.25) 18%, transparent 38%),
-    radial-gradient(circle at 72% 76%, rgba(255, 198, 232, 0.34) 0%, rgba(144, 226, 236, 0.26) 48%, rgba(251, 241, 164, 0.22) 82%, transparent 100%);
-  border: 1px solid rgba(255, 255, 255, 0.52);
+    radial-gradient(circle at 28% 24%, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.45) 16%, transparent 36%),
+    radial-gradient(circle at 76% 78%, rgba(255, 178, 212, 0.56) 0%, rgba(168, 236, 250, 0.48) 38%, rgba(218, 184, 255, 0.42) 68%, rgba(251, 241, 164, 0.38) 92%, transparent 100%),
+    conic-gradient(from var(--ang, 30deg), rgba(255, 255, 255, 0.32), rgba(146, 236, 248, 0.36), rgba(255, 190, 224, 0.42), rgba(251, 241, 164, 0.38), rgba(196, 186, 255, 0.38), rgba(255, 255, 255, 0.32));
+  border: 1px solid rgba(255, 255, 255, 0.78);
   box-shadow:
-    inset -2px -2px 5px rgba(255, 145, 212, 0.36),
-    inset 2px 2px 5px rgba(136, 224, 236, 0.42),
-    0 0 8px rgba(255, 250, 238, 0.2);
-  animation: bubbleDrift var(--dur, 1.15s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    inset -3px -3px 7px rgba(255, 160, 214, 0.58),
+    inset 2.5px 2.5px 7px rgba(142, 236, 250, 0.65),
+    inset 0 0 6px rgba(255, 255, 255, 0.48),
+    0 0 12px rgba(255, 250, 244, 0.42),
+    0 0 20px rgba(176, 234, 246, 0.25);
+  animation: bubbleDrift var(--dur, 1.25s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.irid-bubble::before {
+  content: "";
+  position: absolute;
+  top: 16%;
+  left: 20%;
+  width: 34%;
+  height: 22%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, #ffffff 0%, rgba(255, 255, 255, 0.72) 55%, transparent 100%);
+  transform: rotate(-32deg);
+}
+
+.irid-bubble::after {
+  content: "✦";
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  font-size: 7px;
+  line-height: 1;
+  color: #ffffff;
+  text-shadow: 0 0 6px #ffffff, 0 0 10px rgba(251, 241, 164, 0.9), 0 0 12px rgba(162, 238, 250, 0.85);
 }
 
 .irid-glint {
@@ -1813,44 +1860,48 @@ body.curator-active [data-editable] {
   left: 0;
   z-index: 9400;
   pointer-events: none;
-  font-size: var(--sz, 10px);
+  font-size: var(--sz, 11px);
   line-height: 1;
-  color: var(--c, #fffaf0);
-  text-shadow: 0 0 8px rgba(251, 241, 164, 0.65), 0 0 4px rgba(140, 208, 217, 0.5);
-  animation: glintFloat var(--dur, 0.95s) ease-out forwards;
+  color: var(--c, #ffffff);
+  text-shadow:
+    0 0 6px #ffffff,
+    0 0 12px rgba(251, 241, 164, 0.85),
+    0 0 18px rgba(168, 236, 250, 0.7),
+    0 0 22px rgba(246, 193, 186, 0.55);
+  animation: glintFloat var(--dur, 1s) ease-out forwards;
 }
 
 @keyframes bubbleDrift {
   0% {
     opacity: 0;
-    transform: translate(-50%, -50%) scale(0.45);
+    transform: translate(-50%, -50%) scale(0.35) rotate(0deg);
   }
-  18% {
-    opacity: 0.9;
-    transform: translate(calc(-50% + var(--dx, 0px) * 0.25), calc(-50% + var(--dy, -30px) * 0.22)) scale(1);
+  16% {
+    opacity: 0.98;
+    transform: translate(calc(-50% + var(--dx, 0px) * 0.25), calc(-50% + var(--dy, -34px) * 0.22)) scale(1.02) rotate(12deg);
   }
-  82% {
-    opacity: 0.62;
-    transform: translate(calc(-50% + var(--dx, 0px) * 0.88), calc(-50% + var(--dy, -30px) * 0.85)) scale(1.08);
+  80% {
+    opacity: 0.78;
+    transform: translate(calc(-50% + var(--dx, 0px) * 0.88), calc(-50% + var(--dy, -34px) * 0.84)) scale(1.12) rotate(-10deg);
   }
   100% {
     opacity: 0;
-    transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, -30px))) scale(1.22);
+    transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, -34px))) scale(1.3) rotate(16deg);
   }
 }
 
 @keyframes glintFloat {
   0% {
     opacity: 0;
-    transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+    transform: translate(-50%, -50%) scale(0.3) rotate(0deg);
   }
-  25% {
-    opacity: 0.95;
-    transform: translate(calc(-50% + var(--dx, 0px) * 0.3), calc(-50% + var(--dy, -18px) * 0.3)) scale(1) rotate(25deg);
+  28% {
+    opacity: 1;
+    transform: translate(calc(-50% + var(--dx, 0px) * 0.35), calc(-50% + var(--dy, -22px) * 0.35)) scale(1.15) rotate(35deg);
   }
   100% {
     opacity: 0;
-    transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, -18px))) scale(0.35) rotate(85deg);
+    transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, -22px))) scale(0.25) rotate(110deg);
   }
 }
 
@@ -2009,24 +2060,19 @@ body.curator-active [data-editable] {
   line-height: 1.08;
   letter-spacing: 0.16em;
   text-align: center;
-  filter: drop-shadow(0 3px 12px rgba(20, 4, 8, 0.85)) drop-shadow(0 0 1px rgba(255, 255, 255, 0.32));
+  color: #fde8f0;
+  text-shadow: 0 3px 18px rgba(20, 4, 8, 0.86), 0 1px 4px rgba(20, 4, 8, 0.8);
 }
 
 .cover-caps span {
   display: block;
-  background: linear-gradient(180deg, #ffffff 0%, #e6ecf2 26%, #99a3ae 52%, #f4f7fa 74%, #bcc6d0 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #fde8f0;
 }
 
 .cover-caps .plus {
   font-weight: 500;
   line-height: 0.92;
-  background: linear-gradient(180deg, #ffffff 0%, #d8e1ea 45%, #a8b3be 75%, #ffffff 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #fde8f0;
 }
 
 .cover .hero-title { margin-bottom: 14px; }
@@ -2058,8 +2104,8 @@ body.curator-active [data-editable] {
   right: 0;
   bottom: 0;
   height: 1.5px;
-  background: linear-gradient(90deg, #98a2ad 0%, #ffffff 30%, #c6cfd9 56%, #f9fbfd 82%, #929ca7 100%);
-  box-shadow: 0 0 6px rgba(224, 234, 244, 0.36);
+  background: #fde8f0;
+  box-shadow: 0 0 6px rgba(253, 232, 240, 0.35);
 }
 
 .about-script,
@@ -2107,7 +2153,7 @@ body.curator-active [data-editable] {
 }
 
 .campaigns .room-title em {
-  color: #b952c7;
+  color: #d68a84;
 }
 
 .camp-tabs {
@@ -2731,15 +2777,15 @@ body.curator-active [data-editable] {
 }
 
 /* =========================================================
-   ROOM 01 · EURO VINTAGE BEACH LACE (SUNLIT AIRY ROOM)
+   ROOM 01 · EURO VINTAGE BEACH LACE (CLEAN MODERN COUTURE)
    ========================================================= */
 .room--beach-lace {
   background:
-    radial-gradient(circle at 12% 18%, rgba(28, 178, 194, 0.14) 0%, transparent 46%),
-    radial-gradient(circle at 86% 82%, rgba(251, 241, 164, 0.18) 0%, transparent 48%),
-    linear-gradient(180deg, #faf6ee 0%, #f4ede0 100%);
+    radial-gradient(circle at 14% 16%, rgba(142, 198, 234, 0.22) 0%, transparent 48%),
+    radial-gradient(circle at 86% 84%, rgba(251, 241, 164, 0.14) 0%, transparent 46%),
+    linear-gradient(180deg, #fcfaf7 0%, #f7f3ec 100%);
   color: #1f1718;
-  border-bottom-color: rgba(31, 23, 24, 0.13);
+  border-bottom-color: rgba(31, 23, 24, 0.12);
   overflow: hidden;
   isolation: isolate;
 }
@@ -2748,19 +2794,19 @@ body.curator-active [data-editable] {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: url("../media/floral-lace.jpg") right center / 420px;
-  filter: invert(1) sepia(0.2) contrast(0.92);
-  opacity: 0.24;
+  background: url("../media/floral-lace.jpg") right center / 760px no-repeat;
+  filter: invert(1) brightness(1.06) contrast(0.84);
+  opacity: 0.11;
   mix-blend-mode: multiply;
   pointer-events: none;
-  -webkit-mask-image: linear-gradient(255deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.32) 56%, transparent 94%);
-  mask-image: linear-gradient(255deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.32) 56%, transparent 94%);
+  -webkit-mask-image: linear-gradient(270deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.3) 18%, transparent 38%);
+  mask-image: linear-gradient(270deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.3) 18%, transparent 38%);
 }
 
 .room--beach-lace .room-bar { border-bottom-color: rgba(31, 23, 24, 0.14); }
-.room--beach-lace .room-code { color: #199eb0; }
+.room--beach-lace .room-code { color: #679fc9; }
 .room--beach-lace .room-coord { color: #6c5c55; }
-.room--beach-lace .about-script { color: #19a6b8; }
+.room--beach-lace .about-script { color: #6da8d4; }
 .room--beach-lace .hero-statement { color: #1f1718; }
 .room--beach-lace .hero-sub { color: #5b4d48; }
 .room--beach-lace .hero-index { border-top-color: rgba(31, 23, 24, 0.16); }
@@ -2774,9 +2820,9 @@ body.curator-active [data-editable] {
 }
 
 .room--beach-lace .arch-btn--solid:hover {
-  background: #199eb0;
+  background: #6da8d4;
   color: #ffffff;
-  border-color: #199eb0;
+  border-color: #6da8d4;
 }
 
 .room--beach-lace .arch-btn--fuchsia {

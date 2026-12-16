@@ -725,36 +725,37 @@ function initBubbleTrail() {
   let live = 0;
   let lastX = -999;
   let lastY = -999;
-  const glintTones = ["#fffaf0", "#fbf1a4", "#d9f4f7"];
+  const glintTones = ["#ffffff", "#fbf1a4", "#d9f6fb", "#fde8f0"];
 
   addEventListener("mousemove", (e) => {
     const now = performance.now();
     const dist = Math.hypot(e.clientX - lastX, e.clientY - lastY);
-    if (now - last < 52 || dist < 12 || live > 20) return;
+    if (now - last < 44 || dist < 10 || live > 26) return;
     last = now;
     lastX = e.clientX;
     lastY = e.clientY;
 
-    const isGlint = Math.random() < 0.28;
+    const isGlint = Math.random() < 0.38;
     const node = document.createElement("span");
-    const dur = isGlint ? 820 + Math.random() * 300 : 1050 + Math.random() * 450;
+    const dur = isGlint ? 880 + Math.random() * 340 : 1150 + Math.random() * 520;
 
     if (isGlint) {
       node.className = "irid-glint";
-      node.textContent = Math.random() < 0.5 ? "✦" : "✧";
-      node.style.setProperty("--sz", `${7 + Math.random() * 5}px`);
+      node.textContent = ["✦", "✧", "⋆"][Math.floor(Math.random() * 3)];
+      node.style.setProperty("--sz", `${8 + Math.random() * 7}px`);
       node.style.setProperty("--c", glintTones[Math.floor(Math.random() * glintTones.length)]);
-      node.style.setProperty("--dx", `${Math.random() * 24 - 12}px`);
-      node.style.setProperty("--dy", `${-(12 + Math.random() * 22)}px`);
+      node.style.setProperty("--dx", `${Math.random() * 30 - 15}px`);
+      node.style.setProperty("--dy", `${-(14 + Math.random() * 28)}px`);
     } else {
       node.className = "irid-bubble";
-      node.style.setProperty("--sz", `${9 + Math.random() * 11}px`);
-      node.style.setProperty("--dx", `${Math.random() * 34 - 17}px`);
-      node.style.setProperty("--dy", `${-(22 + Math.random() * 34)}px`);
+      node.style.setProperty("--sz", `${10 + Math.random() * 14}px`);
+      node.style.setProperty("--ang", `${Math.floor(Math.random() * 360)}deg`);
+      node.style.setProperty("--dx", `${Math.random() * 38 - 19}px`);
+      node.style.setProperty("--dy", `${-(24 + Math.random() * 40)}px`);
     }
 
-    node.style.left = `${e.clientX + (Math.random() * 14 - 7)}px`;
-    node.style.top = `${e.clientY + (Math.random() * 14 - 7)}px`;
+    node.style.left = `${e.clientX + (Math.random() * 16 - 8)}px`;
+    node.style.top = `${e.clientY + (Math.random() * 16 - 8)}px`;
     node.style.setProperty("--dur", `${dur}ms`);
     document.body.appendChild(node);
     live++;
