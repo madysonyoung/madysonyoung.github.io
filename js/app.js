@@ -3,6 +3,7 @@ import { initCurator } from "./curator.js";
 const state = {
   data: null,
   resumeFilter: "all",
+  selectedMetricOrg: "",
   activeCampaign: 0,
   lenis: null,
   introTl: null,
@@ -248,16 +249,34 @@ function updateGalleryIndicator(idx) {
   $("#galleryRailFill").style.width = `${((i + 1) / total) * 100}%`;
 }
 
+function openCampaignFromPlate(idx) {
+  const list = state.data?.campaigns || [];
+  if (!list.length) return;
+  const ci = Math.max(0, Math.min(list.length - 1, Number(idx) || 0));
+  state.activeCampaign = ci;
+  renderCampaigns(true);
+  refreshIcons();
+  ScrollTrigger?.refresh();
+  const target = $("#campaigns");
+  if (target) {
+    state.lenis
+      ? state.lenis.scrollTo(target, { offset: -66, duration: 1.0 })
+      : target.scrollIntoView({ behavior: "smooth" });
+  }
+  showToast(`Campaign mockup: ${list[ci].brand} — ${list[ci].campaignName}`);
+}
+
 function renderWork() {
   const track = $("#galleryTrack");
   track.innerHTML = state.data.plates
     .map(
       (p, i) => `
       <article class="plate-card" data-accent="${p.accent}" data-caption="${p.caption || ""}" style="rotate:${i % 2 ? 1.4 : -1.2}deg">
-        <div class="plate-media" data-cursor="PLATE 0${i + 1}">
+        <div class="plate-media is-clickable" data-cursor="VIEW MOCKUP" data-jump-camp="${p.campaignIndex ?? i}">
           ${mediaTag(p.src, p.type, p.title)}
           ${uploadSlot(`plates.${i}`, "Drop a visual, slide, or video")}
           <span class="plate-num-tag">${p.number}</span>
+          <span class="plate-click-cue">OPEN MOCKUP ↗</span>
         </div>
         <div class="plate-info">
           <div>
@@ -270,7 +289,10 @@ function renderWork() {
           <div>
             <div class="tag-matrix">${p.tools.map((t) => `<span class="tag-sq">${t}</span>`).join("")}</div>
             <div class="plate-actions">
-              ${p.liveMicrosite ? `<a href="${p.liveMicrosite}" class="arch-btn arch-btn--fuchsia arch-btn--sm" data-cursor="OPEN"><span>${p.liveMicrositeLabel}</span><i data-lucide="arrow-up-right" style="width:13px;height:13px;"></i></a>` : ""}
+              <button class="arch-btn arch-btn--fuchsia arch-btn--sm" type="button" data-jump-camp="${p.campaignIndex ?? i}" data-cursor="OPEN">
+                <span>OPEN CAMPAIGN MOCKUP</span>
+                <i data-lucide="arrow-up-right" style="width:13px;height:13px;"></i>
+              </button>
               <button class="arch-btn arch-btn--sm" type="button" data-open-plate="${p.id}">CASE BRIEF</button>
             </div>
           </div>
@@ -278,6 +300,14 @@ function renderWork() {
       </article>`
     )
     .join("");
+
+  $$("[data-jump-camp]", track).forEach((el) =>
+    el.addEventListener("click", (e) => {
+      if (document.body.classList.contains("curator-active") && el.classList.contains("plate-media")) return;
+      e.preventDefault();
+      openCampaignFromPlate(el.dataset.jumpCamp);
+    })
+  );
 
   $$("[data-open-plate]", track).forEach((btn) =>
     btn.addEventListener("click", () => {
@@ -288,44 +318,26 @@ function renderWork() {
   updateGalleryIndicator(0);
 }
 
-function renderSocial() {
-  const s = state.data.socialIdeas;
-  $("#calBrand").textContent = `FOR ${s.calendarBrand.toUpperCase()} (SPEC)`;
-  $("#calendar").innerHTML = s.calendar
-    .map((d) => `<div class="cal-row reveal-up"><div class="cal-day">${d.day}</div><div><div class="cal-idea">${d.idea}</div><span class="cal-format">${d.format}</span></div></div>`)
-    .join("");
-  $("#hooks").innerHTML = s.hooks.map((h) => `<li class="hook reveal-up" data-hook="${h.replace(/"/g, "&quot;")}"><span>${h}</span></li>`).join("");
-  $("#trends").innerHTML = s.trends
-    .map((t) => `<div class="trend reveal-up"><div class="trend-name">${t.name}</div><p><b>WHY</b>${t.why}</p><p><b>HOW I'D USE IT</b>${t.use}</p></div>`)
-    .join("");
-
-  $$("[data-hook]").forEach((el) =>
-    el.addEventListener("click", () => {
-      navigator.clipboard?.writeText(el.dataset.hook);
-      showToast("Hook copied");
-    })
-  );
-}
-
 function renderEditorial() {
   const el = $("#editorialDiptych");
   const ed = state.data.editorial;
   if (!el || !ed) return;
   const items = [
-    { key: "editorial.wall", cls: "editorial-plate--wall", data: ed.wall, hint: "Drop a model or studio wall photo" },
-    { key: "editorial.magazine", cls: "editorial-plate--mag", data: ed.magazine, hint: "Drop a print spread or lookbook photo" },
+    { key: "editorial.wall", cls: "editorial-plate--wall", data: ed.wall, hint: "Drop a campaign moodboard or casting wall" },
+    { key: "editorial.magazine", cls: "editorial-plate--mag", data: ed.magazine, hint: "Drop a pitch deck or launch lookbook photo" },
   ].filter((x) => x.data);
   el.innerHTML = items
     .map(
       (item) => `
       <figure class="editorial-plate ${item.cls} reveal-up">
-        <div class="editorial-frame" data-cursor="LOOKBOOK">
+        <div class="editorial-frame" data-cursor="DIRECTION">
           ${mediaTag(item.data.src, item.data.type, item.data.caption)}
           ${uploadSlot(item.key, item.hint)}
         </div>
         <figcaption class="editorial-cap">
           <span>${item.data.label}</span>
           <small>${item.data.caption}</small>
+          ${item.data.ctaHref ? `<a href="${item.data.ctaHref}" class="editorial-cta" data-cursor="OPEN"><span>${item.data.ctaLabel}</span><i data-lucide="arrow-up-right" style="width:13px;height:13px;"></i></a>` : ""}
         </figcaption>
       </figure>`
     )
@@ -376,53 +388,108 @@ function renderPractice() {
   $("#practiceList").innerHTML = state.data.practice
     .map(
       (p) => `
-      <div class="practice-row reveal-up" data-accent="${p.accent}">
-        <span class="pr-num">${p.num}</span>
-        <h3 class="pr-title">${p.title}</h3>
-        <p class="pr-desc">${p.desc}</p>
-        <span class="pr-scope">${p.scope}</span>
+      <div class="bring-card reveal-up" data-accent="${p.accent}">
+        <div class="bring-top">
+          <span class="bring-num">${p.num}</span>
+          <h3 class="bring-title">${p.title}</h3>
+        </div>
+        <p class="bring-desc">${p.desc}</p>
       </div>`
     )
     .join("");
 }
 
 function renderResume() {
-  $("#metricsStrip").innerHTML = state.data.metrics
-    .map((m) => `<div class="metric-cell"><div class="metric-val">${m.value}</div><div class="metric-lbl">${m.label}</div><div class="metric-det">${m.detail}</div></div>`)
-    .join("");
+  const chart = $("#impactChart");
+  if (chart) {
+    chart.innerHTML = state.data.metrics
+      .map((m) => {
+        const active = state.selectedMetricOrg && state.selectedMetricOrg === m.jobOrg;
+        return `
+        <button class="impact-card ${active ? "is-selected" : ""}" type="button" data-metric-org="${m.jobOrg || ""}" data-cursor="EXPLORE">
+          <div class="impact-val">${m.value}</div>
+          <div class="impact-lbl">${m.label}</div>
+          <div class="impact-track"><span class="impact-bar-fill" style="--pct:${m.pct || 75}%"></span></div>
+          <div class="impact-det">${m.detail}</div>
+        </button>`;
+      })
+      .join("");
+
+    $$("[data-metric-org]", chart).forEach((btn) =>
+      btn.addEventListener("click", () => {
+        const org = btn.dataset.metricOrg;
+        state.selectedMetricOrg = state.selectedMetricOrg === org ? "" : org;
+        if (state.selectedMetricOrg) {
+          state.resumeFilter = "all";
+          $$("#resumeFilters .tab-line").forEach((x) => x.classList.toggle("is-active", x.dataset.filter === "all"));
+        }
+        renderResume();
+        ScrollTrigger?.refresh();
+      })
+    );
+  }
 
   const r = state.data.resume;
   $("#resumeExperience").innerHTML = r.experience
-    .map((job) => {
+    .map((job, idx) => {
       const hidden = state.resumeFilter !== "all" && !job.tags.includes(state.resumeFilter) ? "is-hidden" : "";
+      const spotlit = state.selectedMetricOrg && state.selectedMetricOrg === job.org;
+      const openByDefault = spotlit;
       return `
-      <article class="job-row ${hidden}">
-        <div class="job-date">${job.date}<span class="job-loc">${job.loc}</span></div>
-        <div>
-          <div class="job-org">${job.org} ${job.orgSub ? `<small>(${job.orgSub})</small>` : ""}</div>
-          <div class="job-role">${job.role}</div>
-          <ul class="job-list">${job.bullets.map((b) => `<li>${b}</li>`).join("")}</ul>
+      <article class="exp-card ${hidden} ${spotlit ? "is-spotlit is-open" : ""}" data-exp-idx="${idx}">
+        <button class="exp-trigger" type="button" aria-expanded="${openByDefault ? "true" : "false"}">
+          <div class="exp-meta-row">
+            <span class="exp-date">${job.date} · ${job.loc}</span>
+            <span class="exp-toggle">${openByDefault ? "−" : "+"}</span>
+          </div>
+          <div class="exp-org">${job.org} ${job.orgSub ? `<small>(${job.orgSub})</small>` : ""}</div>
+          <div class="exp-role">${job.role}</div>
+          <p class="exp-preview">${job.bullets[0]}</p>
+        </button>
+        <div class="exp-details">
+          <ul class="exp-bullets">${job.bullets.map((b) => `<li>${b}</li>`).join("")}</ul>
         </div>
       </article>`;
     })
     .join("");
 
-  $("#resumeEducation").innerHTML = r.education
-    .map(
-      (ed) => `
-      <div class="edu-item">
-        <div class="edu-org">${ed.org}</div>
-        <div class="edu-role">${ed.role}</div>
-        <div class="edu-meta">${ed.loc} · ${ed.date}</div>
-        <ul class="job-list">${ed.bullets.map((b) => `<li>${b}</li>`).join("")}</ul>
-      </div>`
-    )
-    .join("");
+  $$(".exp-trigger", $("#resumeExperience")).forEach((btn) =>
+    btn.addEventListener("click", () => {
+      const card = btn.closest(".exp-card");
+      const open = card.classList.toggle("is-open");
+      btn.setAttribute("aria-expanded", String(open));
+      btn.querySelector(".exp-toggle").textContent = open ? "−" : "+";
+      ScrollTrigger?.refresh();
+    })
+  );
 
-  $("#resumeSkills").innerHTML = `
-    <div class="skill-block"><div class="skill-lbl">Creative &amp; Content</div><div class="skill-txt">${r.skills.creative}</div></div>
-    <div class="skill-block"><div class="skill-lbl">Analytics &amp; Technical</div><div class="skill-txt">${r.skills.analytics}</div></div>
-    <div class="skill-block"><div class="skill-lbl">Interests</div><div class="skill-txt">${r.skills.interests}</div></div>`;
+  const meta = $("#resumeMetaStrip");
+  if (meta) {
+    const eduHtml = r.education
+      .map(
+        (ed) => `
+        <div class="meta-edu-item">
+          <strong>${ed.org}</strong>
+          <div class="meta-edu-role">${ed.role} · <span>${ed.date}</span></div>
+          <ul class="exp-bullets">${ed.bullets.map((b) => `<li>${b}</li>`).join("")}</ul>
+        </div>`
+      )
+      .join("");
+    meta.innerHTML = `
+      <div class="meta-box">
+        <div class="meta-kicker">EDUCATION</div>
+        ${eduHtml}
+      </div>
+      <div class="meta-box">
+        <div class="meta-kicker">CREATIVE &amp; AI TOOLKIT</div>
+        <div class="meta-pills">${r.skills.creative.split(",").map((s) => `<span class="meta-pill">${s.trim()}</span>`).join("")}</div>
+      </div>
+      <div class="meta-box">
+        <div class="meta-kicker">ANALYTICS &amp; INTERESTS</div>
+        <p class="meta-txt"><b>Technical:</b> ${r.skills.analytics}</p>
+        <p class="meta-txt"><b>Interests:</b> ${r.skills.interests}</p>
+      </div>`;
+  }
 }
 
 function renderAll() {
@@ -432,7 +499,6 @@ function renderAll() {
   renderCampaigns();
   renderDream();
   renderWork();
-  renderSocial();
   renderEditorial();
   renderScreening();
   renderPractice();
@@ -469,7 +535,12 @@ function openModal(p) {
     <p class="plate-summary">${p.summary}</p>
     <ul class="plate-bullets">${p.highlights.map((h) => `<li>${h}</li>`).join("")}</ul>
     <div class="tag-matrix">${p.tools.map((t) => `<span class="tag-sq">${t}</span>`).join("")}</div>
+    ${p.campaignIndex != null ? `<button class="arch-btn arch-btn--fuchsia arch-btn--sm" type="button" id="modalJumpCamp">OPEN CAMPAIGN MOCKUP</button>` : ""}
     ${p.liveMicrosite ? `<a href="${p.liveMicrosite}" class="arch-btn arch-btn--fuchsia arch-btn--sm">${p.liveMicrositeLabel}</a>` : ""}`;
+  $("#modalJumpCamp")?.addEventListener("click", () => {
+    closeModal();
+    openCampaignFromPlate(p.campaignIndex);
+  });
   modal.classList.add("is-open");
   modal.setAttribute("aria-hidden", "false");
   state.lenis?.stop();
@@ -807,6 +878,7 @@ async function boot() {
       $$("#resumeFilters .tab-line").forEach((x) => x.classList.remove("is-active"));
       tab.classList.add("is-active");
       state.resumeFilter = tab.dataset.filter;
+      state.selectedMetricOrg = "";
       renderResume();
       ScrollTrigger?.refresh();
     })
