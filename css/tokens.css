@@ -16,7 +16,7 @@
   --border-strong: rgba(255, 243, 230, 0.42);
   --glass: rgba(74, 11, 18, 0.86);
   --title-stroke: rgba(255, 243, 230, 0.85);
-  --gold: #f6cf4a;
+  --gold: #fbf1a4;
 
   /* Contrast rooms: clear turquoise sea with white lace */
   --surface-light: #0f6f7c;
@@ -25,9 +25,9 @@
   --ink-muted-light: rgba(255, 250, 243, 0.82);
   --border-light: rgba(255, 250, 243, 0.24);
   --border-light-strong: rgba(255, 250, 243, 0.52);
-  --contrast-accent: #f6cf4a;
-  --contrast-hot: #ff8cc0;
-  --contrast-teal: #f6cf4a;
+  --contrast-accent: #fbf1a4;
+  --contrast-hot: #ff2b97;
+  --contrast-teal: #fbf1a4;
   --contrast-lace-opacity: 0.2;
 
   /* Light rooms: pearl paper */
@@ -45,7 +45,7 @@
   --coral: #e8735f;
   --tomato: #d42f86;
   --bistro: #4f9f86;
-  --python: #f2c84b;
+  --python: #fbf1a4;
   --velvet: #d42f86;
   --brass: #b98a3e;
   --chartreuse: #a8c92f;
@@ -75,7 +75,7 @@
   --border-strong: rgba(36, 23, 27, 0.4);
   --glass: rgba(246, 239, 233, 0.86);
   --title-stroke: rgba(36, 23, 27, 0.85);
-  --gold: #b07a2a;
+  --gold: #d0bd62;
   --lace-blend: normal;
   --lace-opacity: 0.16;
 }
@@ -92,7 +92,7 @@
   --border-strong: rgba(247, 239, 230, 0.36);
   --glass: rgba(20, 34, 59, 0.85);
   --title-stroke: rgba(247, 239, 230, 0.75);
-  --gold: #f2c84b;
+  --gold: #fbf1a4;
   --lace-blend: screen;
   --lace-opacity: 0.14;
 }
@@ -109,7 +109,7 @@
   --border-strong: rgba(244, 240, 232, 0.36);
   --glass: rgba(7, 29, 58, 0.84);
   --title-stroke: rgba(244, 240, 232, 0.65);
-  --gold: #f2c84b;
+  --gold: #fbf1a4;
 
   --surface-light: #f6f2ea;
   --surface-light-2: #ebe5d9;

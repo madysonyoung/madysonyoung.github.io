@@ -67,7 +67,7 @@ function renderCover() {
   const h = state.data.hero;
   const [first, ...rest] = state.data.intro.name.split(" ");
   $("#introScript").textContent = state.data.intro.script;
-  $("#introName").innerHTML = `${first} <span class="cheetah-fill">${rest.join(" ")}</span>`;
+  $("#introName").innerHTML = `${first} <span class="leopard-fill">${rest.join(" ")}</span>`;
 
   $("#coverMedia").innerHTML = `${mediaTag(h.cover.src, h.cover.type, "Portfolio cover")}${uploadSlot("hero.cover", "Drop your cover photo")}`;
   $("#coverScript").textContent = h.script;
@@ -698,7 +698,7 @@ function toggleDrawer(forceClose = false) {
   open ? state.lenis?.stop() : state.lenis?.start();
 }
 
-const sparkleColors = ["rgba(255, 250, 238, 0.85)", "#f6cf4a", "rgba(255, 244, 214, 0.78)", "#fffaf0"];
+const sparkleColors = ["rgba(255, 250, 238, 0.88)", "#fbf1a4", "rgba(255, 248, 214, 0.8)", "#fffaf0"];
 const sparkleGlyphs = ["✦", "✧", "⋆", "✦"];
 
 function initSparkles() {
@@ -719,26 +719,49 @@ function initSparkles() {
   });
 }
 
-function initPixieDust() {
+function initBubbleTrail() {
   if (reduceMotion || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
   let last = 0;
   let live = 0;
+  let lastX = -999;
+  let lastY = -999;
+  const glintTones = ["#fffaf0", "#fbf1a4", "#d9f4f7"];
+
   addEventListener("mousemove", (e) => {
     const now = performance.now();
-    if (now - last < 45 || live > 26) return;
+    const dist = Math.hypot(e.clientX - lastX, e.clientY - lastY);
+    if (now - last < 52 || dist < 12 || live > 20) return;
     last = now;
-    const p = document.createElement("span");
-    p.className = "pixie";
-    p.textContent = sparkleGlyphs[Math.floor(Math.random() * sparkleGlyphs.length)];
-    p.style.left = `${e.clientX + (Math.random() * 16 - 8)}px`;
-    p.style.top = `${e.clientY + (Math.random() * 16 - 8)}px`;
-    p.style.setProperty("--c", sparkleColors[Math.floor(Math.random() * sparkleColors.length)]);
-    p.style.setProperty("--s", `${8 + Math.random() * 9}px`);
-    p.style.setProperty("--dx", `${Math.random() * 30 - 15}px`);
-    p.style.setProperty("--dy", `${20 + Math.random() * 30}px`);
-    document.body.appendChild(p);
+    lastX = e.clientX;
+    lastY = e.clientY;
+
+    const isGlint = Math.random() < 0.28;
+    const node = document.createElement("span");
+    const dur = isGlint ? 820 + Math.random() * 300 : 1050 + Math.random() * 450;
+
+    if (isGlint) {
+      node.className = "irid-glint";
+      node.textContent = Math.random() < 0.5 ? "✦" : "✧";
+      node.style.setProperty("--sz", `${7 + Math.random() * 5}px`);
+      node.style.setProperty("--c", glintTones[Math.floor(Math.random() * glintTones.length)]);
+      node.style.setProperty("--dx", `${Math.random() * 24 - 12}px`);
+      node.style.setProperty("--dy", `${-(12 + Math.random() * 22)}px`);
+    } else {
+      node.className = "irid-bubble";
+      node.style.setProperty("--sz", `${9 + Math.random() * 11}px`);
+      node.style.setProperty("--dx", `${Math.random() * 34 - 17}px`);
+      node.style.setProperty("--dy", `${-(22 + Math.random() * 34)}px`);
+    }
+
+    node.style.left = `${e.clientX + (Math.random() * 14 - 7)}px`;
+    node.style.top = `${e.clientY + (Math.random() * 14 - 7)}px`;
+    node.style.setProperty("--dur", `${dur}ms`);
+    document.body.appendChild(node);
     live++;
-    setTimeout(() => { p.remove(); live--; }, 950);
+    setTimeout(() => {
+      node.remove();
+      live--;
+    }, dur + 60);
   });
 }
 
@@ -759,6 +782,7 @@ async function boot() {
   renderAll();
   initCursor();
   initSparkles();
+  initBubbleTrail();
 
   $$("[data-set-theme]").forEach((b) =>
     b.addEventListener("click", () => {

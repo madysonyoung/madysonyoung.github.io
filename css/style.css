@@ -125,6 +125,7 @@ em { font-style: normal; }
   display: grid;
   place-items: center;
   overflow: hidden;
+  --title-stroke: rgba(255, 250, 242, 0.92);
   --cheetah-stroke: rgba(255, 250, 242, 0.92);
 }
 
@@ -211,7 +212,7 @@ em { font-style: normal; }
 .intro-beam {
   width: 0%;
   height: 100%;
-  background: #f6cf4a;
+  background: #fbf1a4;
 }
 
 .intro-skip {
@@ -386,7 +387,7 @@ em { font-style: normal; }
 .theme-sq.is-active { outline: 2px solid var(--text); outline-offset: 1px; }
 .theme-sq[data-set-theme="closet"] { background: linear-gradient(135deg, #6e1018 50%, #18a2b0 50%); }
 .theme-sq[data-set-theme="pearl"] { background: linear-gradient(135deg, #f6efe9 50%, #d42f86 50%); }
-.theme-sq[data-set-theme="bluehour"] { background: linear-gradient(135deg, #14223b 50%, #f2c84b 50%); }
+.theme-sq[data-set-theme="bluehour"] { background: linear-gradient(135deg, #14223b 50%, #fbf1a4 50%); }
 
 .burger {
   display: none;
@@ -590,12 +591,17 @@ body.drawer-open .drawer { transform: translateY(0); pointer-events: auto; }
   letter-spacing: -0.04em;
   text-align: right;
   background:
-    linear-gradient(rgba(255, 210, 150, 0.12), rgba(255, 210, 150, 0.12)),
-    url("../media/pearl-shell.jpg") center / 420px auto;
+    linear-gradient(rgba(255, 224, 154, 0.24), rgba(242, 192, 92, 0.14)),
+    url("../media/leopard-texture.jpg") center / 340px auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(1.2px 0 0 var(--title-stroke)) drop-shadow(-1.2px 0 0 var(--title-stroke)) drop-shadow(0 1.2px 0 var(--title-stroke)) drop-shadow(0 -1.2px 0 var(--title-stroke));
+  filter:
+    brightness(1.24) contrast(1.12)
+    drop-shadow(1.2px 0 0 var(--title-stroke))
+    drop-shadow(-1.2px 0 0 var(--title-stroke))
+    drop-shadow(0 1.2px 0 var(--title-stroke))
+    drop-shadow(0 -1.2px 0 var(--title-stroke));
 }
 
 .hero-statement {
@@ -808,8 +814,42 @@ body.drawer-open .drawer { transform: translateY(0); pointer-events: auto; }
 }
 
 /* =========================================================
-   ROOM II · ETHOS & MATERIAL PLATES
+   ROOM II · ETHOS & MATERIAL PLATES (Lighter Sparkling Ocean)
    ========================================================= */
+.ethos {
+  background:
+    linear-gradient(155deg, rgba(72, 160, 174, 0.7) 0%, rgba(52, 140, 156, 0.62) 52%, rgba(62, 152, 168, 0.72) 100%),
+    url("../media/pasted/sparkling-sea.jpg") center / cover;
+  --contrast-accent: #fbf1a4;
+  --contrast-teal: #fbf1a4;
+  --contrast-hot: #ff2b97;
+  --contrast-lace-opacity: 0.18;
+}
+
+.ethos .manifesto {
+  color: #ffffff;
+  text-shadow: 0 2px 16px rgba(9, 44, 54, 0.34);
+}
+
+.ethos .manifesto .w.is-hot {
+  color: #ff2b97;
+  text-shadow: 0 2px 14px rgba(16, 20, 34, 0.36);
+}
+
+.ethos .manifesto .w.is-teal {
+  color: #fbf1a4;
+}
+
+.ethos .chroma-chip {
+  background: rgba(14, 58, 70, 0.26);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.ethos .chroma-chip:hover {
+  background: rgba(14, 58, 70, 0.44);
+}
+
 .ethos-grid {
   display: grid;
   grid-template-columns: 1.08fr 0.92fr;
@@ -1738,6 +1778,74 @@ body.curator-active [data-editable] {
   100% { opacity: 0; transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, 30px))) scale(0.2) rotate(140deg); }
 }
 
+/* Chic iridescent glass soap bubbles & pearl glints on cursor move */
+.irid-bubble {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9400;
+  width: var(--sz, 14px);
+  height: var(--sz, 14px);
+  border-radius: 50%;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.25) 18%, transparent 38%),
+    radial-gradient(circle at 72% 76%, rgba(255, 198, 232, 0.34) 0%, rgba(144, 226, 236, 0.26) 48%, rgba(251, 241, 164, 0.22) 82%, transparent 100%);
+  border: 1px solid rgba(255, 255, 255, 0.52);
+  box-shadow:
+    inset -2px -2px 5px rgba(255, 145, 212, 0.36),
+    inset 2px 2px 5px rgba(136, 224, 236, 0.42),
+    0 0 8px rgba(255, 250, 238, 0.2);
+  animation: bubbleDrift var(--dur, 1.15s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.irid-glint {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9400;
+  pointer-events: none;
+  font-size: var(--sz, 10px);
+  line-height: 1;
+  color: var(--c, #fffaf0);
+  text-shadow: 0 0 8px rgba(251, 241, 164, 0.65), 0 0 4px rgba(140, 208, 217, 0.5);
+  animation: glintFloat var(--dur, 0.95s) ease-out forwards;
+}
+
+@keyframes bubbleDrift {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.45);
+  }
+  18% {
+    opacity: 0.9;
+    transform: translate(calc(-50% + var(--dx, 0px) * 0.25), calc(-50% + var(--dy, -30px) * 0.22)) scale(1);
+  }
+  82% {
+    opacity: 0.62;
+    transform: translate(calc(-50% + var(--dx, 0px) * 0.88), calc(-50% + var(--dy, -30px) * 0.85)) scale(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, -30px))) scale(1.22);
+  }
+}
+
+@keyframes glintFloat {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+  }
+  25% {
+    opacity: 0.95;
+    transform: translate(calc(-50% + var(--dx, 0px) * 0.3), calc(-50% + var(--dy, -18px) * 0.3)) scale(1) rotate(25deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, -18px))) scale(0.35) rotate(85deg);
+  }
+}
+
 /* =========================================================
    RESPONSIVE (TABLET & MOBILE — ZERO OVERFLOW)
    ========================================================= */
@@ -1815,7 +1923,7 @@ body.curator-active [data-editable] {
   font-family: var(--font-script);
   font-size: clamp(2.6rem, 6vw, 4.6rem);
   line-height: 1;
-  color: #f6cf4a;
+  color: #fbf1a4;
   text-shadow: 0 3px 18px rgba(7, 30, 38, 0.5);
   margin-bottom: 6px;
   opacity: 0;
@@ -1893,7 +2001,7 @@ body.curator-active [data-editable] {
   line-height: 1.08;
   letter-spacing: 0.16em;
   text-align: center;
-  color: #36dde8;
+  color: #8ad0d8;
   text-shadow: 0 4px 22px rgba(24, 4, 8, 0.88), 0 1px 4px rgba(24, 4, 8, 0.82);
 }
 
@@ -2063,7 +2171,7 @@ body.curator-active [data-editable] {
   border-radius: 50%;
 }
 
-.big-idea-k { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; color: #f6cf4a; margin-bottom: 10px; }
+.big-idea-k { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; color: #fbf1a4; margin-bottom: 10px; }
 .big-idea p { position: relative; z-index: 1; font-family: var(--font-display); font-weight: 600; font-size: clamp(1rem, 1.35vw, 1.18rem); line-height: 1.4; }
 
 .camp-body {
