@@ -1,5 +1,5 @@
 {
-  "theme": "riviera",
+  "theme": "satin",
   "profile": {
     "name": "Madyson Young",
     "monogram": "MY",
@@ -10,25 +10,21 @@
     "resumePdf": "media/Madyson_Young_Resume.pdf"
   },
   "intro": {
-    "kicker": "EXHIBITION 01 · BRAND, DESIGN & SOCIAL",
+    "script": "portfolio",
     "name": "Madyson Young"
   },
   "hero": {
-    "eyebrow": "CREATIVE DIRECTION · BRAND CREATION · SOCIAL POSITIONING",
+    "script": "portfolio",
+    "caps": [
+      "MARKETING",
+      "+",
+      "DESIGN"
+    ],
     "headlineLine1": "Madyson",
     "headlineLine2": "Young",
-    "statement": "Building visual worlds, brand identities, and cultural momentum for creators, influencers, and modern founders.",
-    "subcopy": "Creative projects, design systems, social media management, short-form editing, and live interactive launches. Based in San Diego and Los Angeles starting January 2027.",
-    "focal": {
-      "label": "PLATE 00 · PORTRAIT",
-      "caption": "Replace with your portrait in Curator Mode",
-      "src": "media/portrait-standin.jpg",
-      "type": "image"
-    },
-    "swatch": {
-      "label": "MATERIAL STUDY · 01",
-      "caption": "Calla lilies, Aegean blue & lace",
-      "src": "media/calla-ocean.jpg",
+    "kicker": "BRAND · SOCIAL · CREATIVE · SAN DIEGO & LA 2027",
+    "cover": {
+      "src": "media/hero-heel.jpg",
       "type": "image"
     }
   },
@@ -68,7 +64,13 @@
       "org": "Full Picture Productions · Los Angeles, CA",
       "title": "Edikted x Tinder: The Match House",
       "summary": "Developed the end-to-end Los Angeles pop-up concept, visual pitch deck, activation plan, and influencer and brand-partner outreach.",
-      "tools": ["Adobe Illustrator", "Canva", "TikTok", "Instagram", "Influencer Outreach"],
+      "tools": [
+        "Adobe Illustrator",
+        "Canva",
+        "TikTok",
+        "Instagram",
+        "Influencer Outreach"
+      ],
       "highlights": [
         "Built the full pitch deck detailing creative vision, layout, and event specifics",
         "Conducted targeted outreach to creators and partners aligned with both brands",
@@ -87,7 +89,13 @@
       "org": "View AI · Provo, UT & New York",
       "title": "View AI: Modernizing Tech Branding",
       "summary": "Owned brand design, visual content, and social positioning for a dental technology startup, starred on camera in their promotional ad, and represented the brand at a New York conference.",
-      "tools": ["Brand Design", "Canva", "AI Content Tools", "On-Camera Ad", "NYC Trade Show"],
+      "tools": [
+        "Brand Design",
+        "Canva",
+        "AI Content Tools",
+        "On-Camera Ad",
+        "NYC Trade Show"
+      ],
       "highlights": [
         "Elevated startup visual identity and social presence to support B2B lead generation",
         "Created promotional graphics and campaigns using Canva and AI content workflows",
@@ -106,7 +114,12 @@
       "org": "Five Sushi Brothers · BYU On-Campus Internship",
       "title": "+50% Engagement & 2,000+ Followers",
       "summary": "Led a full Instagram strategy and creative revamp as Strategic Team Leader, translating brand personality into consistent audience growth and local sales.",
-      "tools": ["Instagram Strategy", "Social Positioning", "Content Direction", "Analytics"],
+      "tools": [
+        "Instagram Strategy",
+        "Social Positioning",
+        "Content Direction",
+        "Analytics"
+      ],
       "highlights": [
         "Increased Instagram engagement by 50% and added 2,000+ followers in four months",
         "Directed visual cohesion and campaign cadence across the team",
@@ -125,7 +138,12 @@
       "org": "Visual Archive · Pinterest & Illustrator",
       "title": "Brand Identity Kits",
       "summary": "A spot for your saved Pinterest boards, Illustrator layouts, and brand identity concepts. Drop your own files in with Curator Mode.",
-      "tools": ["Adobe Illustrator", "Canva", "Vision Boards", "Color Systems"],
+      "tools": [
+        "Adobe Illustrator",
+        "Canva",
+        "Vision Boards",
+        "Color Systems"
+      ],
       "highlights": [
         "Built for creator merch drops, beauty and fashion identities, and visual direction",
         "Replace this frame anytime with your own lookbooks, slides, or Pinterest boards"
@@ -143,7 +161,12 @@
       "org": "Digital Drops & Launch Pages",
       "title": "Live Launch Sites",
       "summary": "Beyond slides and static feeds: I design and build launch pages, waitlists, and digital lookbooks that turn creator campaigns into real destinations.",
-      "tools": ["Interactive Landing Pages", "HTML", "Motion", "Conversion Design"],
+      "tools": [
+        "Interactive Landing Pages",
+        "HTML",
+        "Motion",
+        "Conversion Design"
+      ],
       "highlights": [
         "Fast concept-to-live-page execution without waiting weeks on engineering",
         "Swap in screenshots or live links as you publish new creator and brand pages"
@@ -227,12 +250,36 @@
     }
   ],
   "metrics": [
-    { "value": "+2,000", "label": "Followers Added", "detail": "Five Sushi Brothers, 4 months" },
-    { "value": "+50%", "label": "Engagement Lift", "detail": "Instagram strategy revamp" },
-    { "value": "+98%", "label": "Page Growth", "detail": "Youth community launch" },
-    { "value": "+25%", "label": "Social & Web", "detail": "Coast Property Management" },
-    { "value": "+23%", "label": "Daily Content", "detail": "Crisp Catering" },
-    { "value": "3.87", "label": "BYU Marriott GPA", "detail": "Dean's List · BS Marketing" }
+    {
+      "value": "+2,000",
+      "label": "Followers Added",
+      "detail": "Five Sushi Brothers, 4 months"
+    },
+    {
+      "value": "+50%",
+      "label": "Engagement Lift",
+      "detail": "Instagram strategy revamp"
+    },
+    {
+      "value": "+98%",
+      "label": "Page Growth",
+      "detail": "Youth community launch"
+    },
+    {
+      "value": "+25%",
+      "label": "Social & Web",
+      "detail": "Coast Property Management"
+    },
+    {
+      "value": "+23%",
+      "label": "Daily Content",
+      "detail": "Crisp Catering"
+    },
+    {
+      "value": "3.87",
+      "label": "BYU Marriott GPA",
+      "detail": "Dean's List · BS Marketing"
+    }
   ],
   "resume": {
     "education": [
@@ -264,7 +311,11 @@
         "loc": "Provo, UT",
         "role": "Brand Content and Social Media Manager",
         "date": "Jun 2026 - Present",
-        "tags": ["brand", "events", "analytics"],
+        "tags": [
+          "brand",
+          "events",
+          "analytics"
+        ],
         "bullets": [
           "Managed brand design, visual content, and social media for a dental tech startup to help generate B2B leads",
           "Created promotional graphics and marketing content using Canva and AI content generation tools",
@@ -278,7 +329,10 @@
         "loc": "Los Angeles, CA",
         "role": "Marketing Intern",
         "date": "Jun - Jul 2025",
-        "tags": ["brand", "events"],
+        "tags": [
+          "brand",
+          "events"
+        ],
         "bullets": [
           "Built a pitch deck and event plan for an Edikted x Tinder pop-up campaign and reached out to influencers and partners",
           "Created vision boards, creative plans, and slide decks using Adobe Illustrator, Canva, TikTok, and Instagram for corporate parties, podcasts, pop-ups, and concerts",
@@ -291,7 +345,10 @@
         "loc": "Inlet Beach, FL",
         "role": "Marketing Intern",
         "date": "May - Jul 2024",
-        "tags": ["brand", "analytics"],
+        "tags": [
+          "brand",
+          "analytics"
+        ],
         "bullets": [
           "Updated social media and website content, increasing audience engagement by 25%",
           "Secured new properties by reaching out directly to local realtors and homeowners"
@@ -303,7 +360,10 @@
         "loc": "Provo, UT",
         "role": "Strategic Team Leader",
         "date": "Jan - Apr 2024",
-        "tags": ["brand", "analytics"],
+        "tags": [
+          "brand",
+          "analytics"
+        ],
         "bullets": [
           "Revamped the Instagram strategy, increasing engagement by 50% and adding 2,000+ followers in four months",
           "Drove brand awareness and sales growth through refreshed social media campaigns"
@@ -315,7 +375,10 @@
         "loc": "Provo, UT",
         "role": "Catering Officer",
         "date": "Jun - Oct 2022",
-        "tags": ["brand", "events"],
+        "tags": [
+          "brand",
+          "events"
+        ],
         "bullets": [
           "Created daily social media posts and content that increased engagement by 23%",
           "Coordinated communication between catering staff and clients during events to improve customer satisfaction"
@@ -327,7 +390,9 @@
         "loc": "Mesa, AZ",
         "role": "Social Media Coordinator (Volunteer)",
         "date": "Aug 2021 - Apr 2023",
-        "tags": ["brand"],
+        "tags": [
+          "brand"
+        ],
         "bullets": [
           "Created an Instagram account focused on youth mental health awareness, posting daily content and increasing page engagement by 98%"
         ]
@@ -338,5 +403,488 @@
       "analytics": "Excel, Tableau, SQL, VBA, HTML, PowerPoint, Word, market research, accounting",
       "interests": "Fashion, beauty and design marketing, aesthetic visual content and storytelling, brand events, travel, lifestyle alignment"
     }
+  },
+  "about": {
+    "eyebrow": "ABOUT ME",
+    "statement": "Building visual worlds, brand identities, and cultural momentum for creators, influencers, and modern founders.",
+    "subcopy": "Creative projects, design help, social positioning, social media management, short-form editing, and live launch pages. Based in San Diego and Los Angeles starting January 2027.",
+    "focal": {
+      "label": "PLATE 00 · PORTRAIT",
+      "caption": "Replace with your portrait in Curator Mode",
+      "src": "media/portrait-standin.jpg",
+      "type": "image"
+    },
+    "swatch": {
+      "label": "MATERIAL STUDY · 01",
+      "caption": "Calla lilies, Aegean blue & lace",
+      "src": "media/calla-ocean.jpg",
+      "type": "image"
+    }
+  },
+  "campaigns": [
+    {
+      "id": "rhode",
+      "brand": "Rhode",
+      "handle": "@rhode",
+      "accent": "cherry",
+      "campaignName": "Glazed in the Med",
+      "tagline": "A Euro-summer glaze, brought home to the California coast.",
+      "brief": "Launch a limited summer lip shade to Gen Z and millennial beauty fans and own the Euro-summer glow moment.",
+      "bigIdea": "Glazed Hour: every day at golden hour, creators post their glaze in the last light of the day. One look, one sunset, one shade.",
+      "audience": "18 to 30 beauty lovers who save GRWMs, plan summer trips, and buy what their favorite creators actually reapply.",
+      "creators": [
+        "Clean-girl beauty creators",
+        "Euro-summer travel creators",
+        "SoCal lifestyle micro-creators",
+        "Licensed aestheticians"
+      ],
+      "launch": "A Glaze Kiosk on a Malibu pier at sunset: free touch-ups, a lace-draped photo moment, and a golden-hour content hour for invited creators.",
+      "kpis": [
+        "#GlazedHour posts in launch week",
+        "Saves and shares per creator post",
+        "Sell-through of the limited shade",
+        "Kiosk visitors and email sign-ups"
+      ],
+      "tiktoks": [
+        {
+          "hook": "POV: it's 7:42pm in Positano and your lips are doing the most",
+          "shot": "Golden-hour selfie cam, slow reapply, sunset in the reflection",
+          "format": "7s loop · trending audio"
+        },
+        {
+          "hook": "I only packed one lip product for 10 days in Europe",
+          "shot": "Packing ASMR, then an outfit-by-outfit reapply montage",
+          "format": "Carousel + 20s Reel"
+        },
+        {
+          "hook": "Rating my glaze at every golden hour this week",
+          "shot": "Daily 3s clips stitched into a sunset scorecard",
+          "format": "5-part series"
+        }
+      ],
+      "feed": [
+        {
+          "id": "rh-1",
+          "type": "image",
+          "src": "media/rhode-lip.jpg"
+        },
+        {
+          "id": "rh-2",
+          "type": "text",
+          "style": "cream",
+          "text": "glazed hour"
+        },
+        {
+          "id": "rh-3",
+          "type": "image",
+          "src": "media/rhode-glow.jpg"
+        },
+        {
+          "id": "rh-4",
+          "type": "text",
+          "style": "cobalt",
+          "text": "7:42 PM"
+        },
+        {
+          "id": "rh-5",
+          "type": "image",
+          "src": "media/calla-ocean.jpg"
+        },
+        {
+          "id": "rh-6",
+          "type": "text",
+          "style": "lace",
+          "text": "one shade, every sunset"
+        },
+        {
+          "id": "rh-7",
+          "type": "text",
+          "style": "satin",
+          "text": "limited summer shade"
+        },
+        {
+          "id": "rh-8",
+          "type": "image",
+          "src": "media/rhode-glow.jpg"
+        },
+        {
+          "id": "rh-9",
+          "type": "text",
+          "style": "cherry",
+          "text": "MALIBU PIER · SUNSET"
+        }
+      ]
+    },
+    {
+      "id": "frankies",
+      "brand": "Frankies Bikinis",
+      "handle": "@frankiesbikinis",
+      "accent": "ocean",
+      "campaignName": "Mamma Mia Summer",
+      "tagline": "A swim drop shot like a postcard from a Greek island.",
+      "brief": "Introduce a cobalt-and-lace summer collection and grow a Euro-summer creator community around it.",
+      "bigIdea": "Postcards from the Island: every order ships with a vintage postcard, and creators film the postcard-to-real-life transition.",
+      "audience": "18 to 28 swim shoppers planning a big summer trip, inspired by travel TikTok and vintage film.",
+      "creators": [
+        "Travel and swim creators",
+        "Vintage fashion stylists",
+        "Ocean and surf creators",
+        "Micro-creators in Greece and Italy"
+      ],
+      "launch": "A creator trip to a whitewashed Greek villa set, plus a Postcard Shop pop-up in Venice Beach where shoppers mail a real postcard.",
+      "kpis": [
+        "Content pieces from the creator trip",
+        "Engagement rate vs. the last summer drop",
+        "Postcard Shop foot traffic",
+        "Collection sell-through in 30 days"
+      ],
+      "tiktoks": [
+        {
+          "hook": "Turning vintage postcards into real life, swimsuit edition",
+          "shot": "Hold a postcard to camera, match cut to the creator in the same pose",
+          "format": "Transition Reel"
+        },
+        {
+          "hook": "What I wore every day on a Greek island",
+          "shot": "Daily outfit roll with location pins and sea sounds",
+          "format": "Photo dump + 15s Reel"
+        },
+        {
+          "hook": "Packing for Mykonos with only cobalt and white",
+          "shot": "Overhead packing, color-coded, lace sarong reveal",
+          "format": "Packing ASMR"
+        }
+      ],
+      "feed": [
+        {
+          "id": "fr-1",
+          "type": "text",
+          "style": "cobalt",
+          "text": "postcards from the island"
+        },
+        {
+          "id": "fr-2",
+          "type": "image",
+          "src": "media/frankies-steps.jpg"
+        },
+        {
+          "id": "fr-3",
+          "type": "text",
+          "style": "cream",
+          "text": "mamma mia"
+        },
+        {
+          "id": "fr-4",
+          "type": "image",
+          "src": "media/frankies-flat.jpg"
+        },
+        {
+          "id": "fr-5",
+          "type": "text",
+          "style": "lace",
+          "text": "cobalt & lace"
+        },
+        {
+          "id": "fr-6",
+          "type": "image",
+          "src": "media/euro-lace.jpg"
+        },
+        {
+          "id": "fr-7",
+          "type": "image",
+          "src": "media/calla-ocean.jpg"
+        },
+        {
+          "id": "fr-8",
+          "type": "text",
+          "style": "satin",
+          "text": "wish you were here"
+        },
+        {
+          "id": "fr-9",
+          "type": "image",
+          "src": "media/frankies-steps.jpg"
+        }
+      ]
+    },
+    {
+      "id": "levis",
+      "brand": "Levi's",
+      "handle": "@levis",
+      "accent": "turquoise",
+      "campaignName": "Worn In, Passed Down",
+      "tagline": "Vintage denim and the stories that come with it.",
+      "brief": "Make vintage-inspired denim feel personal to Gen Z thrifters and grow in-store repair and tailoring.",
+      "bigIdea": "Every pair has a past: creators trade jeans with a parent or grandparent, restyle them, and tell the story of who wore them first.",
+      "audience": "18 to 30 thrifters and vintage lovers who care about quality, sustainability, and style that lasts.",
+      "creators": [
+        "Thrift and vintage stylists",
+        "Family storytelling creators",
+        "Sustainable fashion voices",
+        "Local tailors and makers"
+      ],
+      "launch": "The Repair Room pop-up in LA: free tailoring, patching, and embroidery, with a wall of handwritten denim stories.",
+      "kpis": [
+        "Story submissions and UGC posts",
+        "Repair Room appointments",
+        "Average watch time on story videos",
+        "Lift in repair and tailoring revenue"
+      ],
+      "tiktoks": [
+        {
+          "hook": "I asked my mom for her jeans from 1998",
+          "shot": "Closet dig, try-on, side by side with an old photo",
+          "format": "Storytime · 30s"
+        },
+        {
+          "hook": "3 ways to wear the same vintage pair this week",
+          "shot": "Outfit changes on the beat, Euro summer to night out",
+          "format": "Styling Reel"
+        },
+        {
+          "hook": "Watching a tailor save my favorite jeans",
+          "shot": "Close-up repair ASMR inside The Repair Room",
+          "format": "Process video"
+        }
+      ],
+      "feed": [
+        {
+          "id": "lv-1",
+          "type": "image",
+          "src": "media/levis-stack.jpg"
+        },
+        {
+          "id": "lv-2",
+          "type": "text",
+          "style": "leopard",
+          "text": "worn in"
+        },
+        {
+          "id": "lv-3",
+          "type": "image",
+          "src": "media/levis-sea.jpg"
+        },
+        {
+          "id": "lv-4",
+          "type": "text",
+          "style": "cream",
+          "text": "passed down"
+        },
+        {
+          "id": "lv-5",
+          "type": "text",
+          "style": "cobalt",
+          "text": "THE REPAIR ROOM · LA"
+        },
+        {
+          "id": "lv-6",
+          "type": "image",
+          "src": "media/leopard-texture.jpg"
+        },
+        {
+          "id": "lv-7",
+          "type": "text",
+          "style": "satin",
+          "text": "every pair has a past"
+        },
+        {
+          "id": "lv-8",
+          "type": "image",
+          "src": "media/levis-stack.jpg"
+        },
+        {
+          "id": "lv-9",
+          "type": "text",
+          "style": "cherry",
+          "text": "since 1998"
+        }
+      ]
+    },
+    {
+      "id": "poppi",
+      "brand": "Poppi",
+      "handle": "@drinkpoppi",
+      "accent": "fuchsia",
+      "campaignName": "Picnic Club",
+      "tagline": "Soda, sunshine, and a seat at the table.",
+      "brief": "Grow summer awareness with Gen Z by making Poppi the default drink of beach picnics and hangouts.",
+      "bigIdea": "Poppi Picnic Club: a summer series of beach picnics where every flavor gets its own color, playlist, and table setting.",
+      "audience": "18 to 28 social planners who love hosting, picnics, and colorful content.",
+      "creators": [
+        "Hosting and tablescape creators",
+        "SoCal beach lifestyle creators",
+        "Food and recipe creators",
+        "College ambassadors"
+      ],
+      "launch": "Weekly Picnic Club pop-ups on San Diego and Santa Monica beaches with lace-and-gingham setups and a flavor-matching photo booth.",
+      "kpis": [
+        "Picnic Club RSVPs and attendance",
+        "UGC posts using the picnic setups",
+        "Follower growth during the series",
+        "Retail sales lift near pop-up beaches"
+      ],
+      "tiktoks": [
+        {
+          "hook": "Setting up the most aesthetic beach picnic for my friends",
+          "shot": "Time-lapse setup, lace and gingham, friends arriving",
+          "format": "Time-lapse · 20s"
+        },
+        {
+          "hook": "Matching my whole picnic to my soda flavor",
+          "shot": "Color-coded snacks and decor for each flavor",
+          "format": "Series"
+        },
+        {
+          "hook": "Rating every Picnic Club flavor at golden hour",
+          "shot": "Taste test with a sunset scorecard",
+          "format": "Rating video"
+        }
+      ],
+      "feed": [
+        {
+          "id": "pp-1",
+          "type": "image",
+          "src": "media/poppi-picnic.jpg"
+        },
+        {
+          "id": "pp-2",
+          "type": "text",
+          "style": "cherry",
+          "text": "picnic club"
+        },
+        {
+          "id": "pp-3",
+          "type": "image",
+          "src": "media/poppi-pour.jpg"
+        },
+        {
+          "id": "pp-4",
+          "type": "text",
+          "style": "cream",
+          "text": "pull up a blanket"
+        },
+        {
+          "id": "pp-5",
+          "type": "text",
+          "style": "cobalt",
+          "text": "SANTA MONICA · SAT 4PM"
+        },
+        {
+          "id": "pp-6",
+          "type": "image",
+          "src": "media/poppi-picnic.jpg"
+        },
+        {
+          "id": "pp-7",
+          "type": "text",
+          "style": "lace",
+          "text": "lace & gingham"
+        },
+        {
+          "id": "pp-8",
+          "type": "image",
+          "src": "media/poppi-pour.jpg"
+        },
+        {
+          "id": "pp-9",
+          "type": "text",
+          "style": "satin",
+          "text": "see you at golden hour"
+        }
+      ]
+    }
+  ],
+  "dreamBrands": [
+    "Rhode",
+    "Levi's",
+    "Glossier",
+    "Dairy Boy",
+    "818 Tequila",
+    "Acne Studios",
+    "Frankies Bikinis",
+    "Summer Fridays",
+    "Opiccola",
+    "SKIMS",
+    "Reformation",
+    "Jaded London",
+    "Alo Yoga",
+    "Free People",
+    "Chamberlain Coffee",
+    "Joe & The Juice",
+    "Goop Kitchen",
+    "Poppi",
+    "Bloom",
+    "Olipop",
+    "Liquid Death",
+    "Le Labo",
+    "Salt & Stone",
+    "Blank Street Coffee",
+    "Philz Coffee",
+    "Bon Bon"
+  ],
+  "socialIdeas": {
+    "calendarBrand": "Summer Fridays",
+    "calendar": [
+      {
+        "day": "MON",
+        "idea": "Get ready with me: Monday desk-to-dinner glow",
+        "format": "GRWM Reel"
+      },
+      {
+        "day": "TUE",
+        "idea": "Myth or fact: three lip care questions, answered",
+        "format": "Carousel"
+      },
+      {
+        "day": "WED",
+        "idea": "Creator duet: their routine vs. yours",
+        "format": "Duet"
+      },
+      {
+        "day": "THU",
+        "idea": "Behind the scenes of a product photoshoot",
+        "format": "BTS TikTok"
+      },
+      {
+        "day": "FRI",
+        "idea": "Weekend bag check: what's packed for the coast",
+        "format": "Story poll"
+      },
+      {
+        "day": "SAT",
+        "idea": "Community repost: best summer selfies",
+        "format": "UGC Reel"
+      },
+      {
+        "day": "SUN",
+        "idea": "Slow Sunday reset routine",
+        "format": "Lo-fi vlog"
+      }
+    ],
+    "hooks": [
+      "POV: you finally found the lip balm you'll actually finish",
+      "Things I'd never pack for a Euro summer again",
+      "I wore only vintage for 7 days, here's what happened",
+      "This is your sign to plan the beach picnic",
+      "3 ways to style one pair of vintage jeans",
+      "Rating every coffee order on my street"
+    ],
+    "trends": [
+      {
+        "name": "Riviera core",
+        "why": "Euro-summer aesthetics (lace, linen, cobalt, lemons) keep showing up in fashion and beauty feeds.",
+        "use": "Shoot drops in whitewashed, sunlit sets and lean into travel storytelling."
+      },
+      {
+        "name": "Lo-fi direct flash",
+        "why": "Unpolished flash photo dumps feel personal and get saved and shared.",
+        "use": "Mix flash photos into polished grids so brands feel human."
+      },
+      {
+        "name": "Founder and creator storytelling",
+        "why": "People follow people. Face-to-camera stories build trust faster than ads.",
+        "use": "Build series around one recurring face and one recurring format."
+      }
+    ]
   }
 }

@@ -3,6 +3,7 @@ import { initCurator } from "./curator.js";
 const state = {
   data: null,
   resumeFilter: "all",
+  activeCampaign: 0,
   lenis: null,
   introTl: null,
   galleryST: null,
@@ -25,7 +26,7 @@ function showToast(msg) {
   toastTimer = setTimeout(() => toastEl.classList.remove("is-show"), 3000);
 }
 
-/* ---------------- Media Helpers ---------------- */
+/* ---------------- Helpers ---------------- */
 const isVideo = (src, type) => type === "video" || /\.(mp4|mov|webm|m4v)(\?|$)/i.test(src || "");
 
 function mediaTag(src, type, alt = "") {
@@ -34,74 +35,71 @@ function mediaTag(src, type, alt = "") {
     : `<img src="${src}" alt="${alt}" loading="lazy" />`;
 }
 
-function uploadSlot(path, hint = "Click or drop photo / video") {
+function uploadSlot(path, hint = "Click or drop a photo or video") {
   return `
     <div class="upload-trigger" data-upload-target="${path}">
       <i data-lucide="image-plus" style="width:20px;height:20px;"></i>
-      <span>REPLACE MEDIA</span>
+      <span>REPLACE</span>
       <small>${hint}</small>
     </div>`;
 }
 
-/* ---------------- Theme Switcher ---------------- */
-const themeMeta = {
-  riviera: "#f7f4ee",
-  lagoon: "#071d3a",
-  nocturne: "#0b0a0d",
-};
+function refreshIcons() {
+  if (window.lucide) window.lucide.createIcons();
+}
+
+/* ---------------- Theme ---------------- */
+const themeMeta = { satin: "#1a0b10", riviera: "#f7f4ee", lagoon: "#071d3a" };
 
 function setTheme(name) {
+  if (!themeMeta[name]) name = "satin";
   document.documentElement.setAttribute("data-theme", name);
   if (state.data) state.data.theme = name;
   $$(".theme-sq").forEach((b) => b.classList.toggle("is-active", b.dataset.setTheme === name));
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute("content", themeMeta[name] || "#f7f4ee");
+  if (meta) meta.setAttribute("content", themeMeta[name]);
 }
 
 /* =========================================================
    RENDERERS
    ========================================================= */
-function renderHero() {
+function renderCover() {
   const h = state.data.hero;
-  $("#introKicker").textContent = state.data.intro.kicker;
-  const [firstName, ...rest] = state.data.intro.name.split(" ");
-  $("#introName").innerHTML = `${firstName} <span class="leopard-fill">${rest.join(" ")}</span>`;
+  const [first, ...rest] = state.data.intro.name.split(" ");
+  $("#introScript").textContent = state.data.intro.script;
+  $("#introName").innerHTML = `${first} <span class="leopard-fill">${rest.join(" ")}</span>`;
 
-  $("#heroEyebrow").textContent = h.eyebrow;
+  $("#coverMedia").innerHTML = `${mediaTag(h.cover.src, h.cover.type, "Portfolio cover")}${uploadSlot("hero.cover", "Drop your cover photo")}`;
+  $("#coverScript").textContent = h.script;
+  $("#coverCaps").innerHTML = h.caps.map((c) => `<span class="${c === "+" ? "plus" : ""}">${c}</span>`).join("");
   $("#heroL1").textContent = h.headlineLine1;
   $("#heroL2").textContent = h.headlineLine2;
-  $("#heroStatement").textContent = h.statement;
-  $("#heroSub").textContent = h.subcopy;
+  $("#coverKicker").textContent = h.kicker;
+}
 
+function renderAbout() {
+  const a = state.data.about;
+  $("#heroStatement").textContent = a.statement;
+  $("#heroSub").textContent = a.subcopy;
   $("#heroFocal").innerHTML = `
-    ${mediaTag(h.focal.src, h.focal.type, h.focal.caption)}
-    ${uploadSlot("hero.focal", "Upload a portrait of you")}
-    <figcaption class="plate-placard">
-      <span>${h.focal.label}</span>
-      <small>${h.focal.caption}</small>
-    </figcaption>`;
-
+    ${mediaTag(a.focal.src, a.focal.type, a.focal.caption)}
+    ${uploadSlot("about.focal", "Upload a portrait of you")}
+    <figcaption class="plate-placard"><span>${a.focal.label}</span><small>${a.focal.caption}</small></figcaption>`;
   $("#heroSwatch").innerHTML = `
-    ${mediaTag(h.swatch.src, h.swatch.type, h.swatch.caption)}
-    ${uploadSlot("hero.swatch", "Upload texture or Pinterest study")}
-    <figcaption class="plate-placard">
-      <span>${h.swatch.label}</span>
-      <small>${h.swatch.caption}</small>
-    </figcaption>`;
+    ${mediaTag(a.swatch.src, a.swatch.type, a.swatch.caption)}
+    ${uploadSlot("about.swatch", "Upload an aesthetic photo")}
+    <figcaption class="plate-placard"><span>${a.swatch.label}</span><small>${a.swatch.caption}</small></figcaption>`;
 }
 
 function renderEthos() {
   const e = state.data.ethos;
-  $("#ethosRoom").textContent = e.room;
-
-  const hotWords = new Set(["taste", "favorite", "creators", "brand"]);
-  const tealWords = new Set(["attention", "design", "positioning", "back"]);
+  const hot = new Set(["taste", "favorite", "creators", "brand"]);
+  const teal = new Set(["attention", "design", "positioning", "back"]);
   $("#manifesto").innerHTML = e.statement
     .split(/\s+/)
     .map((w) => {
-      const clean = w.toLowerCase().replace(/[^a-z]/g, "");
-      const cls = hotWords.has(clean) ? " is-hot" : tealWords.has(clean) ? " is-teal" : "";
-      return `<span class="w${cls}">${w}</span>`;
+      const k = w.toLowerCase().replace(/[^a-z]/g, "");
+      return `<span class="w${hot.has(k) ? " is-hot" : teal.has(k) ? " is-teal" : ""}">${w}</span>`;
     })
     .join(" ");
 
@@ -111,35 +109,135 @@ function renderEthos() {
       <figure class="mat-plate">
         <div class="mat-plate-media" data-cursor="MATERIAL">
           ${mediaTag(m.src, m.type, m.name)}
-          ${uploadSlot(`ethos.materials.${i}`, "Swap material or Pinterest save")}
+          ${uploadSlot(`ethos.materials.${i}`, "Swap in a Pinterest save")}
         </div>
-        <figcaption class="mat-plate-foot">
-          <span>${m.code}</span>
-          <strong>${m.name}</strong>
-        </figcaption>
+        <figcaption class="mat-plate-foot"><span>${m.code}</span><strong>${m.name}</strong></figcaption>
       </figure>`
     )
     .join("");
 }
 
-function updateGalleryIndicator(idx) {
-  const total = state.data.plates.length;
-  const clamped = Math.max(0, Math.min(total - 1, idx));
-  state.activePlate = clamped;
-  $("#galleryCounter").textContent = `PLATE ${String(clamped + 1).padStart(2, "0")} · ${String(total).padStart(2, "0")}`;
-  const pct = ((clamped + 1) / total) * 100;
-  $("#galleryRailFill").style.width = `${pct}%`;
+function feedTile(t, ci, j) {
+  const slot = uploadSlot(`campaigns.${ci}.feed.${j}`, "Drop a photo");
+  if (t.type === "text") {
+    return `<div class="tile tile--${t.style}"><div class="tile-text">${t.text}</div>${slot}</div>`;
+  }
+  return `<div class="tile">${mediaTag(t.src, t.type, "")}${slot}</div>`;
 }
 
-function renderExhibition() {
+function renderCampaigns(animate = false) {
+  const list = state.data.campaigns;
+  const ci = Math.min(state.activeCampaign, list.length - 1);
+  const c = list[ci];
+
+  $("#campTabs").innerHTML = list
+    .map(
+      (x, i) => `<button class="camp-tab ${i === ci ? "is-active" : ""}" data-camp="${i}" role="tab" type="button" style="--camp:${accentHex(x.accent)}">
+        <small>0${i + 1}</small>${x.brand}</button>`
+    )
+    .join("");
+
+  const photo = c.feed.filter((f) => f.type !== "text").map((f) => f.src);
+  const panel = $("#campPanel");
+  panel.dataset.accent = c.accent;
+  panel.innerHTML = `
+    <div class="camp-head">
+      <div>
+        <div class="camp-spec">SPEC CAMPAIGN 0${ci + 1} · NOT AFFILIATED WITH ${c.brand.toUpperCase()}</div>
+        <h3 class="camp-brand">${c.brand}</h3>
+        <div class="camp-name">${c.campaignName}</div>
+        <p class="camp-tagline">${c.tagline}</p>
+      </div>
+      <div class="big-idea">
+        <div class="big-idea-k">THE BIG IDEA</div>
+        <p>${c.bigIdea}</p>
+      </div>
+    </div>
+
+    <div class="camp-body">
+      <div class="strat">
+        <div class="strat-row"><div class="strat-k">THE BRIEF</div><div class="strat-v">${c.brief}</div></div>
+        <div class="strat-row"><div class="strat-k">AUDIENCE</div><div class="strat-v">${c.audience}</div></div>
+        <div class="strat-row"><div class="strat-k">CREATOR MIX</div><div class="strat-v"><div class="chip-row">${c.creators.map((x) => `<span class="sq-chip">${x}</span>`).join("")}</div></div></div>
+        <div class="strat-row"><div class="strat-k">LAUNCH MOMENT</div><div class="strat-v">${c.launch}</div></div>
+        <div class="strat-row"><div class="strat-k">HOW I'D MEASURE IT</div><div class="strat-v"><ol class="kpi-list">${c.kpis.map((k) => `<li>${k}</li>`).join("")}</ol></div></div>
+      </div>
+
+      <div class="ig">
+        <div class="ig-head">
+          <div class="ig-avatar">${c.brand.charAt(0)}</div>
+          <div>
+            <div class="ig-handle">${c.handle}</div>
+            <div class="ig-sub">LAUNCH WEEK FEED · CONCEPT</div>
+          </div>
+          <span class="ig-tag">SPEC</span>
+        </div>
+        <div class="ig-grid">${c.feed.map((t, j) => feedTile(t, ci, j)).join("")}</div>
+      </div>
+    </div>
+
+    <div class="tt-head"><strong>TikTok &amp; Reels concepts</strong><span>3 IDEAS · HOOK FIRST</span></div>
+    <div class="tt-grid">
+      ${c.tiktoks
+        .map(
+          (t, i) => `
+        <article class="tt-card">
+          <div class="tt-screen" data-cursor="CONCEPT">
+            <img src="${photo[i % Math.max(1, photo.length)] || ""}" alt="" loading="lazy" />
+            <span class="tt-num">0${i + 1}</span>
+            <div class="tt-hook"><span>${t.hook}</span></div>
+            <span class="tt-format">${t.format}</span>
+          </div>
+          <p class="tt-shot"><b>SHOT IDEA</b>${t.shot}</p>
+        </article>`
+        )
+        .join("")}
+    </div>
+    <p class="camp-disclaimer">Spec work created for my portfolio. Not affiliated with, sponsored, or endorsed by ${c.brand}. Product imagery is illustrative.</p>`;
+
+  $$("[data-camp]").forEach((b) =>
+    b.addEventListener("click", () => {
+      if (Number(b.dataset.camp) === state.activeCampaign) return;
+      state.activeCampaign = Number(b.dataset.camp);
+      renderCampaigns(true);
+      refreshIcons();
+      ScrollTrigger?.refresh();
+    })
+  );
+
+  if (animate && gsap && !reduceMotion) {
+    gsap.from("#campPanel .camp-head > *", { opacity: 0, y: 24, duration: 0.6, stagger: 0.08, ease: "power3.out" });
+    gsap.from("#campPanel .tile", { opacity: 0, scale: 0.88, duration: 0.5, stagger: 0.04, ease: "back.out(1.6)", delay: 0.1 });
+    gsap.from("#campPanel .strat-row, #campPanel .tt-card", { opacity: 0, y: 18, duration: 0.5, stagger: 0.05, ease: "power3.out", delay: 0.15 });
+  }
+}
+
+function accentHex(a) {
+  return { cherry: "#9b1224", ocean: "#1340a8", turquoise: "#0b8f98", fuchsia: "#d6006f" }[a] || "#9b1224";
+}
+
+function renderDream() {
+  const run = state.data.dreamBrands.map((b) => `<span class="dream-item">${b} <i>✦</i></span>`).join("");
+  $("#dreamTrack").innerHTML = run + run;
+}
+
+function updateGalleryIndicator(idx) {
+  const total = state.data.plates.length;
+  const i = Math.max(0, Math.min(total - 1, idx));
+  state.activePlate = i;
+  $("#galleryCounter").textContent = `PLATE ${String(i + 1).padStart(2, "0")} · ${String(total).padStart(2, "0")}`;
+  $("#galleryRailFill").style.width = `${((i + 1) / total) * 100}%`;
+}
+
+function renderWork() {
   const track = $("#galleryTrack");
   track.innerHTML = state.data.plates
     .map(
       (p, i) => `
-      <article class="plate-card" data-accent="${p.accent}" data-plate-idx="${i}">
+      <article class="plate-card" data-accent="${p.accent}">
         <div class="plate-media" data-cursor="PLATE 0${i + 1}">
           ${mediaTag(p.src, p.type, p.title)}
-          ${uploadSlot(`plates.${i}`, "Drop campaign visual, deck slide, or video")}
+          ${uploadSlot(`plates.${i}`, "Drop a visual, slide, or video")}
           <span class="plate-num-tag">${p.number}</span>
         </div>
         <div class="plate-info">
@@ -148,23 +246,12 @@ function renderExhibition() {
             <div class="plate-org">${p.org}</div>
             <h3 class="plate-title">${p.title}</h3>
             <p class="plate-summary">${p.summary}</p>
-            <ul class="plate-bullets">
-              ${p.highlights.map((h) => `<li>${h}</li>`).join("")}
-            </ul>
+            <ul class="plate-bullets">${p.highlights.map((h) => `<li>${h}</li>`).join("")}</ul>
           </div>
           <div>
-            <div class="tag-matrix">
-              ${p.tools.map((t) => `<span class="tag-sq">${t}</span>`).join("")}
-            </div>
+            <div class="tag-matrix">${p.tools.map((t) => `<span class="tag-sq">${t}</span>`).join("")}</div>
             <div class="plate-actions">
-              ${
-                p.liveMicrosite
-                  ? `<a href="${p.liveMicrosite}" class="arch-btn arch-btn--fuchsia arch-btn--sm" data-cursor="OPEN">
-                      <span>${p.liveMicrositeLabel}</span>
-                      <i data-lucide="arrow-up-right" style="width:13px;height:13px;"></i>
-                    </a>`
-                  : ""
-              }
+              ${p.liveMicrosite ? `<a href="${p.liveMicrosite}" class="arch-btn arch-btn--fuchsia arch-btn--sm" data-cursor="OPEN"><span>${p.liveMicrositeLabel}</span><i data-lucide="arrow-up-right" style="width:13px;height:13px;"></i></a>` : ""}
               <button class="arch-btn arch-btn--sm" type="button" data-open-plate="${p.id}">CASE BRIEF</button>
             </div>
           </div>
@@ -179,8 +266,26 @@ function renderExhibition() {
       if (p) openModal(p);
     })
   );
-
   updateGalleryIndicator(0);
+}
+
+function renderSocial() {
+  const s = state.data.socialIdeas;
+  $("#calBrand").textContent = `FOR ${s.calendarBrand.toUpperCase()} (SPEC)`;
+  $("#calendar").innerHTML = s.calendar
+    .map((d) => `<div class="cal-row reveal-up"><div class="cal-day">${d.day}</div><div><div class="cal-idea">${d.idea}</div><span class="cal-format">${d.format}</span></div></div>`)
+    .join("");
+  $("#hooks").innerHTML = s.hooks.map((h) => `<li class="hook reveal-up" data-hook="${h.replace(/"/g, "&quot;")}"><span>${h}</span></li>`).join("");
+  $("#trends").innerHTML = s.trends
+    .map((t) => `<div class="trend reveal-up"><div class="trend-name">${t.name}</div><p><b>WHY</b>${t.why}</p><p><b>HOW I'D USE IT</b>${t.use}</p></div>`)
+    .join("");
+
+  $$("[data-hook]").forEach((el) =>
+    el.addEventListener("click", () => {
+      navigator.clipboard?.writeText(el.dataset.hook);
+      showToast("Hook copied");
+    })
+  );
 }
 
 function renderScreening() {
@@ -190,16 +295,12 @@ function renderScreening() {
       const vid = isVideo(r.src, r.type);
       return `
       <article class="reel-frame reveal-up" data-accent="${r.accent}">
-        <div class="reel-head">
-          <span class="reel-idx">${r.index}</span>
-          <span class="reel-tag">${r.tag}</span>
-        </div>
+        <div class="reel-head"><span class="reel-idx">${r.index}</span><span class="reel-tag">${r.tag}</span></div>
         <div class="reel-stage" data-cursor="${vid ? "PLAY" : "SCREEN"}">
           ${vid ? `<video src="${r.src}" playsinline loop muted data-reel="${r.id}"></video>` : `<img src="${r.src}" alt="${r.title}" loading="lazy" />`}
-          ${uploadSlot(`reels.${i}`, "Upload .MP4, .MOV, or still cover")}
+          ${uploadSlot(`reels.${i}`, "Upload .MP4, .MOV, or a cover")}
           <button class="reel-play" type="button" data-play="${r.id}">
-            <i data-lucide="play" style="width:12px;height:12px;"></i>
-            <span>${vid ? "PLAY FILM" : "ADD VIDEO"}</span>
+            <i data-lucide="play" style="width:12px;height:12px;"></i><span>${vid ? "PLAY FILM" : "ADD VIDEO"}</span>
           </button>
         </div>
         <div class="reel-foot">
@@ -214,10 +315,7 @@ function renderScreening() {
   $$("[data-play]", grid).forEach((btn) =>
     btn.addEventListener("click", () => {
       const v = grid.querySelector(`[data-reel="${btn.dataset.play}"]`);
-      if (!v) {
-        showToast("Toggle CURATOR (bottom right) to upload your .mp4 or .mov into this slot.");
-        return;
-      }
+      if (!v) return showToast("Turn on CURATOR (bottom right) to upload a video here.");
       if (v.paused) {
         v.muted = false;
         v.play();
@@ -244,16 +342,9 @@ function renderPractice() {
     .join("");
 }
 
-function renderProvenance() {
+function renderResume() {
   $("#metricsStrip").innerHTML = state.data.metrics
-    .map(
-      (m) => `
-      <div class="metric-cell">
-        <div class="metric-val">${m.value}</div>
-        <div class="metric-lbl">${m.label}</div>
-        <div class="metric-det">${m.detail}</div>
-      </div>`
-    )
+    .map((m) => `<div class="metric-cell"><div class="metric-val">${m.value}</div><div class="metric-lbl">${m.label}</div><div class="metric-det">${m.detail}</div></div>`)
     .join("");
 
   const r = state.data.resume;
@@ -279,7 +370,7 @@ function renderProvenance() {
         <div class="edu-org">${ed.org}</div>
         <div class="edu-role">${ed.role}</div>
         <div class="edu-meta">${ed.loc} · ${ed.date}</div>
-        ${ed.bullets.map((b) => `<p>${b}</p>`).join("")}
+        <ul class="job-list">${ed.bullets.map((b) => `<li>${b}</li>`).join("")}</ul>
       </div>`
     )
     .join("");
@@ -290,33 +381,38 @@ function renderProvenance() {
     <div class="skill-block"><div class="skill-lbl">Interests</div><div class="skill-txt">${r.skills.interests}</div></div>`;
 }
 
-function refreshIcons() {
-  if (window.lucide) window.lucide.createIcons();
-}
-
 function renderAll() {
-  renderHero();
+  renderCover();
+  renderAbout();
   renderEthos();
-  renderExhibition();
+  renderCampaigns();
+  renderDream();
+  renderWork();
+  renderSocial();
   renderScreening();
   renderPractice();
-  renderProvenance();
+  renderResume();
   refreshIcons();
 }
 
-function rerenderAfterUpload() {
-  renderAll();
+function showStatic() {
   $$(".reveal-up").forEach((el) => {
     el.style.opacity = "1";
     el.style.transform = "none";
   });
   $$(".manifesto .w").forEach((el) => (el.style.opacity = "1"));
+}
+
+function rerenderAfterUpload() {
+  renderAll();
+  showStatic();
+  initSparkles();
   setupHorizontalGallery();
-  if (ScrollTrigger) ScrollTrigger.refresh();
+  ScrollTrigger?.refresh();
 }
 
 /* =========================================================
-   CASE BRIEF MODAL
+   MODAL
    ========================================================= */
 const modal = $("#caseModal");
 function openModal(p) {
@@ -333,18 +429,16 @@ function openModal(p) {
   modal.setAttribute("aria-hidden", "false");
   state.lenis?.stop();
 }
-
 function closeModal() {
   modal.classList.remove("is-open");
   modal.setAttribute("aria-hidden", "true");
   state.lenis?.start();
 }
-
 $("#closeModalBtn").addEventListener("click", closeModal);
 modal.addEventListener("click", (e) => e.target === modal && closeModal());
 
 /* =========================================================
-   HORIZONTAL GALLERY WALK (Desktop Pinned Scroll + Mobile Snap)
+   HORIZONTAL GALLERY
    ========================================================= */
 function setupHorizontalGallery() {
   if (state.galleryST) {
@@ -354,38 +448,31 @@ function setupHorizontalGallery() {
   const track = $("#galleryTrack");
   const viewport = $("#galleryViewport");
   if (!track || !viewport) return;
-
   if (gsap) gsap.set(track, { x: 0 });
 
-  const isDesktop = window.innerWidth > 960 && gsap && ScrollTrigger && !reduceMotion;
-  if (!isDesktop) {
-    // Native horizontal snap tracking on mobile/tablet
+  const desktop = window.innerWidth > 960 && gsap && ScrollTrigger && !reduceMotion;
+  if (!desktop) {
     viewport.onscroll = () => {
-      const maxScroll = Math.max(1, viewport.scrollWidth - viewport.clientWidth);
-      const progress = viewport.scrollLeft / maxScroll;
-      const idx = Math.round(progress * (state.data.plates.length - 1));
-      updateGalleryIndicator(idx);
+      const max = Math.max(1, viewport.scrollWidth - viewport.clientWidth);
+      updateGalleryIndicator(Math.round((viewport.scrollLeft / max) * (state.data.plates.length - 1)));
     };
     return;
   }
-
   viewport.onscroll = null;
-  const getDistance = () => Math.max(0, track.scrollWidth - viewport.clientWidth);
-
+  const dist = () => Math.max(0, track.scrollWidth - viewport.clientWidth);
   const tween = gsap.to(track, {
-    x: () => -getDistance(),
+    x: () => -dist(),
     ease: "none",
     scrollTrigger: {
       trigger: "#gallerySticky",
       start: "top top+=66",
-      end: () => `+=${Math.max(400, getDistance() * 1.05)}`,
+      end: () => `+=${Math.max(400, dist() * 1.05)}`,
       pin: true,
       scrub: 0.9,
       anticipatePin: 1,
       invalidateOnRefresh: true,
       onUpdate: (self) => {
-        const idx = Math.round(self.progress * (state.data.plates.length - 1));
-        updateGalleryIndicator(idx);
+        updateGalleryIndicator(Math.round(self.progress * (state.data.plates.length - 1)));
         $("#galleryRailFill").style.width = `${Math.max(12, self.progress * 100)}%`;
       },
     },
@@ -396,23 +483,19 @@ function setupHorizontalGallery() {
 function stepGallery(delta) {
   const total = state.data.plates.length;
   const next = Math.max(0, Math.min(total - 1, state.activePlate + delta));
-
   if (state.galleryST) {
-    const start = state.galleryST.start;
-    const end = state.galleryST.end;
-    const targetY = start + (next / Math.max(1, total - 1)) * (end - start);
-    if (state.lenis) state.lenis.scrollTo(targetY, { duration: 0.9 });
-    else window.scrollTo({ top: targetY, behavior: "smooth" });
+    const { start, end } = state.galleryST;
+    const y = start + (next / Math.max(1, total - 1)) * (end - start);
+    state.lenis ? state.lenis.scrollTo(y, { duration: 0.9 }) : window.scrollTo({ top: y, behavior: "smooth" });
   } else {
-    const viewport = $("#galleryViewport");
-    const cards = $$(".plate-card", viewport);
-    if (cards[next]) cards[next].scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    const cards = $$(".plate-card");
+    cards[next]?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
     updateGalleryIndicator(next);
   }
 }
 
 /* =========================================================
-   QUIET MONOLITH INTRO & SCROLL CHOREOGRAPHY
+   INTRO + SCROLL MOTION
    ========================================================= */
 function playIntro() {
   const intro = $("#intro");
@@ -420,18 +503,20 @@ function playIntro() {
     intro.style.display = "none";
     return;
   }
-
   document.body.classList.add("is-locked");
   state.lenis?.stop();
   window.scrollTo(0, 0);
   intro.style.display = "grid";
 
   gsap.set(intro, { yPercent: 0 });
-  gsap.set("#introKicker", { opacity: 0, y: 10 });
+  gsap.set("#introScript", { opacity: 0, y: 14, rotate: -6 });
   gsap.set("#introName", { y: "105%" });
   gsap.set("#introBeam", { width: "0%" });
   gsap.set(".hero-title-l1, .hero-title-l2", { yPercent: 105 });
-  gsap.set(".room-tag, .hero-statement, .hero-sub, .hero-actions, .hero-index, .hero-focal, .hero-swatch", { opacity: 0, y: 20 });
+  gsap.set(".cover-script", { opacity: 0, x: -40 });
+  gsap.set(".cover-caps", { opacity: 0, x: 40 });
+  gsap.set(".cover-foot", { opacity: 0 });
+  gsap.set(".cover-media img, .cover-media video", { scale: 1.12 });
 
   state.introTl?.kill();
   const tl = gsap.timeline({
@@ -439,85 +524,68 @@ function playIntro() {
       intro.style.display = "none";
       document.body.classList.remove("is-locked");
       state.lenis?.start();
-      if (ScrollTrigger) ScrollTrigger.refresh();
+      ScrollTrigger?.refresh();
     },
   });
   state.introTl = tl;
 
-  tl.to("#introKicker", { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.05)
-    .to("#introName", { y: "0%", duration: 0.72, ease: "power4.out" }, 0.12)
-    .to("#introBeam", { width: "100%", duration: 0.75, ease: "power2.inOut" }, 0.25)
-    .to(intro, { yPercent: -100, duration: 0.85, ease: "power4.inOut" }, "+=0.14")
-    .to(".hero-title-l1, .hero-title-l2", { yPercent: 0, duration: 0.85, stagger: 0.1, ease: "power4.out" }, "-=0.45")
-    .to(".room-tag, .hero-statement, .hero-sub, .hero-actions, .hero-index", { opacity: 1, y: 0, duration: 0.65, stagger: 0.06, ease: "power3.out" }, "-=0.6")
-    .to(".hero-focal, .hero-swatch", { opacity: 1, y: 0, duration: 0.8, stagger: 0.12, ease: "power3.out" }, "-=0.6");
+  tl.to("#introScript", { opacity: 1, y: 0, rotate: -4, duration: 0.6, ease: "power3.out" }, 0.05)
+    .to("#introName", { y: "0%", duration: 0.75, ease: "power4.out" }, 0.2)
+    .to("#introBeam", { width: "100%", duration: 0.75, ease: "power2.inOut" }, 0.3)
+    .to(intro, { yPercent: -100, duration: 0.9, ease: "power4.inOut" }, "+=0.15")
+    .to(".cover-media img, .cover-media video", { scale: 1, duration: 1.6, ease: "power3.out" }, "-=0.7")
+    .to(".cover-script", { opacity: 1, x: 0, duration: 0.9, ease: "power3.out" }, "-=1.3")
+    .to(".cover-caps", { opacity: 1, x: 0, duration: 0.9, ease: "power3.out" }, "<")
+    .to(".hero-title-l1, .hero-title-l2", { yPercent: 0, duration: 0.9, stagger: 0.1, ease: "power4.out" }, "-=0.7")
+    .to(".cover-foot", { opacity: 1, duration: 0.6 }, "-=0.4");
 }
 
-function initScrollAnimations() {
-  if (!gsap) {
-    $$(".reveal-up").forEach((el) => { el.style.opacity = "1"; el.style.transform = "none"; });
-    $$(".manifesto .w").forEach((el) => (el.style.opacity = "1"));
-    return;
-  }
+function initScroll() {
+  if (!gsap) return showStatic();
   if (ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
 
   if (window.Lenis && !reduceMotion) {
-    state.lenis = new window.Lenis({
-      duration: 1.05,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-    });
+    state.lenis = new window.Lenis({ duration: 1.05, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
     state.lenis.on("scroll", () => ScrollTrigger && ScrollTrigger.update());
     gsap.ticker.add((time) => state.lenis.raf(time * 1000));
     gsap.ticker.lagSmoothing(0);
   }
+  if (!ScrollTrigger || reduceMotion) return showStatic();
 
-  if (!ScrollTrigger || reduceMotion) {
-    $$(".reveal-up").forEach((el) => { el.style.opacity = "1"; el.style.transform = "none"; });
-    $$(".manifesto .w").forEach((el) => (el.style.opacity = "1"));
-    return;
-  }
+  // Cover: satin drifts and the name parts as you scroll away
+  gsap.to("#coverMedia", { yPercent: 18, ease: "none", scrollTrigger: { trigger: ".cover", start: "top top", end: "bottom top", scrub: true } });
+  gsap.to(".cover-script", { yPercent: -60, ease: "none", scrollTrigger: { trigger: ".cover", start: "top top", end: "bottom top", scrub: true } });
+  gsap.to("#heroL1", { xPercent: -6, ease: "none", scrollTrigger: { trigger: ".cover", start: "top top", end: "bottom top", scrub: 1 } });
+  gsap.to("#heroL2", { xPercent: 6, ease: "none", scrollTrigger: { trigger: ".cover", start: "top top", end: "bottom top", scrub: 1 } });
 
-  // Room II Manifesto word-by-word illumination
-  gsap.to(".manifesto .w", {
-    opacity: 1,
-    stagger: 0.08,
-    ease: "none",
-    scrollTrigger: { trigger: "#manifesto", start: "top 88%", end: "bottom 68%", scrub: true },
-  });
+  // About: diptych slides up, script writes in
+  gsap.from(".about .hero-focal", { y: 80, opacity: 0, duration: 1.1, ease: "power3.out", scrollTrigger: { trigger: "#about", start: "top 75%", once: true } });
+  gsap.from(".about .hero-swatch", { y: 120, opacity: 0, duration: 1.2, delay: 0.1, ease: "power3.out", scrollTrigger: { trigger: "#about", start: "top 75%", once: true } });
+  gsap.from(".about-script", { clipPath: "inset(0 100% 0 0)", duration: 1.2, ease: "power2.inOut", scrollTrigger: { trigger: ".about-script", start: "top 85%", once: true } });
+  gsap.from(".about .hero-left > *:not(.about-script)", { y: 24, opacity: 0, stagger: 0.08, duration: 0.7, ease: "power3.out", scrollTrigger: { trigger: ".about .hero-left", start: "top 80%", once: true } });
 
-  // Subtle architectural expanding unmask (B) on Material Plates
-  $$(".mat-plate-media").forEach((el, i) => {
-    gsap.fromTo(
-      el,
-      { clipPath: "inset(18% 12% 18% 12%)" },
-      {
-        clipPath: "inset(0% 0% 0% 0%)",
-        duration: 1.0,
-        delay: i * 0.08,
-        ease: "power3.out",
-        scrollTrigger: { trigger: el, start: "top 88%", once: true },
-      }
-    );
-  });
+  // Taste: words light up, plates unmask
+  gsap.to(".manifesto .w", { opacity: 1, stagger: 0.08, ease: "none", scrollTrigger: { trigger: "#manifesto", start: "top 88%", end: "bottom 68%", scrub: true } });
+  $$(".mat-plate-media").forEach((el, i) =>
+    gsap.fromTo(el, { clipPath: "inset(18% 12% 18% 12%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1, delay: i * 0.08, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%", once: true } })
+  );
 
-  // General reveals
-  $$(".reveal-up").forEach((el) => {
-    gsap.to(el, {
-      opacity: 1,
-      y: 0,
-      duration: 0.8,
-      ease: "power3.out",
-      scrollTrigger: { trigger: el, start: "top 90%", once: true },
-    });
-  });
+  // Campaigns: brand + feed tiles pop in like a fresh grid
+  gsap.from("#campPanel .camp-head > *", { opacity: 0, y: 30, stagger: 0.1, duration: 0.8, ease: "power3.out", scrollTrigger: { trigger: "#campPanel", start: "top 80%", once: true } });
+  gsap.from("#campPanel .tile", { opacity: 0, scale: 0.85, stagger: 0.05, duration: 0.6, ease: "back.out(1.6)", scrollTrigger: { trigger: "#campPanel .ig", start: "top 80%", once: true } });
+  gsap.from("#campPanel .tt-card", { opacity: 0, y: 40, stagger: 0.12, duration: 0.8, ease: "power3.out", scrollTrigger: { trigger: "#campPanel .tt-grid", start: "top 85%", once: true } });
+
+  // Generic reveals
+  $$(".reveal-up").forEach((el) =>
+    gsap.to(el, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 92%", once: true } })
+  );
 
   setupHorizontalGallery();
 
-  let resizeTimer;
+  let t;
   window.addEventListener("resize", () => {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => {
+    clearTimeout(t);
+    t = setTimeout(() => {
       setupHorizontalGallery();
       ScrollTrigger.refresh();
     }, 220);
@@ -525,7 +593,7 @@ function initScrollAnimations() {
 }
 
 /* =========================================================
-   CURSOR, DRAWER & INTERACTIONS
+   CURSOR, DRAWER, PIXIE DUST
    ========================================================= */
 function initCursor() {
   const box = $("#cursorBox");
@@ -533,22 +601,16 @@ function initCursor() {
   if (!box || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
   let touched = false;
   let mx = innerWidth / 2, my = innerHeight / 2, cx = mx, cy = my;
-
-  addEventListener("touchstart", () => {
-    touched = true;
-    box.classList.remove("is-on");
-  }, { passive: true });
-
+  addEventListener("touchstart", () => { touched = true; box.classList.remove("is-on"); }, { passive: true });
   addEventListener("mousemove", (e) => {
     if (touched) return;
     mx = e.clientX;
     my = e.clientY;
     box.classList.add("is-on");
   });
-
   document.addEventListener("mouseover", (e) => {
     const t = e.target.closest("[data-cursor]");
-    const plain = e.target.closest("a, button");
+    const plain = e.target.closest("a, button, .hook");
     if (t && !document.body.classList.contains("curator-active")) {
       txt.textContent = t.dataset.cursor;
       box.classList.add("is-label");
@@ -559,7 +621,6 @@ function initCursor() {
       box.classList.toggle("is-hover", Boolean(plain));
     }
   });
-
   (function loop() {
     cx += (mx - cx) * 0.22;
     cy += (my - cy) * 0.22;
@@ -573,13 +634,9 @@ function toggleDrawer(forceClose = false) {
   document.body.classList.toggle("drawer-open", open);
   $("#drawer").setAttribute("aria-hidden", String(!open));
   $("#burger").setAttribute("aria-expanded", String(open));
-  if (open) state.lenis?.stop();
-  else state.lenis?.start();
+  open ? state.lenis?.stop() : state.lenis?.start();
 }
 
-/* =========================================================
-   PIXIE DUST: twinkling stars + cursor sparkle trail
-   ========================================================= */
 const sparkleColors = ["var(--turquoise)", "var(--fuchsia)", "var(--chartreuse)", "var(--ocean)", "#e8c46a"];
 const sparkleGlyphs = ["✦", "✧", "⋆", "✦"];
 
@@ -590,14 +647,12 @@ function initSparkles() {
     const edges = field.dataset.zone === "edges";
     let html = "";
     for (let i = 0; i < count; i++) {
-      const x = edges ? (i % 3 === 0 ? Math.random() * 6 : 64 + Math.random() * 34) : Math.random() * 100;
+      const x = edges ? (i % 2 === 0 ? 2 + Math.random() * 18 : 80 + Math.random() * 17) : Math.random() * 100;
       const y = Math.random() * 100;
       const s = 8 + Math.random() * 14;
       const d = 2.4 + Math.random() * 3.2;
       const delay = Math.random() * 4;
-      const c = sparkleColors[i % sparkleColors.length];
-      const g = sparkleGlyphs[i % sparkleGlyphs.length];
-      html += `<span class="twinkle" style="left:${x}%;top:${y}%;--s:${s}px;--d:${d}s;--delay:${delay}s;--c:${c}">${g}</span>`;
+      html += `<span class="twinkle" style="left:${x}%;top:${y}%;--s:${s}px;--d:${d}s;--delay:${delay}s;--c:${sparkleColors[i % sparkleColors.length]}">${sparkleGlyphs[i % sparkleGlyphs.length]}</span>`;
     }
     field.innerHTML = html;
   });
@@ -622,10 +677,7 @@ function initPixieDust() {
     p.style.setProperty("--dy", `${20 + Math.random() * 30}px`);
     document.body.appendChild(p);
     live++;
-    setTimeout(() => {
-      p.remove();
-      live--;
-    }, 950);
+    setTimeout(() => { p.remove(); live--; }, 950);
   });
 }
 
@@ -637,55 +689,49 @@ async function boot() {
     const res = await fetch("data/portfolio.json?t=" + Date.now());
     state.data = await res.json();
   } catch (err) {
-    console.error("Failed loading portfolio.json", err);
+    console.error("Could not load data/portfolio.json", err);
     $("#intro").style.display = "none";
     return;
   }
 
-  setTheme(state.data.theme || "riviera");
+  setTheme(state.data.theme || "satin");
   renderAll();
   initCursor();
   initSparkles();
   initPixieDust();
 
-  // Theme switches (navbar + mobile drawer)
-  $$("[data-set-theme]").forEach((btn) =>
-    btn.addEventListener("click", () => {
-      setTheme(btn.dataset.setTheme);
-      showToast(`Gallery palette: ${btn.dataset.setTheme.replace("-", " ")}`);
+  $$("[data-set-theme]").forEach((b) =>
+    b.addEventListener("click", () => {
+      setTheme(b.dataset.setTheme);
+      showToast(`Mood: ${b.dataset.setTheme}`);
     })
   );
 
-  // Copy chroma swatches
-  $$(".chroma-chip").forEach((chip) =>
-    chip.addEventListener("click", () => {
-      navigator.clipboard?.writeText(chip.dataset.hex);
-      showToast(`Copied ${chip.dataset.hex}`);
+  $$(".chroma-chip").forEach((c) =>
+    c.addEventListener("click", () => {
+      navigator.clipboard?.writeText(c.dataset.hex);
+      showToast(`Copied ${c.dataset.hex}`);
     })
   );
 
-  // Gallery arrows
   $("#galPrev").addEventListener("click", () => stepGallery(-1));
   $("#galNext").addEventListener("click", () => stepGallery(1));
 
-  // Resume filter tabs
   $$("#resumeFilters .tab-line").forEach((tab) =>
     tab.addEventListener("click", () => {
-      $$("#resumeFilters .tab-line").forEach((t) => t.classList.remove("is-active"));
+      $$("#resumeFilters .tab-line").forEach((x) => x.classList.remove("is-active"));
       tab.classList.add("is-active");
       state.resumeFilter = tab.dataset.filter;
-      renderProvenance();
+      renderResume();
       ScrollTrigger?.refresh();
     })
   );
 
-  // Copy email
   $("#copyEmailBtn").addEventListener("click", () => {
     navigator.clipboard?.writeText(state.data.profile.email);
     showToast("Copied madsyyoung@gmail.com");
   });
 
-  // Mobile drawer & smooth anchors
   $("#burger").addEventListener("click", () => toggleDrawer());
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
@@ -698,20 +744,18 @@ async function boot() {
     const a = e.target.closest('a[href^="#"]');
     if (!a) return;
     const id = a.getAttribute("href");
-    if (!id || id === "#") return;
-    const target = document.querySelector(id);
+    const target = id && id !== "#" ? document.querySelector(id) : null;
     if (!target) return;
     e.preventDefault();
     toggleDrawer(true);
-    if (state.lenis) state.lenis.scrollTo(target, { offset: id === "#top" ? 0 : -66, duration: 1.15 });
-    else target.scrollIntoView({ behavior: "smooth" });
+    state.lenis ? state.lenis.scrollTo(target, { offset: id === "#top" ? 0 : -66, duration: 1.15 }) : target.scrollIntoView({ behavior: "smooth" });
   });
 
   $("#introSkip").addEventListener("click", () => state.introTl?.progress(1));
   $("#replayIntroBtn").addEventListener("click", () => playIntro());
 
   initCurator({ state, rerender: rerenderAfterUpload, showToast });
-  initScrollAnimations();
+  initScroll();
   playIntro();
 }
 

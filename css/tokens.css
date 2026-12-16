@@ -1,10 +1,62 @@
 :root {
-  /* Bold, boxy, modern type everywhere (the "YOUNG" font) + simple all-caps mono labels */
+  /* Bold boxy type everywhere + one swirly script accent word + simple caps mono labels */
   --font-display: "Syne", "Helvetica Neue", Arial, sans-serif;
+  --font-script: "Pinyon Script", "Snell Roundhand", cursive;
   --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
   --font-mono: "DM Mono", ui-monospace, SFMono-Regular, monospace;
 
-  /* Default: RIVIERA (whitewashed Greek walls, Aegean blue rooms, Euro-summer lace) */
+  /* Default: SATIN (moody oxblood satin, with Aegean blue + Euro-summer rooms) */
+  --bg: #1a0b10;
+  --bg-2: #241118;
+  --bg-3: #301721;
+  --text: #f5ede3;
+  --text-muted: #c6b1a8;
+  --text-dim: #8c736b;
+  --border: rgba(245, 237, 227, 0.14);
+  --border-strong: rgba(245, 237, 227, 0.38);
+  --glass: rgba(26, 11, 16, 0.84);
+  --title-stroke: rgba(245, 237, 227, 0.75);
+  --gold: #dcb46c;
+
+  /* Contrast rooms: deep Aegean cobalt with white lace */
+  --surface-light: #1340a8;
+  --surface-light-2: #0f3591;
+  --ink-on-light: #fbf8f2;
+  --ink-muted-light: rgba(251, 248, 242, 0.8);
+  --border-light: rgba(251, 248, 242, 0.22);
+  --border-light-strong: rgba(251, 248, 242, 0.5);
+  --contrast-accent: #c8e600;
+  --contrast-hot: #ff5aa5;
+  --contrast-teal: #c8e600;
+  --contrast-lace-opacity: 0.22;
+
+  /* Light rooms: whitewashed Euro summer */
+  --light-bg: #f7f3ec;
+  --light-bg-2: #eee7db;
+  --light-ink: #1a0b10;
+  --light-muted: #5d4b47;
+  --light-border: rgba(26, 11, 16, 0.14);
+  --light-border-strong: rgba(26, 11, 16, 0.42);
+
+  /* Saturated, never pastel */
+  --ocean: #2a62e0;
+  --cobalt: #1340a8;
+  --turquoise: #1fb8c1;
+  --chartreuse: #c8e600;
+  --fuchsia: #e8207f;
+  --plum: #4e1454;
+  --cherry: #9b1224;
+
+  --lace-blend: screen;
+  --lace-opacity: 0.14;
+
+  --container: 1380px;
+  --nav-h: 66px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* RIVIERA: bright whitewash version */
+[data-theme="riviera"] {
   --bg: #f7f4ee;
   --bg-2: #efeae1;
   --bg-3: #e5dfd3;
@@ -13,39 +65,20 @@
   --text-dim: #7d859c;
   --border: rgba(14, 22, 48, 0.14);
   --border-strong: rgba(14, 22, 48, 0.4);
-  --glass: rgba(247, 244, 238, 0.84);
+  --glass: rgba(247, 244, 238, 0.86);
   --title-stroke: rgba(14, 22, 48, 0.9);
-
-  /* "Contrast rooms" (Room II, Room VI): deep Aegean cobalt with white lace */
-  --surface-light: #1340a8;
-  --surface-light-2: #0f3591;
-  --ink-on-light: #fbf8f2;
-  --ink-muted-light: rgba(251, 248, 242, 0.78);
-  --border-light: rgba(251, 248, 242, 0.22);
-  --border-light-strong: rgba(251, 248, 242, 0.5);
-  --contrast-accent: #c8e600;
-  --contrast-hot: #ff4f9d;
-  --contrast-teal: #c8e600;
-  --contrast-lace-opacity: 0.22;
-
-  /* Saturated, never pastel */
+  --gold: #b8893a;
   --ocean: #1340a8;
   --turquoise: #00a3ad;
   --chartreuse: #b8d400;
   --fuchsia: #e0006e;
-  --plum: #4e1454;
-  --oxblood: #9b1224;
-
-  --accent: var(--ocean);
+  --light-bg: #ffffff;
+  --light-bg-2: #f3eee6;
   --lace-blend: normal;
   --lace-opacity: 0.2;
-
-  --container: 1380px;
-  --nav-h: 66px;
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* LAGOON: deep ocean night, still blue and dreamy (moody but not gothic) */
+/* LAGOON: deep ocean night */
 [data-theme="lagoon"] {
   --bg: #071d3a;
   --bg-2: #0b2850;
@@ -56,7 +89,7 @@
   --border: rgba(244, 240, 232, 0.14);
   --border-strong: rgba(244, 240, 232, 0.36);
   --glass: rgba(7, 29, 58, 0.84);
-  --title-stroke: rgba(244, 240, 232, 0.6);
+  --title-stroke: rgba(244, 240, 232, 0.65);
 
   --surface-light: #f6f2ea;
   --surface-light-2: #ebe5d9;
@@ -69,40 +102,7 @@
   --contrast-teal: #00838b;
   --contrast-lace-opacity: 0;
 
+  --ocean: #3d8bff;
   --turquoise: #22c7cf;
-  --chartreuse: #c8e600;
   --fuchsia: #ff2d8a;
-  --lace-blend: screen;
-  --lace-opacity: 0.18;
-}
-
-/* NOCTURNE: the moody version for late nights */
-[data-theme="nocturne"] {
-  --bg: #0b0a0d;
-  --bg-2: #141318;
-  --bg-3: #1c1a21;
-  --text: #eeebe4;
-  --text-muted: #9c9790;
-  --text-dim: #635f5a;
-  --border: rgba(238, 235, 228, 0.14);
-  --border-strong: rgba(238, 235, 228, 0.36);
-  --glass: rgba(11, 10, 13, 0.84);
-  --title-stroke: rgba(238, 235, 228, 0.5);
-
-  --surface-light: #e4e0d8;
-  --surface-light-2: #d8d3c9;
-  --ink-on-light: #0d0c0e;
-  --ink-muted-light: #474340;
-  --border-light: rgba(13, 12, 14, 0.16);
-  --border-light-strong: rgba(13, 12, 14, 0.38);
-  --contrast-accent: #4e1454;
-  --contrast-hot: #c4005e;
-  --contrast-teal: #007478;
-  --contrast-lace-opacity: 0;
-
-  --turquoise: #00b0b5;
-  --chartreuse: #bddb00;
-  --fuchsia: #e0006e;
-  --lace-blend: screen;
-  --lace-opacity: 0.12;
 }
