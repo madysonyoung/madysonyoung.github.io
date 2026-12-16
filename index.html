@@ -50,7 +50,7 @@
         <a href="#resume" class="nav-link">Resume</a>
         <a href="#contact" class="nav-link">Contact</a>
         <div class="theme-squares" title="Switch the mood">
-          <button class="theme-sq is-active" data-set-theme="satin" aria-label="Satin"></button>
+          <button class="theme-sq is-active" data-set-theme="satin" aria-label="Vintage Closet"></button>
           <button class="theme-sq" data-set-theme="riviera" aria-label="Riviera"></button>
           <button class="theme-sq" data-set-theme="lagoon" aria-label="Lagoon"></button>
         </div>
@@ -74,7 +74,7 @@
       <a href="#contact" class="drawer-link"><span>06</span> Contact</a>
     </nav>
     <div class="drawer-themes">
-      <button class="arch-btn arch-btn--sm" data-set-theme="satin" type="button">SATIN</button>
+      <button class="arch-btn arch-btn--sm" data-set-theme="satin" type="button">CLOSET</button>
       <button class="arch-btn arch-btn--sm" data-set-theme="riviera" type="button">RIVIERA</button>
       <button class="arch-btn arch-btn--sm" data-set-theme="lagoon" type="button">LAGOON</button>
     </div>
@@ -119,9 +119,10 @@
 
         <div class="hero-layout">
           <div class="hero-right">
-            <div class="hero-diptych">
-              <figure class="hero-focal" id="heroFocal" data-cursor="PORTRAIT"></figure>
-              <figure class="hero-swatch" id="heroSwatch" data-cursor="STUDY"></figure>
+            <div class="collage">
+              <figure class="hero-focal clip-photo" id="heroFocal" data-cursor="YOU"></figure>
+              <figure class="hero-swatch clip-photo" id="heroSwatch" data-cursor="MOOD"></figure>
+              <figure class="clip-photo" id="heroThird" data-cursor="MOOD"></figure>
             </div>
           </div>
 
@@ -156,22 +157,22 @@
       <div class="container">
         <div class="room-bar">
           <span class="room-code">02 · THE TASTE</span>
-          <span class="room-coord">LACE · OCEAN · LEOPARD · SATIN</span>
+          <span class="room-coord">LEOPARD · ZEBRA · LACE · VELVET · SEA</span>
         </div>
 
         <div class="ethos-grid">
           <div class="ethos-copy">
             <p class="manifesto" id="manifesto"></p>
             <div class="chroma-legend">
-              <button class="chroma-chip" data-hex="#1340A8" type="button"><i style="background:#1340A8;outline:1px solid rgba(255,255,255,.6)"></i><span>AEGEAN · #1340A8</span></button>
-              <button class="chroma-chip" data-hex="#1FB8C1" type="button"><i style="background:#1FB8C1"></i><span>TURQUOISE · #1FB8C1</span></button>
-              <button class="chroma-chip" data-hex="#C8E600" type="button"><i style="background:#C8E600"></i><span>CHARTREUSE · #C8E600</span></button>
-              <button class="chroma-chip" data-hex="#E8207F" type="button"><i style="background:#E8207F"></i><span>FUCHSIA · #E8207F</span></button>
-              <button class="chroma-chip" data-hex="#4E1454" type="button"><i style="background:#4E1454"></i><span>PLUM · #4E1454</span></button>
-              <button class="chroma-chip" data-hex="#9B1224" type="button"><i style="background:#9B1224"></i><span>CHERRY · #9B1224</span></button>
+              <button class="chroma-chip" data-hex="#22B2BF" type="button"><i style="background:#22B2BF"></i><span>TURQUOISE BAG · #22B2BF</span></button>
+              <button class="chroma-chip" data-hex="#E8604F" type="button"><i style="background:#E8604F"></i><span>CAFÉ CORAL · #E8604F</span></button>
+              <button class="chroma-chip" data-hex="#3F8A62" type="button"><i style="background:#3F8A62"></i><span>BISTRO GREEN · #3F8A62</span></button>
+              <button class="chroma-chip" data-hex="#E2C23A" type="button"><i style="background:#E2C23A"></i><span>PYTHON YELLOW · #E2C23A</span></button>
+              <button class="chroma-chip" data-hex="#D93A1E" type="button"><i style="background:#D93A1E"></i><span>TOMATO RUG · #D93A1E</span></button>
+              <button class="chroma-chip" data-hex="#7A1216" type="button"><i style="background:#7A1216;outline:1px solid rgba(255,255,255,.5)"></i><span>RED VELVET · #7A1216</span></button>
             </div>
           </div>
-          <div class="materials-grid" id="materialsGrid"></div>
+          <div class="materials-grid materials-grid--wall" id="materialsGrid"></div>
         </div>
       </div>
     </section>
@@ -201,12 +202,12 @@
     </div>
 
     <!-- ================= SELECTED WORK (horizontal walk) ================= -->
-    <section class="gallery-room" id="work">
+    <section class="gallery-room gallery-room--line" id="work">
       <div class="gallery-sticky" id="gallerySticky">
         <div class="container gallery-head">
           <div class="gallery-head-left">
             <span class="room-code">04 · SELECTED WORK</span>
-            <h2 class="gallery-title">Real projects <em>&amp; case studies</em></h2>
+            <h2 class="gallery-title">Hung out <em>to dry</em></h2>
           </div>
           <div class="gallery-head-right">
             <span class="gallery-counter" id="galleryCounter">PLATE 01 · 05</span>

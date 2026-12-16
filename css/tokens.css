@@ -5,10 +5,10 @@
   --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
   --font-mono: "DM Mono", ui-monospace, SFMono-Regular, monospace;
 
-  /* Default: SATIN (moody oxblood satin, with Aegean blue + Euro-summer rooms) */
-  --bg: #1a0b10;
-  --bg-2: #241118;
-  --bg-3: #301721;
+  /* Default: VINTAGE CLOSET (red velvet + satin, with Euro-summer sea rooms) */
+  --bg: #1b0a0c;
+  --bg-2: #251012;
+  --bg-3: #321619;
   --text: #f5ede3;
   --text-muted: #c6b1a8;
   --text-dim: #8c736b;
@@ -18,34 +18,40 @@
   --title-stroke: rgba(245, 237, 227, 0.75);
   --gold: #dcb46c;
 
-  /* Contrast rooms: deep Aegean cobalt with white lace */
-  --surface-light: #1340a8;
-  --surface-light-2: #0f3591;
-  --ink-on-light: #fbf8f2;
-  --ink-muted-light: rgba(251, 248, 242, 0.8);
-  --border-light: rgba(251, 248, 242, 0.22);
-  --border-light-strong: rgba(251, 248, 242, 0.5);
-  --contrast-accent: #c8e600;
-  --contrast-hot: #ff5aa5;
-  --contrast-teal: #c8e600;
-  --contrast-lace-opacity: 0.22;
+  /* Contrast rooms: deep Mediterranean sea with white lace */
+  --surface-light: #0f5866;
+  --surface-light-2: #0b4854;
+  --ink-on-light: #fbf6ec;
+  --ink-muted-light: rgba(251, 246, 236, 0.8);
+  --border-light: rgba(251, 246, 236, 0.22);
+  --border-light-strong: rgba(251, 246, 236, 0.5);
+  --contrast-accent: #f0c93e;
+  --contrast-hot: #ff8a74;
+  --contrast-teal: #f0c93e;
+  --contrast-lace-opacity: 0.2;
 
-  /* Light rooms: whitewashed Euro summer */
-  --light-bg: #f7f3ec;
-  --light-bg-2: #eee7db;
-  --light-ink: #1a0b10;
-  --light-muted: #5d4b47;
-  --light-border: rgba(26, 11, 16, 0.14);
-  --light-border-strong: rgba(26, 11, 16, 0.42);
+  /* Light rooms: sun-faded linen paper */
+  --light-bg: #f2ece1;
+  --light-bg-2: #e8e0d1;
+  --light-ink: #1b0a0c;
+  --light-muted: #5f4d47;
+  --light-border: rgba(27, 10, 12, 0.14);
+  --light-border-strong: rgba(27, 10, 12, 0.42);
 
-  /* Saturated, never pastel */
-  --ocean: #2a62e0;
-  --cobalt: #1340a8;
-  --turquoise: #1fb8c1;
-  --chartreuse: #c8e600;
-  --fuchsia: #e8207f;
+  /* From the moodboard: café coral, turquoise bag, bistro green, python yellow, tomato rug, red velvet, brass */
+  --ocean: #22b2bf;
+  --cobalt: #0f5866;
+  --turquoise: #22b2bf;
+  --coral: #e8604f;
+  --tomato: #d93a1e;
+  --bistro: #3f8a62;
+  --python: #e2c23a;
+  --velvet: #7a1216;
+  --brass: #c9a14a;
+  --chartreuse: #e2c23a;
+  --fuchsia: #e8604f;
   --plum: #4e1454;
-  --cherry: #9b1224;
+  --cherry: #7a1216;
 
   --lace-blend: screen;
   --lace-opacity: 0.14;

@@ -24,7 +24,7 @@
     "headlineLine2": "Young",
     "kicker": "BRAND · SOCIAL · CREATIVE · SAN DIEGO & LA 2027",
     "cover": {
-      "src": "media/hero-heel.jpg",
+      "src": "media/cover-closet.jpg",
       "type": "image"
     }
   },
@@ -35,22 +35,43 @@
       {
         "id": "mat-1",
         "code": "MAT · 01",
-        "name": "Leopard Velvet",
+        "name": "Leopard",
         "src": "media/leopard-texture.jpg",
         "type": "image"
       },
       {
         "id": "mat-2",
         "code": "MAT · 02",
-        "name": "Riviera Lace",
-        "src": "media/euro-lace.jpg",
+        "name": "Zebra",
+        "src": "media/zebra-texture.jpg",
         "type": "image"
       },
       {
         "id": "mat-3",
         "code": "MAT · 03",
-        "name": "Calla Lilies & Sea",
-        "src": "media/calla-ocean.jpg",
+        "name": "Lace & Figs",
+        "src": "media/lace-figs.jpg",
+        "type": "image"
+      },
+      {
+        "id": "mat-4",
+        "code": "MAT · 04",
+        "name": "Red Velvet",
+        "src": "media/velvet-curtain.jpg",
+        "type": "image"
+      },
+      {
+        "id": "mat-5",
+        "code": "MAT · 05",
+        "name": "Café Coral",
+        "src": "media/cafe-table.jpg",
+        "type": "image"
+      },
+      {
+        "id": "mat-6",
+        "code": "MAT · 06",
+        "name": "Sea Sparkle",
+        "src": "media/sea-sparkle.jpg",
         "type": "image"
       }
     ]
@@ -79,7 +100,8 @@
       "src": "media/popup-riviera.jpg",
       "type": "image",
       "liveMicrosite": "edikted-tinder-popup.html",
-      "liveMicrositeLabel": "OPEN LIVE MICROSITE"
+      "liveMicrositeLabel": "OPEN LIVE MICROSITE",
+      "caption": "[ BRAND ACTIVATION · LOS ANGELES ]"
     },
     {
       "id": "plate-viewai",
@@ -104,7 +126,8 @@
       "src": "media/view-ai-brand.jpg",
       "type": "image",
       "liveMicrosite": "",
-      "liveMicrositeLabel": ""
+      "liveMicrositeLabel": "",
+      "caption": "[ STARTUP BRAND · NEW YORK ]"
     },
     {
       "id": "plate-sushi",
@@ -128,7 +151,8 @@
       "src": "media/party-flash.jpg",
       "type": "image",
       "liveMicrosite": "",
-      "liveMicrositeLabel": ""
+      "liveMicrositeLabel": "",
+      "caption": "[ SOCIAL GROWTH · PROVO ]"
     },
     {
       "id": "plate-archive-1",
@@ -151,7 +175,8 @@
       "src": "media/brand-studio.jpg",
       "type": "image",
       "liveMicrosite": "",
-      "liveMicrositeLabel": ""
+      "liveMicrositeLabel": "",
+      "caption": "[ BRAND IDENTITY · CURATE ]"
     },
     {
       "id": "plate-archive-2",
@@ -174,7 +199,8 @@
       "src": "media/terrace-workspace.jpg",
       "type": "image",
       "liveMicrosite": "",
-      "liveMicrositeLabel": ""
+      "liveMicrositeLabel": "",
+      "caption": "[ LAUNCH PAGES · CURATE ]"
     }
   ],
   "reels": [
@@ -409,15 +435,21 @@
     "statement": "Building visual worlds, brand identities, and cultural momentum for creators, influencers, and modern founders.",
     "subcopy": "Creative projects, design help, social positioning, social media management, short-form editing, and live launch pages. Based in San Diego and Los Angeles starting January 2027.",
     "focal": {
-      "label": "PLATE 00 · PORTRAIT",
-      "caption": "Replace with your portrait in Curator Mode",
+      "label": "PLATE 00 · YOU",
+      "caption": "Swap in a photo of you",
       "src": "media/portrait-standin.jpg",
       "type": "image"
     },
     "swatch": {
-      "label": "MATERIAL STUDY · 01",
-      "caption": "Calla lilies, Aegean blue & lace",
-      "src": "media/calla-ocean.jpg",
+      "label": "MOOD · 01",
+      "caption": "Vintage slips in the window",
+      "src": "media/dresses-window.jpg",
+      "type": "image"
+    },
+    "third": {
+      "label": "MOOD · 02",
+      "caption": "The shoe lineup",
+      "src": "media/shoe-lineup.jpg",
       "type": "image"
     }
   },
@@ -426,7 +458,7 @@
       "id": "rhode",
       "brand": "Rhode",
       "handle": "@rhode",
-      "accent": "cherry",
+      "accent": "coral",
       "campaignName": "Glazed in the Med",
       "tagline": "A Euro-summer glaze, brought home to the California coast.",
       "brief": "Launch a limited summer lip shade to Gen Z and millennial beauty fans and own the Euro-summer glow moment.",
@@ -482,7 +514,7 @@
         {
           "id": "rh-4",
           "type": "text",
-          "style": "cobalt",
+          "style": "coral",
           "text": "7:42 PM"
         },
         {
@@ -510,7 +542,7 @@
         {
           "id": "rh-9",
           "type": "text",
-          "style": "cherry",
+          "style": "zebra",
           "text": "MALIBU PIER · SUNSET"
         }
       ]
@@ -519,7 +551,7 @@
       "id": "frankies",
       "brand": "Frankies Bikinis",
       "handle": "@frankiesbikinis",
-      "accent": "ocean",
+      "accent": "turquoise",
       "campaignName": "Mamma Mia Summer",
       "tagline": "A swim drop shot like a postcard from a Greek island.",
       "brief": "Introduce a cobalt-and-lace summer collection and grow a Euro-summer creator community around it.",
@@ -587,7 +619,7 @@
         {
           "id": "fr-6",
           "type": "image",
-          "src": "media/euro-lace.jpg"
+          "src": "media/sea-sparkle.jpg"
         },
         {
           "id": "fr-7",
@@ -603,7 +635,7 @@
         {
           "id": "fr-9",
           "type": "image",
-          "src": "media/frankies-steps.jpg"
+          "src": "media/clothesline-sea.jpg"
         }
       ]
     },
@@ -611,7 +643,7 @@
       "id": "levis",
       "brand": "Levi's",
       "handle": "@levis",
-      "accent": "turquoise",
+      "accent": "velvet",
       "campaignName": "Worn In, Passed Down",
       "tagline": "Vintage denim and the stories that come with it.",
       "brief": "Make vintage-inspired denim feel personal to Gen Z thrifters and grow in-store repair and tailoring.",
@@ -673,7 +705,7 @@
         {
           "id": "lv-5",
           "type": "text",
-          "style": "cobalt",
+          "style": "zebra",
           "text": "THE REPAIR ROOM · LA"
         },
         {
@@ -704,7 +736,7 @@
       "id": "poppi",
       "brand": "Poppi",
       "handle": "@drinkpoppi",
-      "accent": "fuchsia",
+      "accent": "tomato",
       "campaignName": "Picnic Club",
       "tagline": "Soda, sunshine, and a seat at the table.",
       "brief": "Grow summer awareness with Gen Z by making Poppi the default drink of beach picnics and hangouts.",
@@ -749,7 +781,7 @@
         {
           "id": "pp-2",
           "type": "text",
-          "style": "cherry",
+          "style": "coral",
           "text": "picnic club"
         },
         {
@@ -772,7 +804,7 @@
         {
           "id": "pp-6",
           "type": "image",
-          "src": "media/poppi-picnic.jpg"
+          "src": "media/cafe-table.jpg"
         },
         {
           "id": "pp-7",

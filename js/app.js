@@ -77,18 +77,25 @@ function renderCover() {
   $("#coverKicker").textContent = h.kicker;
 }
 
+const CLIP_SVG = `<svg class="clip" viewBox="0 0 24 64" aria-hidden="true"><path d="M8 22V9a4 4 0 0 1 8 0v39a6 6 0 0 1-12 0V15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+
+function clipPhoto(item, path, hint, clipRot) {
+  return `
+    ${CLIP_SVG.replace('class="clip"', `class="clip" style="--clip-r:${clipRot}deg"`)}
+    <div class="clip-media">
+      ${mediaTag(item.src, item.type, item.caption)}
+      ${uploadSlot(path, hint)}
+    </div>
+    <figcaption class="plate-placard"><span>${item.label}</span><small>${item.caption}</small></figcaption>`;
+}
+
 function renderAbout() {
   const a = state.data.about;
   $("#heroStatement").textContent = a.statement;
   $("#heroSub").textContent = a.subcopy;
-  $("#heroFocal").innerHTML = `
-    ${mediaTag(a.focal.src, a.focal.type, a.focal.caption)}
-    ${uploadSlot("about.focal", "Upload a portrait of you")}
-    <figcaption class="plate-placard"><span>${a.focal.label}</span><small>${a.focal.caption}</small></figcaption>`;
-  $("#heroSwatch").innerHTML = `
-    ${mediaTag(a.swatch.src, a.swatch.type, a.swatch.caption)}
-    ${uploadSlot("about.swatch", "Upload an aesthetic photo")}
-    <figcaption class="plate-placard"><span>${a.swatch.label}</span><small>${a.swatch.caption}</small></figcaption>`;
+  $("#heroFocal").innerHTML = clipPhoto(a.focal, "about.focal", "Upload a portrait of you", -8);
+  $("#heroSwatch").innerHTML = clipPhoto(a.swatch, "about.swatch", "Upload an aesthetic photo", 10);
+  if (a.third) $("#heroThird").innerHTML = clipPhoto(a.third, "about.third", "Upload an aesthetic photo", -4);
 }
 
 function renderEthos() {
@@ -103,10 +110,12 @@ function renderEthos() {
     })
     .join(" ");
 
+  const rots = [-3, 2, -1.5, 2.5, -2, 1.5];
   $("#materialsGrid").innerHTML = e.materials
     .map(
       (m, i) => `
-      <figure class="mat-plate">
+      <figure class="mat-plate" style="--r:${rots[i % rots.length]}deg">
+        ${CLIP_SVG.replace('class="clip"', `class="clip" style="--clip-r:${i % 2 ? 8 : -6}deg"`)}
         <div class="mat-plate-media" data-cursor="MATERIAL">
           ${mediaTag(m.src, m.type, m.name)}
           ${uploadSlot(`ethos.materials.${i}`, "Swap in a Pinterest save")}
@@ -163,6 +172,8 @@ function renderCampaigns(animate = false) {
         <div class="strat-row"><div class="strat-k">HOW I'D MEASURE IT</div><div class="strat-v"><ol class="kpi-list">${c.kpis.map((k) => `<li>${k}</li>`).join("")}</ol></div></div>
       </div>
 
+      <div class="ig-wrap">
+      <span class="v-cap">[ SOCIAL MEDIA FEED ${c.handle.toUpperCase()} ] · SPEC · LAUNCH WEEK</span>
       <div class="ig">
         <div class="ig-head">
           <div class="ig-avatar">${c.brand.charAt(0)}</div>
@@ -173,6 +184,7 @@ function renderCampaigns(animate = false) {
           <span class="ig-tag">SPEC</span>
         </div>
         <div class="ig-grid">${c.feed.map((t, j) => feedTile(t, ci, j)).join("")}</div>
+      </div>
       </div>
     </div>
 
@@ -213,7 +225,7 @@ function renderCampaigns(animate = false) {
 }
 
 function accentHex(a) {
-  return { cherry: "#9b1224", ocean: "#1340a8", turquoise: "#0b8f98", fuchsia: "#d6006f" }[a] || "#9b1224";
+  return { coral: "#d24c3b", turquoise: "#12909b", velvet: "#7a1216", tomato: "#d93a1e" }[a] || "#d24c3b";
 }
 
 function renderDream() {
@@ -234,7 +246,7 @@ function renderWork() {
   track.innerHTML = state.data.plates
     .map(
       (p, i) => `
-      <article class="plate-card" data-accent="${p.accent}">
+      <article class="plate-card" data-accent="${p.accent}" data-caption="${p.caption || ""}" style="rotate:${i % 2 ? 1.4 : -1.2}deg">
         <div class="plate-media" data-cursor="PLATE 0${i + 1}">
           ${mediaTag(p.src, p.type, p.title)}
           ${uploadSlot(`plates.${i}`, "Drop a visual, slide, or video")}
@@ -478,6 +490,23 @@ function setupHorizontalGallery() {
     },
   });
   state.galleryST = tween.scrollTrigger;
+
+  // Clothesline sway: cards swing with scroll speed
+  const cards = $$(".plate-card", track);
+  const swingers = cards.map((c) => gsap.quickTo(c, "rotation", { duration: 0.8, ease: "power3.out" }));
+  let settle;
+  state.swayST?.kill();
+  state.swayST = ScrollTrigger.create({
+    trigger: "#gallerySticky",
+    start: "top bottom",
+    end: "bottom top",
+    onUpdate: (self) => {
+      const v = gsap.utils.clamp(-7, 7, self.getVelocity() / -180);
+      swingers.forEach((s, i) => s(v * (i % 2 ? 1 : 0.8)));
+      clearTimeout(settle);
+      settle = setTimeout(() => swingers.forEach((s) => s(0)), 140);
+    },
+  });
 }
 
 function stepGallery(delta) {
@@ -559,15 +588,14 @@ function initScroll() {
   gsap.to("#heroL2", { xPercent: 6, ease: "none", scrollTrigger: { trigger: ".cover", start: "top top", end: "bottom top", scrub: 1 } });
 
   // About: diptych slides up, script writes in
-  gsap.from(".about .hero-focal", { y: 80, opacity: 0, duration: 1.1, ease: "power3.out", scrollTrigger: { trigger: "#about", start: "top 75%", once: true } });
-  gsap.from(".about .hero-swatch", { y: 120, opacity: 0, duration: 1.2, delay: 0.1, ease: "power3.out", scrollTrigger: { trigger: "#about", start: "top 75%", once: true } });
+  gsap.from(".about .clip-photo", { y: 90, opacity: 0, rotation: (i) => [-10, 12, -8][i] || 0, duration: 1.1, stagger: 0.15, ease: "power3.out", scrollTrigger: { trigger: "#about", start: "top 75%", once: true } });
   gsap.from(".about-script", { clipPath: "inset(0 100% 0 0)", duration: 1.2, ease: "power2.inOut", scrollTrigger: { trigger: ".about-script", start: "top 85%", once: true } });
   gsap.from(".about .hero-left > *:not(.about-script)", { y: 24, opacity: 0, stagger: 0.08, duration: 0.7, ease: "power3.out", scrollTrigger: { trigger: ".about .hero-left", start: "top 80%", once: true } });
 
   // Taste: words light up, plates unmask
   gsap.to(".manifesto .w", { opacity: 1, stagger: 0.08, ease: "none", scrollTrigger: { trigger: "#manifesto", start: "top 90%", end: "top 35%", scrub: true } });
-  $$(".mat-plate-media").forEach((el, i) =>
-    gsap.fromTo(el, { clipPath: "inset(18% 12% 18% 12%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1, delay: i * 0.08, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%", once: true } })
+  $$(".mat-plate").forEach((el, i) =>
+    gsap.from(el, { y: 50, opacity: 0, rotation: (i % 2 ? 10 : -10), duration: 0.9, delay: (i % 3) * 0.1, ease: "back.out(1.4)", scrollTrigger: { trigger: el, start: "top 92%", once: true } })
   );
 
   // Campaigns: brand + feed tiles pop in like a fresh grid
@@ -637,7 +665,7 @@ function toggleDrawer(forceClose = false) {
   open ? state.lenis?.stop() : state.lenis?.start();
 }
 
-const sparkleColors = ["var(--turquoise)", "var(--fuchsia)", "var(--chartreuse)", "var(--ocean)", "#e8c46a"];
+const sparkleColors = ["#fff3c4", "#f5d27a", "var(--turquoise)", "var(--coral)", "#ffffff"];
 const sparkleGlyphs = ["✦", "✧", "⋆", "✦"];
 
 function initSparkles() {
