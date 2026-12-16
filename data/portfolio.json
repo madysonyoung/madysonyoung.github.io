@@ -1,5 +1,5 @@
 {
-  "theme": "nocturne",
+  "theme": "riviera",
   "profile": {
     "name": "Madyson Young",
     "monogram": "MY",
@@ -10,7 +10,7 @@
     "resumePdf": "media/Madyson_Young_Resume.pdf"
   },
   "intro": {
-    "kicker": "EXHIBITION 01 · BRAND, DESIGN & SOCIAL ARCHITECTURE",
+    "kicker": "EXHIBITION 01 · BRAND, DESIGN & SOCIAL",
     "name": "Madyson Young"
   },
   "hero": {
@@ -27,14 +27,14 @@
     },
     "swatch": {
       "label": "MATERIAL STUDY · 01",
-      "caption": "Leopard velvet, Chantilly lace, concrete & chroma",
-      "src": "media/abstract-gallery-01.jpg",
+      "caption": "Calla lilies, Aegean blue & lace",
+      "src": "media/calla-ocean.jpg",
       "type": "image"
     }
   },
   "ethos": {
     "room": "ROOM II · THE ETHOS",
-    "statement": "Taste is the rarest instrument. Attention fades fast unless it lives inside a real brand world. I work beside creators and ambitious founders to shape design, social positioning, launches, and content people return to.",
+    "statement": "Taste is my favorite tool. Attention fades fast unless it lives inside a real brand world. I work beside creators and ambitious founders to shape design, social positioning, launches, and content people come back to.",
     "materials": [
       {
         "id": "mat-1",
@@ -46,15 +46,15 @@
       {
         "id": "mat-2",
         "code": "MAT · 02",
-        "name": "Chantilly Lace",
-        "src": "media/lace-texture.jpg",
+        "name": "Riviera Lace",
+        "src": "media/euro-lace.jpg",
         "type": "image"
       },
       {
         "id": "mat-3",
         "code": "MAT · 03",
-        "name": "Chroma Study",
-        "src": "media/abstract-gallery-02.jpg",
+        "name": "Calla Lilies & Sea",
+        "src": "media/calla-ocean.jpg",
         "type": "image"
       }
     ]
@@ -74,7 +74,7 @@
         "Conducted targeted outreach to creators and partners aligned with both brands",
         "Engineered a live interactive RSVP microsite to bring the concept off the slide"
       ],
-      "src": "media/edikted-popup.jpg",
+      "src": "media/popup-riviera.jpg",
       "type": "image",
       "liveMicrosite": "edikted-tinder-popup.html",
       "liveMicrositeLabel": "OPEN LIVE MICROSITE"
@@ -121,16 +121,16 @@
       "id": "plate-archive-1",
       "number": "PLATE 04",
       "accent": "fuchsia",
-      "category": "CREATIVE DIRECTION · CURATE SLOT",
+      "category": "BRAND IDENTITY · CURATE SLOT",
       "org": "Visual Archive · Pinterest & Illustrator",
-      "title": "Brand Identity & Texture Studies",
-      "summary": "Reserved exhibition plate for your saved Pinterest moodboards, Adobe Illustrator layouts, and custom brand identity concepts. Drop your files directly in Curator Mode.",
-      "tools": ["Adobe Illustrator", "Canva", "Vision Boards", "Typography"],
+      "title": "Brand Identity Kits",
+      "summary": "A spot for your saved Pinterest boards, Illustrator layouts, and brand identity concepts. Drop your own files in with Curator Mode.",
+      "tools": ["Adobe Illustrator", "Canva", "Vision Boards", "Color Systems"],
       "highlights": [
-        "Built for creator merch drops, beauty and fashion identities, and editorial direction",
+        "Built for creator merch drops, beauty and fashion identities, and visual direction",
         "Replace this frame anytime with your own lookbooks, slides, or Pinterest boards"
       ],
-      "src": "media/abstract-gallery-01.jpg",
+      "src": "media/brand-studio.jpg",
       "type": "image",
       "liveMicrosite": "",
       "liveMicrositeLabel": ""
@@ -139,16 +139,16 @@
       "id": "plate-archive-2",
       "number": "PLATE 05",
       "accent": "turquoise",
-      "category": "INTERACTIVE ARCHITECTURE · CURATE SLOT",
+      "category": "LAUNCH PAGES · CURATE SLOT",
       "org": "Digital Drops & Launch Pages",
-      "title": "Chroma, Space & Live Launch Sites",
-      "summary": "Beyond slides and static feeds: I design and build interactive launch pages, waitlists, and digital lookbooks that turn creator campaigns into real destinations.",
-      "tools": ["Interactive Landing Pages", "HTML", "Motion Direction", "Conversion Design"],
+      "title": "Live Launch Sites",
+      "summary": "Beyond slides and static feeds: I design and build launch pages, waitlists, and digital lookbooks that turn creator campaigns into real destinations.",
+      "tools": ["Interactive Landing Pages", "HTML", "Motion", "Conversion Design"],
       "highlights": [
-        "Rapid concept-to-live-page execution without waiting weeks on engineering",
+        "Fast concept-to-live-page execution without waiting weeks on engineering",
         "Swap in screenshots or live links as you publish new creator and brand pages"
       ],
-      "src": "media/abstract-gallery-02.jpg",
+      "src": "media/terrace-workspace.jpg",
       "type": "image",
       "liveMicrosite": "",
       "liveMicrositeLabel": ""
@@ -185,7 +185,7 @@
       "title": "Launch & Visual Concept Reel",
       "subtitle": "High-impact teaser cut for creator drops, podcasts, or brand launches",
       "tools": "Canva · Illustrator · AI Visuals",
-      "src": "media/edikted-popup.jpg",
+      "src": "media/popup-riviera.jpg",
       "type": "image"
     }
   ],

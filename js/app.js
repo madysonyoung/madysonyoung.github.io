@@ -45,9 +45,9 @@ function uploadSlot(path, hint = "Click or drop photo / video") {
 
 /* ---------------- Theme Switcher ---------------- */
 const themeMeta = {
-  nocturne: "#09090b",
-  "gallery-stone": "#e4e0d8",
-  "plum-archive": "#130914",
+  riviera: "#f7f4ee",
+  lagoon: "#071d3a",
+  nocturne: "#0b0a0d",
 };
 
 function setTheme(name) {
@@ -55,7 +55,7 @@ function setTheme(name) {
   if (state.data) state.data.theme = name;
   $$(".theme-sq").forEach((b) => b.classList.toggle("is-active", b.dataset.setTheme === name));
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute("content", themeMeta[name] || "#09090b");
+  if (meta) meta.setAttribute("content", themeMeta[name] || "#f7f4ee");
 }
 
 /* =========================================================
@@ -64,7 +64,8 @@ function setTheme(name) {
 function renderHero() {
   const h = state.data.hero;
   $("#introKicker").textContent = state.data.intro.kicker;
-  $("#introName").textContent = state.data.intro.name;
+  const [firstName, ...rest] = state.data.intro.name.split(" ");
+  $("#introName").innerHTML = `${firstName} <span class="leopard-fill">${rest.join(" ")}</span>`;
 
   $("#heroEyebrow").textContent = h.eyebrow;
   $("#heroL1").textContent = h.headlineLine1;
@@ -93,8 +94,8 @@ function renderEthos() {
   const e = state.data.ethos;
   $("#ethosRoom").textContent = e.room;
 
-  const hotWords = new Set(["taste", "rarest", "instrument", "creators", "brand"]);
-  const tealWords = new Set(["attention", "visual", "design", "positioning", "return"]);
+  const hotWords = new Set(["taste", "favorite", "creators", "brand"]);
+  const tealWords = new Set(["attention", "design", "positioning", "back"]);
   $("#manifesto").innerHTML = e.statement
     .split(/\s+/)
     .map((w) => {
@@ -574,6 +575,57 @@ function toggleDrawer(forceClose = false) {
 }
 
 /* =========================================================
+   PIXIE DUST: twinkling stars + cursor sparkle trail
+   ========================================================= */
+const sparkleColors = ["var(--turquoise)", "var(--fuchsia)", "var(--chartreuse)", "var(--ocean)", "#e8c46a"];
+const sparkleGlyphs = ["✦", "✧", "⋆", "✦"];
+
+function initSparkles() {
+  if (reduceMotion) return;
+  $$(".sparkle-field").forEach((field) => {
+    const count = Number(field.dataset.sparkles || 12);
+    let html = "";
+    for (let i = 0; i < count; i++) {
+      const x = Math.random() * 100;
+      const y = Math.random() * 100;
+      const s = 8 + Math.random() * 14;
+      const d = 2.4 + Math.random() * 3.2;
+      const delay = Math.random() * 4;
+      const c = sparkleColors[i % sparkleColors.length];
+      const g = sparkleGlyphs[i % sparkleGlyphs.length];
+      html += `<span class="twinkle" style="left:${x}%;top:${y}%;--s:${s}px;--d:${d}s;--delay:${delay}s;--c:${c}">${g}</span>`;
+    }
+    field.innerHTML = html;
+  });
+}
+
+function initPixieDust() {
+  if (reduceMotion || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  let last = 0;
+  let live = 0;
+  addEventListener("mousemove", (e) => {
+    const now = performance.now();
+    if (now - last < 45 || live > 26) return;
+    last = now;
+    const p = document.createElement("span");
+    p.className = "pixie";
+    p.textContent = sparkleGlyphs[Math.floor(Math.random() * sparkleGlyphs.length)];
+    p.style.left = `${e.clientX + (Math.random() * 16 - 8)}px`;
+    p.style.top = `${e.clientY + (Math.random() * 16 - 8)}px`;
+    p.style.setProperty("--c", sparkleColors[Math.floor(Math.random() * sparkleColors.length)]);
+    p.style.setProperty("--s", `${8 + Math.random() * 9}px`);
+    p.style.setProperty("--dx", `${Math.random() * 30 - 15}px`);
+    p.style.setProperty("--dy", `${20 + Math.random() * 30}px`);
+    document.body.appendChild(p);
+    live++;
+    setTimeout(() => {
+      p.remove();
+      live--;
+    }, 950);
+  });
+}
+
+/* =========================================================
    BOOT
    ========================================================= */
 async function boot() {
@@ -586,9 +638,11 @@ async function boot() {
     return;
   }
 
-  setTheme(state.data.theme || "nocturne");
+  setTheme(state.data.theme || "riviera");
   renderAll();
   initCursor();
+  initSparkles();
+  initPixieDust();
 
   // Theme switches (navbar + mobile drawer)
   $$("[data-set-theme]").forEach((btn) =>
