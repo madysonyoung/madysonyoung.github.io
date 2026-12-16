@@ -1,62 +1,68 @@
 :root {
-  --font-serif: "Instrument Serif", "Cormorant Garamond", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
-  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, monospace;
+  /* Typography: vintage Didone + invitation script + modern grotesk + typewriter mono */
+  --font-display: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+  --font-script: "Pinyon Script", "Snell Roundhand", cursive;
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  --font-mono: "DM Mono", ui-monospace, SFMono-Regular, monospace;
 
-  /* Default Theme: Editorial Cream (Rhode / Aritzia / Vogue) */
-  --bg: #f7f4ee;
-  --bg-elevated: #efe9df;
-  --bg-card: #fcfaf6;
-  --bg-invert: #121110;
-  --text: #151311;
-  --text-muted: #5c564f;
-  --text-invert: #f7f4ee;
-  --accent: #9a744e;
-  --accent-soft: rgba(154, 116, 78, 0.14);
-  --border: rgba(21, 19, 17, 0.12);
-  --border-strong: rgba(21, 19, 17, 0.28);
-  --glass: rgba(247, 244, 238, 0.78);
-  --shadow-soft: 0 22px 60px rgba(21, 19, 17, 0.08);
-  --shadow-card: 0 12px 34px rgba(21, 19, 17, 0.06);
+  /* Default Theme: After Dark (ink, cherry, antique gold, bone) */
+  --bg: #0c0908;
+  --bg-2: #15100e;
+  --bg-3: #1d1613;
+  --card: #18120f;
+  --text: #efe6d6;
+  --text-muted: #a8998a;
+  --text-dim: #6f6256;
+  --accent: #9e1b24;       /* cherry */
+  --accent-2: #c9a45c;     /* antique gold */
+  --accent-3: #a5652e;     /* cognac */
+  --on-accent: #f6efe4;
+  --border: rgba(239, 230, 214, 0.12);
+  --border-strong: rgba(239, 230, 214, 0.28);
+  --glass: rgba(12, 9, 8, 0.72);
+  --shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+  --shadow-card: 0 18px 44px rgba(0, 0, 0, 0.45);
 
-  --radius-sm: 10px;
-  --radius-md: 18px;
-  --radius-lg: 28px;
+  --radius-sm: 6px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
   --radius-pill: 999px;
-  --container: 1260px;
-  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --container: 1320px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --nav-h: 72px;
 }
 
-[data-theme="la-noir"] {
-  --bg: #0c0b0b;
-  --bg-elevated: #151314;
-  --bg-card: #191617;
-  --bg-invert: #f5f0ea;
-  --text: #f5f0ea;
-  --text-muted: #a69d98;
-  --text-invert: #0c0b0b;
-  --accent: #e6a4b0;
-  --accent-soft: rgba(230, 164, 176, 0.16);
-  --border: rgba(245, 240, 234, 0.12);
-  --border-strong: rgba(245, 240, 234, 0.28);
-  --glass: rgba(12, 11, 11, 0.76);
-  --shadow-soft: 0 28px 70px rgba(0, 0, 0, 0.45);
-  --shadow-card: 0 16px 40px rgba(0, 0, 0, 0.35);
+/* Leopard Lounge: espresso, cognac, gold */
+[data-theme="leopard-lounge"] {
+  --bg: #120d09;
+  --bg-2: #1b140f;
+  --bg-3: #241a13;
+  --card: #1e1611;
+  --text: #f0e3cc;
+  --text-muted: #b39b7d;
+  --text-dim: #7a6650;
+  --accent: #b5652a;
+  --accent-2: #d8b06a;
+  --accent-3: #7c3a18;
+  --border: rgba(240, 227, 204, 0.13);
+  --border-strong: rgba(240, 227, 204, 0.3);
+  --glass: rgba(18, 13, 9, 0.74);
 }
 
-[data-theme="coastal-sand"] {
-  --bg: #f4f1ea;
-  --bg-elevated: #e8e2d5;
-  --bg-card: #fbf9f4;
-  --bg-invert: #172329;
-  --text: #172329;
-  --text-muted: #526169;
-  --text-invert: #f4f1ea;
-  --accent: #b86847;
-  --accent-soft: rgba(184, 104, 71, 0.14);
-  --border: rgba(23, 35, 41, 0.12);
-  --border-strong: rgba(23, 35, 41, 0.28);
-  --glass: rgba(244, 241, 234, 0.78);
-  --shadow-soft: 0 22px 60px rgba(23, 35, 41, 0.08);
-  --shadow-card: 0 12px 34px rgba(23, 35, 41, 0.06);
+/* Velvet Oxblood: deep wine, bone, brass */
+[data-theme="velvet-oxblood"] {
+  --bg: #1a0709;
+  --bg-2: #24090d;
+  --bg-3: #2e0d12;
+  --card: #260b0f;
+  --text: #f3e7da;
+  --text-muted: #c09d95;
+  --text-dim: #85625c;
+  --accent: #e0c27e;
+  --accent-2: #e0c27e;
+  --accent-3: #8a2a2f;
+  --on-accent: #1a0709;
+  --border: rgba(243, 231, 218, 0.14);
+  --border-strong: rgba(243, 231, 218, 0.32);
+  --glass: rgba(26, 7, 9, 0.74);
 }

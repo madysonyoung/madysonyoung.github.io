@@ -1,4 +1,21 @@
-export function initCurator({ state, renderAll, showToast }) {
+// Local Curator Studio: upload media into any slot and edit copy, then persist to data/portfolio.json.
+// Media slots carry data-upload-target="<dot.path>" pointing at an object with { src, type }.
+
+function resolvePath(root, path) {
+  return path.split(".").reduce((acc, key) => {
+    if (acc == null) return undefined;
+    return /^\d+$/.test(key) ? acc[Number(key)] : acc[key];
+  }, root);
+}
+
+function setByPath(root, path, value) {
+  const parts = path.split(".");
+  const last = parts.pop();
+  const parent = resolvePath(root, parts.join("."));
+  if (parent != null) parent[/^\d+$/.test(last) ? Number(last) : last] = value;
+}
+
+export function initCurator({ state, rerender, showToast }) {
   const dock = document.getElementById("curatorDock");
   const toggleBtn = document.getElementById("toggleCuratorBtn");
   const saveBtn = document.getElementById("saveCuratorBtn");
@@ -6,42 +23,28 @@ export function initCurator({ state, renderAll, showToast }) {
 
   let curatorOn = false;
   let serverAvailable = false;
-  let activeMediaTarget = null;
+  let activeTarget = null;
 
-  // Check if running on local Curator server (hide dock automatically on static public hosts)
+  // Only show the dock when running on the local curator server.
   fetch("/api/health")
     .then((r) => (r.ok ? r.json() : null))
     .then((res) => {
-      if (res && res.curatorAvailable) {
-        serverAvailable = true;
-        dock.classList.remove("is-hidden");
-      } else {
-        dock.classList.add("is-hidden");
-      }
+      serverAvailable = Boolean(res && res.curatorAvailable);
+      dock.classList.toggle("is-hidden", !serverAvailable);
     })
-    .catch(() => {
-      dock.classList.add("is-hidden");
-    });
+    .catch(() => dock.classList.add("is-hidden"));
 
-  function setEditableFields(enabled) {
+  function setEditable(enabled) {
     document.querySelectorAll("[data-editable]").forEach((el) => {
       el.contentEditable = enabled ? "true" : "false";
       el.spellcheck = enabled;
     });
   }
 
-  function applyEditedTextToState() {
+  function collectText() {
     document.querySelectorAll("[data-editable]").forEach((el) => {
       const path = el.getAttribute("data-editable");
-      if (!path) return;
-      const parts = path.split(".");
-      let cursor = state.data;
-      for (let i = 0; i < parts.length - 1; i++) {
-        cursor = cursor?.[parts[i]];
-      }
-      if (cursor && parts.length > 0) {
-        cursor[parts[parts.length - 1]] = el.textContent.trim();
-      }
+      if (path) setByPath(state.data, path, el.textContent.trim());
     });
   }
 
@@ -49,18 +52,14 @@ export function initCurator({ state, renderAll, showToast }) {
     curatorOn = !curatorOn;
     document.body.classList.toggle("curator-active", curatorOn);
     toggleBtn.classList.toggle("is-active", curatorOn);
-    setEditableFields(curatorOn);
-    showToast(
-      curatorOn
-        ? "Curator Mode ON: Click any image/video slot to upload media, or click text to edit."
-        : "Curator Mode OFF: Viewing live presentation mode."
-    );
+    setEditable(curatorOn);
+    showToast(curatorOn ? "Curator on: tap any photo to replace it, or tap outlined text to edit." : "Curator off: viewing as a guest.");
   });
 
-  async function saveToRepo() {
-    applyEditedTextToState();
+  async function save() {
+    collectText();
     if (!serverAvailable) {
-      showToast("Preview mode only (run python3 server.py locally to persist changes).");
+      showToast("Run python3 server.py locally to save changes.");
       return;
     }
     try {
@@ -69,41 +68,42 @@ export function initCurator({ state, renderAll, showToast }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(state.data),
       });
-      if (!res.ok) throw new Error("Save failed");
-      showToast("Saved changes permanently to data/portfolio.json!");
+      if (!res.ok) throw new Error("save failed");
+      showToast("Saved to data/portfolio.json");
     } catch (err) {
-      showToast("Could not save changes: " + err.message);
+      showToast("Could not save: " + err.message);
     }
   }
 
-  saveBtn.addEventListener("click", saveToRepo);
+  saveBtn.addEventListener("click", save);
 
-  // Trigger media upload from any curatable slot
-  document.addEventListener("click", (e) => {
-    const trigger = e.target.closest("[data-upload-target]");
-    if (!trigger || !curatorOn) return;
-    e.preventDefault();
-    e.stopPropagation();
-    activeMediaTarget = trigger.getAttribute("data-upload-target");
-    fileInput.value = "";
-    fileInput.click();
-  });
+  document.addEventListener(
+    "click",
+    (e) => {
+      if (!curatorOn) return;
+      const trigger = e.target.closest("[data-upload-target]");
+      if (!trigger) return;
+      e.preventDefault();
+      e.stopPropagation();
+      activeTarget = trigger.getAttribute("data-upload-target");
+      fileInput.value = "";
+      fileInput.click();
+    },
+    true
+  );
 
-  // Support drag-and-drop directly onto any media slot in Curator Mode
   document.addEventListener("dragover", (e) => {
     if (!curatorOn) return;
     const trigger = e.target.closest("[data-upload-target]");
     if (trigger) {
       e.preventDefault();
-      trigger.style.background = "rgba(154, 116, 78, 0.55)";
+      trigger.style.background = "rgba(158, 27, 36, 0.6)";
     }
   });
 
   document.addEventListener("dragleave", (e) => {
     const trigger = e.target.closest("[data-upload-target]");
-    if (trigger) {
-      trigger.style.background = "";
-    }
+    if (trigger) trigger.style.background = "";
   });
 
   document.addEventListener("drop", async (e) => {
@@ -113,73 +113,38 @@ export function initCurator({ state, renderAll, showToast }) {
     e.preventDefault();
     trigger.style.background = "";
     const file = e.dataTransfer?.files?.[0];
-    if (!file) return;
-    activeMediaTarget = trigger.getAttribute("data-upload-target");
-    await uploadFileToTarget(file, activeMediaTarget);
+    if (file) await upload(file, trigger.getAttribute("data-upload-target"));
   });
 
   fileInput.addEventListener("change", async () => {
     const file = fileInput.files?.[0];
-    if (!file || !activeMediaTarget) return;
-    await uploadFileToTarget(file, activeMediaTarget);
+    if (file && activeTarget) await upload(file, activeTarget);
   });
 
-  function updateMediaInState(targetKey, src, mediaType) {
-    const [section, id] = targetKey.split(":");
-    if (section === "hero") {
-      const item = state.data.hero.frames.find((f) => f.id === id);
-      if (item) {
-        item.src = src;
-        item.type = mediaType;
-      }
-    } else if (section === "reel") {
-      const item = state.data.reels.find((r) => r.id === id);
-      if (item) {
-        item.src = src;
-        item.type = mediaType;
-      }
-    } else if (section === "campaign") {
-      const item = state.data.campaigns.find((c) => c.id === id);
-      if (item) {
-        item.src = src;
-        item.type = mediaType;
-      }
-    } else if (section === "moodboard") {
-      for (const mb of state.data.moodboards) {
-        const img = mb.images.find((m) => m.id === id);
-        if (img) {
-          img.src = src;
-          img.type = mediaType;
-        }
-      }
-    }
-  }
-
-  async function uploadFileToTarget(file, targetKey) {
+  async function upload(file, targetPath) {
     showToast(`Uploading ${file.name}...`);
     try {
+      collectText();
       const res = await fetch("/api/upload", {
         method: "POST",
-        headers: {
-          "Content-Type": file.type || "application/octet-stream",
-          "X-Filename": file.name,
-        },
+        headers: { "Content-Type": file.type || "application/octet-stream", "X-Filename": file.name },
         body: file,
       });
-      if (!res.ok) throw new Error("Upload failed");
+      if (!res.ok) throw new Error("upload failed");
       const result = await res.json();
-      updateMediaInState(targetKey, result.src, result.type);
-      renderAll();
-      setEditableFields(curatorOn);
-      await saveToRepo();
-      showToast(`Uploaded & saved ${file.name} to media/uploads/!`);
+      const slot = resolvePath(state.data, targetPath);
+      if (slot && typeof slot === "object") {
+        slot.src = result.src;
+        slot.type = result.type;
+      }
+      rerender();
+      setEditable(curatorOn);
+      await save();
+      showToast(`Added ${file.name}`);
     } catch (err) {
       showToast("Upload failed: " + err.message);
     }
   }
 
-  return {
-    isCuratorOn: () => curatorOn,
-    saveToRepo,
-  };
+  return { isOn: () => curatorOn, save };
 }

@@ -1,236 +1,274 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="editorial-cream">
+<html lang="en" data-theme="after-dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Madyson Young · Brand, Events &amp; Creative Content</title>
-  <meta name="description" content="Interactive editorial portfolio and resume of Madyson Young, BYU Marketing graduate specializing in brand worlds, experiential events, and scroll-stopping social content." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0c0908" />
+  <title>Madyson Young · You're Invited</title>
+  <meta name="description" content="An evening with the work of Madyson Young. Pop-ups, creator moments, scroll-stopping edits, and launch pages for brands and the people who make the internet move." />
 
-  <!-- Editorial Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet" />
 
-  <!-- Styles -->
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <div class="grain-overlay" aria-hidden="true"></div>
-  <div class="cursor-follower" id="cursorFollower" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="flash" id="flash" aria-hidden="true"></div>
+  <div class="cursor" id="cursor" aria-hidden="true"><span id="cursorLabel"></span></div>
 
-  <!-- Cinema Editorial Preloader -->
-  <div class="preloader" id="preloader">
-    <div class="preloader-top">
-      <span>PORTFOLIO &amp; RESUME · VOL. 27</span>
-      <span>SAN DIEGO · LOS ANGELES</span>
-    </div>
-    <div class="preloader-center">
-      <div class="preloader-name-mask">
-        <span class="preloader-name" id="preloaderName">Madyson Young</span>
+  <!-- ================= THE INVITATION (INTRO) ================= -->
+  <div class="intro" id="intro" aria-label="Intro animation">
+    <div class="intro-panel intro-panel--left"></div>
+    <div class="intro-panel intro-panel--right"></div>
+    <div class="intro-lace"></div>
+
+    <div class="intro-frame">
+      <div class="intro-corner intro-corner--tl">Vol. 27</div>
+      <div class="intro-corner intro-corner--tr">San Diego · Los Angeles</div>
+
+      <div class="intro-card">
+        <div class="intro-mask"><span class="intro-script" id="introInvite">You're invited</span></div>
+        <div class="intro-mask"><span class="intro-line" id="introLine">to an evening with the work of</span></div>
+        <h1 class="intro-name" id="introName" aria-label="Madyson Young"></h1>
+        <div class="intro-rule"></div>
+        <div class="intro-seal" id="introSeal"><span>MY</span></div>
       </div>
-      <div class="preloader-sub" id="preloaderSub">BRAND · EVENTS · CREATIVE CONTENT</div>
-      <div class="preloader-progress-track">
-        <div class="preloader-progress-bar" id="preloaderBar"></div>
-      </div>
-    </div>
-    <div class="preloader-bottom">
-      <span id="preloaderCounter">00%</span>
-      <button class="preloader-skip" id="skipIntroBtn" type="button">Skip Intro</button>
+
+      <div class="intro-corner intro-corner--bl"><span id="introCount">00</span> / 100</div>
+      <button class="intro-corner intro-corner--br intro-skip" id="introSkip" type="button">Skip intro</button>
     </div>
   </div>
 
-  <!-- Navigation -->
-  <header class="navbar" id="navbar">
+  <!-- ================= NAV ================= -->
+  <header class="nav" id="nav">
     <div class="container nav-inner">
-      <a href="#top" class="nav-brand">
-        <span class="nav-monogram">MY</span>
-        <span class="nav-name-wrap">
-          <span class="nav-name">Madyson Young</span>
-          <span class="nav-loc">SAN DIEGO &amp; LA · JAN 2027</span>
+      <a href="#top" class="brand" data-cursor="Home">
+        <span class="brand-seal">MY</span>
+        <span class="brand-text">
+          <span class="brand-name">Madyson Young</span>
+          <span class="brand-sub">Brand · Events · Content</span>
         </span>
       </a>
 
-      <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="#reels" class="nav-link">Editing Studio</a>
-        <a href="#campaigns" class="nav-link">Campaigns</a>
-        <a href="#moodboards" class="nav-link">Brand Worlds</a>
-        <a href="#resume" class="nav-link">Interactive Resume</a>
-        <a href="#contact" class="nav-link">Contact</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#taste" class="nav-link">The Taste</a>
+        <a href="#work" class="nav-link">The Work</a>
+        <a href="#reels" class="nav-link">Now Playing</a>
+        <a href="#worlds" class="nav-link">Brand Worlds</a>
+        <a href="#resume" class="nav-link">Fine Print</a>
       </nav>
 
       <div class="nav-actions">
-        <div class="theme-dots" title="Switch Editorial Palette">
-          <button class="theme-dot is-active" data-set-theme="editorial-cream" aria-label="Editorial Cream Theme"></button>
-          <button class="theme-dot" data-set-theme="la-noir" aria-label="LA Noir Theme"></button>
-          <button class="theme-dot" data-set-theme="coastal-sand" aria-label="Coastal Sand Theme"></button>
+        <div class="theme-dots" title="Change the mood">
+          <button class="theme-dot is-active" data-set-theme="after-dark" aria-label="After Dark mood"></button>
+          <button class="theme-dot" data-set-theme="leopard-lounge" aria-label="Leopard Lounge mood"></button>
+          <button class="theme-dot" data-set-theme="velvet-oxblood" aria-label="Velvet Oxblood mood"></button>
         </div>
-        <a href="media/Madyson_Young_Resume.pdf" download class="btn btn-primary btn-sm">
-          <i data-lucide="download" style="width:14px;height:14px;"></i>
-          <span>Resume PDF</span>
-        </a>
+        <a href="#rsvp" class="btn btn-accent btn-sm nav-rsvp">RSVP</a>
+        <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
       </div>
     </div>
   </header>
 
+  <!-- Mobile Menu -->
+  <div class="menu" id="menu" aria-hidden="true">
+    <div class="menu-lace"></div>
+    <nav class="menu-links">
+      <a href="#taste" class="menu-link"><em>01</em> The Taste</a>
+      <a href="#work" class="menu-link"><em>02</em> The Work</a>
+      <a href="#reels" class="menu-link"><em>03</em> Now Playing</a>
+      <a href="#worlds" class="menu-link"><em>04</em> Brand Worlds</a>
+      <a href="#resume" class="menu-link"><em>05</em> The Fine Print</a>
+      <a href="#rsvp" class="menu-link"><em>06</em> RSVP</a>
+    </nav>
+    <div class="menu-foot">
+      <a href="media/Madyson_Young_Resume.pdf" download>Resume PDF</a>
+      <a href="https://www.linkedin.com/in/madyson-young0" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </div>
+
   <main id="top">
-    <!-- Hero -->
-    <section class="hero">
-      <div class="container">
-        <div class="hero-top">
-          <div>
-            <div class="eyebrow">
-              <span class="status-dot"></span>
-              <span id="heroEyebrow" data-editable="hero.eyebrow">BYU MARRIOTT MARKETING · SOCAL 2027 EDITION</span>
-            </div>
-            <h1 class="hero-title">
-              <span class="hero-line-mask"><span class="hero-line" id="heroL1" data-editable="hero.headlineLine1">Brand worlds, pop-ups,</span></span>
-              <span class="hero-line-mask"><span class="hero-line" id="heroL2" data-editable="hero.headlineLine2">and scroll-stopping</span></span>
-              <span class="hero-line-mask"><span class="hero-line"><em id="heroAccent" data-editable="hero.headlineAccent">content.</em></span></span>
-            </h1>
+    <!-- ================= HERO: THE PARTY ================= -->
+    <section class="hero" id="hero">
+      <div class="hero-lace hero-lace--tr" aria-hidden="true"></div>
+      <div class="hero-lace hero-lace--bl" aria-hidden="true"></div>
+      <div class="spotlight" id="spotlight" aria-hidden="true"></div>
+
+      <svg class="hero-squiggle" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true">
+        <path id="squigglePath" d="M-20 420 C 160 300, 260 520, 420 400 S 640 160, 800 300 S 1040 520, 1220 260" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+      </svg>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="live-dot"></span><span id="heroEyebrow" data-editable="hero.eyebrow"></span></div>
+
+          <h2 class="hero-name" aria-label="Madyson Young">
+            <span class="hero-name-line hero-name-first" id="heroFirst"></span>
+            <span class="hero-name-line hero-name-last leopard-text" id="heroLast"></span>
+          </h2>
+
+          <p class="hero-tagline" id="heroTagline" data-editable="hero.tagline"></p>
+          <p class="hero-sub" id="heroSub" data-editable="hero.subcopy"></p>
+
+          <div class="hero-ctas">
+            <a href="#taste" class="btn btn-accent" data-cursor="Enter">
+              <span>Enter the party</span>
+              <i data-lucide="arrow-down" style="width:16px;height:16px;"></i>
+            </a>
+            <a href="edikted-tinder-popup.html" class="btn btn-ghost" data-cursor="Pop-up">
+              <span>See the pop-up</span>
+              <i data-lucide="sparkles" style="width:15px;height:15px;"></i>
+            </a>
           </div>
 
-          <div class="hero-side">
-            <p class="hero-sub" id="heroSub" data-editable="hero.subcopy">
-              Marketing graduate combining Los Angeles experiential event direction, startup brand building, short-form content editing, and live interactive landing pages.
-            </p>
-            <div class="hero-cta-row">
-              <a href="#campaigns" class="btn btn-primary">
-                <span>Explore Selected Work</span>
-                <i data-lucide="arrow-down-right" style="width:15px;height:15px;"></i>
-              </a>
-              <a href="#resume" class="btn btn-outline">
-                <span>Interactive Resume</span>
-              </a>
-              <a href="edikted-tinder-popup.html" class="btn btn-outline">
-                <span>Live Pop-Up Microsite</span>
-                <i data-lucide="sparkles" style="width:14px;height:14px;"></i>
-              </a>
-            </div>
-          </div>
+          <div class="flash-hint" aria-hidden="true"><span class="flash-icon">✦</span> Click anywhere for flash</div>
         </div>
 
-        <!-- 3-Frame Editorial Gallery -->
-        <div class="hero-gallery" id="heroGallery"></div>
+        <div class="hero-collage" id="heroCollage">
+          <div class="badge" aria-hidden="true">
+            <svg viewBox="0 0 200 200" class="badge-ring">
+              <defs><path id="badgeCircle" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" /></defs>
+              <text><textPath href="#badgeCircle">AN EVENING WITH MADYSON YOUNG ✦ BRAND ✦ EVENTS ✦ CONTENT ✦</textPath></text>
+            </svg>
+            <span class="badge-core">MY</span>
+          </div>
+        </div>
       </div>
+
+      <a href="#taste" class="scroll-cue" aria-label="Scroll down">
+        <span>Scroll</span>
+        <span class="scroll-line"></span>
+      </a>
     </section>
 
-    <!-- Kinetic Editorial Marquee -->
-    <div class="marquee-band" aria-hidden="true">
-      <div class="marquee-track">
-        <span class="marquee-item">BRAND STRATEGY <span class="marquee-dot"></span></span>
-        <span class="marquee-item">POP-UP ACTIVATIONS <span class="marquee-dot"></span></span>
-        <span class="marquee-item">TIKTOK &amp; INSTAGRAM EDITING <span class="marquee-dot"></span></span>
-        <span class="marquee-item">INFLUENCER OUTREACH <span class="marquee-dot"></span></span>
-        <span class="marquee-item">ADOBE ILLUSTRATOR &amp; CANVA <span class="marquee-dot"></span></span>
-        <span class="marquee-item">AI CONTENT WORKFLOWS <span class="marquee-dot"></span></span>
-        <span class="marquee-item">INTERACTIVE LANDING PAGES <span class="marquee-dot"></span></span>
-        <span class="marquee-item">BRAND STRATEGY <span class="marquee-dot"></span></span>
-        <span class="marquee-item">POP-UP ACTIVATIONS <span class="marquee-dot"></span></span>
-        <span class="marquee-item">TIKTOK &amp; INSTAGRAM EDITING <span class="marquee-dot"></span></span>
-        <span class="marquee-item">INFLUENCER OUTREACH <span class="marquee-dot"></span></span>
-        <span class="marquee-item">ADOBE ILLUSTRATOR &amp; CANVA <span class="marquee-dot"></span></span>
-        <span class="marquee-item">AI CONTENT WORKFLOWS <span class="marquee-dot"></span></span>
-        <span class="marquee-item">INTERACTIVE LANDING PAGES <span class="marquee-dot"></span></span>
-      </div>
+    <!-- Leopard Ticker -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track" id="tickerTrack"></div>
     </div>
 
-    <!-- Proof By Numbers -->
-    <section class="metrics-section">
-      <div class="container">
-        <div class="metrics-grid" id="metricsGrid"></div>
+    <!-- ================= THE TASTE ================= -->
+    <section class="section taste" id="taste">
+      <div class="container taste-grid">
+        <div class="taste-portrait-wrap">
+          <div class="lace-arch">
+            <div class="arch" id="tastePortrait"></div>
+          </div>
+          <div class="script-note">this is me<br />(swap in your photo)</div>
+        </div>
+
+        <div class="taste-copy">
+          <div class="kicker" id="tasteKicker">The Taste</div>
+          <p class="manifesto" id="manifesto"></p>
+          <div class="taste-chips" id="tasteChips"></div>
+        </div>
       </div>
     </section>
 
-    <!-- 01 · Editing & Video Showcase -->
-    <section class="section" id="reels">
+    <!-- ================= THE GUEST LIST (SERVICES) ================= -->
+    <section class="section guestlist" id="guestlist">
       <div class="container">
-        <div class="section-header">
+        <div class="section-head">
           <div>
-            <div class="section-kicker">01 · CONTENT EDITING &amp; ON-CAMERA STUDIO</div>
-            <h2 class="section-title">Short-Form Edits &amp; Brand Films</h2>
+            <div class="kicker">The Guest List</div>
+            <h2 class="section-title">For brands, creators &amp; the people who <em>make the internet move.</em></h2>
           </div>
-          <p class="section-desc">
-            Vertical storytelling built for retention, aesthetic pacing, and conversion. Toggle Curator Mode anytime to drop in your View AI commercial and TikTok or Reels cuts.
-          </p>
         </div>
+        <div class="services" id="services"></div>
+      </div>
+    </section>
 
+    <!-- ================= THE MAIN EVENTS (CAMPAIGNS) ================= -->
+    <section class="section work" id="work">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="kicker">The Main Events</div>
+            <h2 class="section-title">Selected work, <em>from vision board to live launch.</em></h2>
+          </div>
+          <p class="section-desc">Real campaigns across Los Angeles, New York, and Utah, including a live RSVP page built for the Edikted x Tinder concept.</p>
+        </div>
+        <div class="stack" id="campaigns"></div>
+      </div>
+    </section>
+
+    <!-- ================= NOW PLAYING (REELS) ================= -->
+    <section class="section reels" id="reels">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="kicker">Now Playing</div>
+            <h2 class="section-title">Edits made for <em>the replay.</em></h2>
+          </div>
+          <p class="section-desc">Vertical stories built for the hook, the pacing, and the share. Drop your View AI ad and TikTok cuts in with Curator Mode.</p>
+        </div>
         <div class="reels-grid" id="reelsGrid"></div>
       </div>
     </section>
 
-    <!-- 02 · Featured Campaigns & Live Microsite -->
-    <section class="section" id="campaigns">
+    <!-- ================= BRAND WORLDS ================= -->
+    <section class="section worlds" id="worlds">
       <div class="container">
-        <div class="section-header">
+        <div class="section-head">
           <div>
-            <div class="section-kicker">02 · SELECTED CAMPAIGNS &amp; EXPERIENTIAL</div>
-            <h2 class="section-title">From Vision Board to Live Launch</h2>
+            <div class="kicker">Brand Worlds</div>
+            <h2 class="section-title">Moodboards with <em>a point of view.</em></h2>
           </div>
-          <p class="section-desc">
-            Real brand, pop-up, and startup campaigns across Los Angeles, New York, and Utah, including a live interactive RSVP microsite built to bring the Edikted x Tinder concept to life.
-          </p>
+          <p class="section-desc">Color, venue, and feed direction. Tap a swatch to copy its hex, or swap in your Pinterest saves.</p>
         </div>
-
-        <div class="campaigns-list" id="campaignsList"></div>
-      </div>
-    </section>
-
-    <!-- 03 · Pinterest-to-Brand-World Moodboard Lab -->
-    <section class="section" id="moodboards">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <div class="section-kicker">03 · VISUAL TASTE &amp; CREATIVE DIRECTION</div>
-            <h2 class="section-title">Brand Worlds &amp; Moodboard Lab</h2>
-          </div>
-          <p class="section-desc">
-            Curated visual worlds pairing color systems, venue direction, and social aesthetics. Click any color swatch to copy its hex, or swap in your saved Pinterest boards in Curator Mode.
-          </p>
-        </div>
-
-        <div class="moodboard-shell">
-          <div class="moodboard-tabs" id="moodboardTabs"></div>
-          <div class="moodboard-grid" id="moodboardContent"></div>
+        <div class="worlds-shell">
+          <div class="worlds-tabs" id="worldsTabs"></div>
+          <div class="worlds-body" id="worldsBody"></div>
         </div>
       </div>
     </section>
 
-    <!-- 04 · Interactive Resume -->
-    <section class="section" id="resume">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <div class="section-kicker">04 · ALL-IN-ONE INTERACTIVE RESUME</div>
-            <h2 class="section-title">Experience, Education &amp; Skills</h2>
-          </div>
-          <p class="section-desc">
-            Filter roles by focus area or download the crisp one-page PDF version ready for recruiters and hiring managers.
-          </p>
+    <!-- ================= THE RECEIPTS ================= -->
+    <section class="section receipts" id="receipts">
+      <div class="container receipts-grid">
+        <div>
+          <div class="kicker">The Receipts</div>
+          <h2 class="section-title">Pretty is nice. <em>Proof is better.</em></h2>
+          <p class="section-desc">Real growth from real accounts, before the pop-ups and the launch pages even start.</p>
         </div>
+        <div class="receipt" id="receipt"></div>
+      </div>
+    </section>
 
-        <div class="resume-controls">
-          <div class="filter-group" id="resumeFilters">
-            <button class="filter-pill is-active" data-filter="all" type="button">All Experience</button>
-            <button class="filter-pill" data-filter="brand" type="button">Brand &amp; Social</button>
-            <button class="filter-pill" data-filter="events" type="button">Events &amp; Experiential</button>
-            <button class="filter-pill" data-filter="analytics" type="button">B2B &amp; Growth</button>
+    <!-- ================= THE FINE PRINT (RESUME) ================= -->
+    <section class="section fineprint" id="resume">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="kicker">The Fine Print</div>
+            <h2 class="section-title">Experience, education <em>&amp; skills.</em></h2>
           </div>
-          <a href="media/Madyson_Young_Resume.pdf" download class="btn btn-primary btn-sm">
+          <a href="media/Madyson_Young_Resume.pdf" download class="btn btn-ghost btn-sm">
             <i data-lucide="file-down" style="width:14px;height:14px;"></i>
-            <span>Download 1-Page Resume PDF</span>
+            <span>One-page resume PDF</span>
           </a>
+        </div>
+
+        <div class="filters" id="resumeFilters">
+          <button class="filter is-active" data-filter="all" type="button">Everything</button>
+          <button class="filter" data-filter="brand" type="button">Brand &amp; Social</button>
+          <button class="filter" data-filter="events" type="button">Events</button>
+          <button class="filter" data-filter="analytics" type="button">B2B &amp; Growth</button>
         </div>
 
         <div class="resume-layout">
           <div class="timeline" id="resumeExperience"></div>
-          <aside class="resume-sidebar">
-            <div class="sidebar-box">
-              <div class="sidebar-heading">Education</div>
+          <aside class="resume-side">
+            <div class="side-box">
+              <div class="side-head">Education</div>
               <div id="resumeEducation"></div>
             </div>
-            <div class="sidebar-box">
-              <div class="sidebar-heading">Skills &amp; Interests</div>
+            <div class="side-box">
+              <div class="side-head">Skills &amp; Interests</div>
               <div id="resumeSkills"></div>
             </div>
           </aside>
@@ -238,76 +276,69 @@
       </div>
     </section>
 
-    <!-- Contact -->
-    <section class="contact-section" id="contact">
-      <div class="container">
-        <div class="contact-card">
-          <div class="contact-kicker">RELOCATING TO SAN DIEGO &amp; LOS ANGELES · JANUARY 2027</div>
-          <h2 class="contact-headline">Let’s build your next brand moment.</h2>
-          <p class="contact-sub">
-            Open to hybrid, remote, and in-person brand marketing, experiential events, creative content, and growth roles across Southern California.
-          </p>
-          <div class="contact-actions">
-            <button class="btn btn-light" id="copyEmailBtn" type="button">
-              <i data-lucide="copy" style="width:14px;height:14px;"></i>
-              <span>Copy madsyyoung@gmail.com</span>
-            </button>
-            <a href="media/Madyson_Young_Resume.pdf" download class="btn btn-ghost-light">
-              <i data-lucide="download" style="width:14px;height:14px;"></i>
-              <span>Download Resume PDF</span>
-            </a>
-            <a href="https://www.linkedin.com/in/madyson-young0" target="_blank" rel="noopener noreferrer" class="btn btn-ghost-light">
-              <i data-lucide="arrow-up-right" style="width:14px;height:14px;"></i>
-              <span>LinkedIn</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="footer-bar">
-          <span>© 2026–2027 MADYSON YOUNG</span>
-          <span>(602) 471-7909 · MADSYYOUNG@GMAIL.COM</span>
-          <span>BUILT WITH GSAP · LENIS · CURATOR STUDIO</span>
+    <!-- ================= RSVP ================= -->
+    <section class="rsvp" id="rsvp">
+      <div class="rsvp-bg" aria-hidden="true"></div>
+      <div class="container rsvp-inner">
+        <div class="rsvp-script">RSVP</div>
+        <h2 class="rsvp-title">Put me on <em>the guest list.</em></h2>
+        <p class="rsvp-sub">Relocating to San Diego &amp; Los Angeles in January 2027. Open to hybrid, remote, and in-person roles in brand, events, creator partnerships, and content.</p>
+        <div class="rsvp-actions">
+          <button class="btn btn-accent" id="copyEmailBtn" type="button" data-cursor="Copy">
+            <i data-lucide="mail" style="width:15px;height:15px;"></i>
+            <span>madsyyoung@gmail.com</span>
+          </button>
+          <a href="media/Madyson_Young_Resume.pdf" download class="btn btn-ghost">
+            <i data-lucide="download" style="width:15px;height:15px;"></i>
+            <span>Resume PDF</span>
+          </a>
+          <a href="https://www.linkedin.com/in/madyson-young0" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+            <i data-lucide="arrow-up-right" style="width:15px;height:15px;"></i>
+            <span>LinkedIn</span>
+          </a>
         </div>
       </div>
+      <footer class="container footer">
+        <span>© 2027 Madyson Young</span>
+        <span>(602) 471-7909</span>
+        <span>Made with taste in SoCal</span>
+      </footer>
     </section>
   </main>
 
-  <!-- Case Study Preview Modal -->
-  <div class="modal-backdrop" id="caseModal" role="dialog" aria-modal="true" aria-hidden="true">
+  <!-- Case Brief Modal -->
+  <div class="modal" id="caseModal" role="dialog" aria-modal="true" aria-hidden="true">
     <div class="modal-dialog">
-      <button class="modal-close" id="closeModalBtn" type="button" aria-label="Close modal">
+      <button class="modal-close" id="closeModalBtn" type="button" aria-label="Close">
         <i data-lucide="x" style="width:16px;height:16px;"></i>
       </button>
       <div id="modalBody"></div>
     </div>
   </div>
 
-  <!-- Local Curator Mode Floating Dock -->
-  <div class="curator-dock" id="curatorDock">
+  <!-- Curator Dock (local only) -->
+  <div class="curator-dock is-hidden" id="curatorDock">
     <button class="curator-btn" id="toggleCuratorBtn" type="button">
       <i data-lucide="sliders-horizontal" style="width:13px;height:13px;"></i>
-      <span>Curator Mode</span>
+      <span>Curator</span>
     </button>
     <button class="curator-btn curator-btn-save" id="saveCuratorBtn" type="button">
       <i data-lucide="save" style="width:13px;height:13px;"></i>
-      <span>Save to Repo</span>
+      <span>Save</span>
     </button>
-    <button class="curator-btn" id="replayIntroBtn" type="button" title="Replay Intro Animation">
+    <button class="curator-btn" id="replayIntroBtn" type="button" title="Replay the invitation">
       <i data-lucide="play" style="width:13px;height:13px;"></i>
       <span>Intro</span>
     </button>
   </div>
 
   <input type="file" id="hiddenFileInput" accept="image/*,video/*" hidden />
-  <div class="toast" id="toast"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <!-- Modern Animation & Icon Frameworks -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-
-  <!-- App Scripts -->
   <script type="module" src="js/app.js"></script>
 </body>
 </html>

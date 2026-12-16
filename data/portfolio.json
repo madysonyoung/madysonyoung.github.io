@@ -1,80 +1,128 @@
 {
-  "theme": "editorial-cream",
+  "theme": "after-dark",
   "profile": {
     "name": "Madyson Young",
     "monogram": "MY",
-    "roleLine": "Brand, Events & Creative Content",
     "location": "San Diego & Los Angeles, CA (Relocating Jan 2027)",
-    "status": "Open to Hybrid, Remote & In-Person Roles",
     "email": "madsyyoung@gmail.com",
     "phone": "(602) 471-7909",
     "linkedin": "https://www.linkedin.com/in/madyson-young0",
-    "linkedinDisplay": "linkedin.com/in/madyson-young0",
     "resumePdf": "media/Madyson_Young_Resume.pdf"
   },
+  "intro": {
+    "invite": "You're invited",
+    "line": "to an evening with the work of",
+    "name": "Madyson Young"
+  },
   "hero": {
-    "eyebrow": "BYU MARRIOTT MARKETING · SOCAL 2027 EDITION",
-    "headlineLine1": "Brand worlds, pop-ups,",
-    "headlineLine2": "and scroll-stopping",
-    "headlineAccent": "content.",
-    "subcopy": "Marketing graduate combining Los Angeles experiential event direction, startup brand building, short-form content editing, and live interactive landing pages.",
-    "frames": [
+    "eyebrow": "Brand · Events · Content · SoCal 2027",
+    "nameLine1": "Madyson",
+    "nameLine2": "Young",
+    "tagline": "I throw the party your brand gets remembered for.",
+    "subcopy": "Pop-ups, creator moments, scroll-stopping edits, and launch pages for brands and the people who make the internet move.",
+    "collage": [
       {
-        "id": "hero-1",
-        "label": "01 · EDITORIAL DIRECTION",
-        "caption": "Fashion & Lifestyle Aesthetic",
-        "src": "media/hero-editorial.jpg",
+        "id": "c-portrait",
+        "label": "The Host",
+        "caption": "this is me",
+        "src": "media/portrait-standin.jpg",
         "type": "image"
       },
       {
-        "id": "hero-2",
-        "label": "02 · LA POP-UP CONCEPT",
-        "caption": "Edikted x Tinder · Full Picture",
+        "id": "c-party",
+        "label": "After Hours",
+        "caption": "after hours",
+        "src": "media/party-flash.jpg",
+        "type": "image"
+      },
+      {
+        "id": "c-popup",
+        "label": "The Pop-Up",
+        "caption": "the match house",
         "src": "media/edikted-popup.jpg",
         "type": "image"
       },
       {
-        "id": "hero-3",
-        "label": "03 · SOCAL BRAND WORLD",
-        "caption": "Coastal Activation Direction",
-        "src": "media/coastal-brand.jpg",
+        "id": "c-stage",
+        "label": "The Stage",
+        "caption": "velvet & gold",
+        "src": "media/velvet-curtain.jpg",
         "type": "image"
       }
     ]
   },
-  "metrics": [
-    { "value": "3.87", "label": "BYU Marriott GPA", "detail": "Dean's List · BS Marketing" },
-    { "value": "+2,000", "label": "Instagram Followers", "detail": "Five Sushi Brothers (4 mos)" },
-    { "value": "+50%", "label": "Engagement Lift", "detail": "Instagram Strategy Revamp" },
-    { "value": "+25%", "label": "Social & Web Lift", "detail": "Coast Property Management" },
-    { "value": "+100%", "label": "Account Growth", "detail": "Youth Community Launch" },
-    { "value": "NYC", "label": "B2B Client Wins", "detail": "View AI Trade Conference" }
+  "manifesto": {
+    "kicker": "The Taste",
+    "text": "I believe a brand should feel like the best night of your life. Leopard print and lace. Direct flash and vintage film. A guest list worth posting about. Content people actually stop for.",
+    "portrait": {
+      "src": "media/portrait-standin.jpg",
+      "type": "image",
+      "caption": "Swap in a photo of you"
+    },
+    "tastes": [
+      "Leopard print",
+      "Black lace",
+      "Direct flash",
+      "Pearls",
+      "Disco balls",
+      "Vintage film",
+      "Cherry red",
+      "Midnight pop-ups",
+      "Creator gifting",
+      "Trend reports"
+    ]
+  },
+  "services": [
+    {
+      "num": "01",
+      "title": "Pop-Ups & Launch Parties",
+      "desc": "Concept, run of show, photo moments, and the guest list. Built to be filmed.",
+      "tag": "Experiential"
+    },
+    {
+      "num": "02",
+      "title": "Creator Outreach & Gifting",
+      "desc": "Finding the right creators, pitching them well, and making the drop worth posting.",
+      "tag": "Influencer"
+    },
+    {
+      "num": "03",
+      "title": "Short-Form Edits",
+      "desc": "TikTok and Reels cut for the hook, the pacing, and the replay.",
+      "tag": "Content"
+    },
+    {
+      "num": "04",
+      "title": "Launch Pages & Decks",
+      "desc": "Pitch decks, vision boards, and live landing pages that sell the idea before day one.",
+      "tag": "Creative Direction"
+    }
   ],
   "reels": [
     {
       "id": "reel-1",
-      "tag": "REAL COMMERCIAL · ON CAMERA",
-      "title": "View AI Official Brand Ad",
-      "subtitle": "Featured on-camera brand talent & B2B startup content for view-ai.com",
-      "tools": "Canva · AI Content Tools · On-Camera Talent",
+      "tag": "Real commercial · On camera",
+      "title": "View AI Brand Ad",
+      "subtitle": "On-camera brand talent for a dental tech startup",
+      "tools": "Canva · AI tools · On camera",
       "src": "media/view-ai-brand.jpg",
       "type": "image"
     },
     {
       "id": "reel-2",
-      "tag": "SHORT-FORM EDITING · TIKTOK & REELS",
-      "title": "Raw Footage to Final Cut",
-      "subtitle": "Fast-paced beat-synced lifestyle cut with clean hooks, typography, and pacing",
-      "tools": "TikTok · Instagram Reels · Adobe Illustrator",
-      "src": "media/hero-editorial.jpg",
+      "tag": "Short-form edit · TikTok & Reels",
+      "title": "Raw to Final Cut",
+      "subtitle": "Beat-synced lifestyle edit with hooks and type",
+      "tools": "TikTok · Instagram · Illustrator",
+      "src": "media/party-flash.jpg",
       "type": "image"
     },
     {
       "id": "reel-3",
-      "tag": "EXPERIENTIAL TEASER · CONCEPT",
-      "title": "LA Pop-Up Launch Reel",
-      "subtitle": "High-energy event invite teaser and visual reveal for brand activations",
-      "tools": "Canva · Adobe Illustrator · AI Visuals",
+      "tag": "Event teaser · Concept",
+      "title": "Pop-Up Launch Reel",
+      "subtitle": "Invite teaser and venue reveal for an LA activation",
+      "tools": "Canva · Illustrator · AI visuals",
       "src": "media/edikted-popup.jpg",
       "type": "image"
     }
@@ -83,33 +131,33 @@
     {
       "id": "camp-edikted",
       "number": "01",
-      "category": "EXPERIENTIAL & INFLUENCER CAMPAIGN",
-      "org": "Full Picture Productions · Los Angeles, CA",
+      "category": "Experiential & Influencer",
+      "org": "Full Picture Productions · Los Angeles",
       "title": "Edikted x Tinder: The Match House",
-      "summary": "Conceptualized a full Los Angeles pop-up activation pitch deck detailing creative vision, event flow, photo moments, and targeted influencer and partner outreach.",
+      "summary": "A Los Angeles pop-up concept with a full pitch deck, event plan, photo moments, and creator and partner outreach.",
       "tools": ["Adobe Illustrator", "Canva", "TikTok", "Instagram", "Influencer Outreach"],
       "highlights": [
-        "Built a full pitch deck and event plan detailing experiential vision and activation logistics",
-        "Identified and reached out to influencers and brand partners aligned with both audiences",
-        "Brought the concept to life below as an interactive VIP Pop-Up RSVP landing page"
+        "Built the pitch deck and event plan from vision to activation details",
+        "Reached out to influencers and partners aligned with both brands",
+        "Brought it to life as a live interactive RSVP page"
       ],
       "src": "media/edikted-popup.jpg",
       "type": "image",
       "liveMicrosite": "edikted-tinder-popup.html",
-      "liveMicrositeLabel": "Launch Interactive RSVP Microsite"
+      "liveMicrositeLabel": "Enter the Pop-Up"
     },
     {
       "id": "camp-viewai",
       "number": "02",
-      "category": "B2B STARTUP BRAND & FIELD EVENTS",
-      "org": "View AI (view-ai.com) · Provo, UT & New York",
-      "title": "Modernizing Dental Tech & NYC Client Acquisition",
-      "summary": "Owned brand design, visual content, and social media for a dental technology startup, starred on camera in their promotional ad, and represented the brand at a New York dental conference.",
-      "tools": ["Brand Design", "Canva", "AI Content Tools", "On-Camera Ad", "B2B Trade Show"],
+      "category": "B2B Brand & Field Events",
+      "org": "View AI · Provo & New York",
+      "title": "Making Dental Tech Look Good",
+      "summary": "Brand design, content, and social for a dental tech startup, an on-camera ad, and a New York conference where multiple B2B clients signed on.",
+      "tools": ["Brand Design", "Canva", "AI Content Tools", "On Camera", "Trade Show"],
       "highlights": [
-        "Elevated startup branding and visual appeal tailored to the dental technology market",
-        "Generated B2B leads using Canva designs and modern AI content generation workflows",
-        "Represented View AI on-site in New York where multiple new B2B clients were acquired"
+        "Led brand design, visual content, and social media to generate B2B leads",
+        "Appeared on camera in the official promotional ad",
+        "Represented the brand in New York where multiple B2B clients were acquired"
       ],
       "src": "media/view-ai-brand.jpg",
       "type": "image",
@@ -119,17 +167,17 @@
     {
       "id": "camp-sushi",
       "number": "03",
-      "category": "SOCIAL GROWTH & CONTENT REVAMP",
-      "org": "Five Sushi Brothers · BYU On-Campus Internship",
-      "title": "+50% Engagement & 2,000+ New Followers",
-      "summary": "Led an Instagram revamp as Strategic Team Leader over four months, pairing refreshed visual storytelling with local promotional campaigns to grow both audience and sales.",
+      "category": "Social Growth",
+      "org": "Five Sushi Brothers · BYU Internship",
+      "title": "+2,000 Followers in Four Months",
+      "summary": "An Instagram revamp led as Strategic Team Leader, pairing fresh visual storytelling with local promotions.",
       "tools": ["Instagram Strategy", "Content Direction", "Local Promotions", "Analytics"],
       "highlights": [
-        "Increased Instagram engagement by 50% and added 2,000+ followers in four months",
-        "Led strategic team execution from audit through content production and rollout",
-        "Connected social campaigns directly to measurable local brand and sales growth"
+        "Increased engagement by 50% and added 2,000+ followers",
+        "Led the team from audit through content rollout",
+        "Tied social campaigns to brand awareness and sales"
       ],
-      "src": "media/coastal-brand.jpg",
+      "src": "media/party-flash.jpg",
       "type": "image",
       "liveMicrosite": "",
       "liveMicrositeLabel": ""
@@ -138,40 +186,48 @@
   "moodboards": [
     {
       "id": "mb-la",
-      "tab": "LA Fashion & Nightlife",
-      "eyebrow": "CREATIVE DIRECTION · CURATE WITH YOUR PINTEREST",
-      "title": "After-Hours Pop-Ups, Concerts & Launch Parties",
-      "description": "Inspired by my Full Picture Productions vision boards for corporate parties, podcasts, pop-ups, and concerts. Drop in your saved Pinterest inspo and Canva templates in Curator Mode.",
-      "palette": ["#11100F", "#E6B8C2", "#D9C7B8", "#F7F3EE", "#7A2E3A"],
+      "tab": "LA After Dark",
+      "eyebrow": "Pop-ups, concerts & launch parties",
+      "title": "Velvet, Flash & a Velvet Rope",
+      "description": "Inspired by my Full Picture vision boards for corporate parties, podcasts, pop-ups, and concerts. Swap in your saved Pinterest boards with Curator Mode.",
+      "palette": ["#0C0908", "#5A1018", "#9E1B24", "#C9A45C", "#EFE6D6"],
       "images": [
-        { "id": "mb-la-1", "src": "media/edikted-popup.jpg", "caption": "Venue Lighting & Mirror Moment" },
-        { "id": "mb-la-2", "src": "media/hero-editorial.jpg", "caption": "Editorial Print & Invite Styling" }
+        { "id": "mb-la-1", "src": "media/edikted-popup.jpg", "caption": "Mirror moment & lighting" },
+        { "id": "mb-la-2", "src": "media/velvet-curtain.jpg", "caption": "Velvet stage direction" }
       ]
     },
     {
-      "id": "mb-coastal",
-      "tab": "SoCal Coastal Pop-Up",
-      "eyebrow": "SAN DIEGO & ENCINITAS BRAND WORLD",
-      "title": "Sunlit Wellness Club & Coastal Brand Drops",
-      "description": "Built for Southern California lifestyle, activewear, and beauty brands. Warm travertine, golden-hour run clubs, matcha bars, and effortless coastal photography.",
-      "palette": ["#F5F1E8", "#D6C5AE", "#B86B4B", "#5E747F", "#1B2429"],
+      "id": "mb-leopard",
+      "tab": "Leopard & Lace",
+      "eyebrow": "Fashion & beauty brand worlds",
+      "title": "Vintage Glamour, Modern Feed",
+      "description": "Animal print, lace, pearls, and direct flash. A visual language for fashion, beauty, and creator-led drops.",
+      "palette": ["#120D09", "#3B2416", "#A5652E", "#D8B06A", "#F0E3CC"],
       "images": [
-        { "id": "mb-co-1", "src": "media/coastal-brand.jpg", "caption": "Coastal Terrace & Coffee Bar" },
-        { "id": "mb-co-2", "src": "media/hero-editorial.jpg", "caption": "Product Texture & Shadow Play" }
+        { "id": "mb-lp-1", "src": "media/portrait-standin.jpg", "caption": "Texture & styling" },
+        { "id": "mb-lp-2", "src": "media/party-flash.jpg", "caption": "Flash still life" }
       ]
     },
     {
       "id": "mb-tech",
-      "tab": "Elevated B2B Tech",
-      "eyebrow": "CONSUMER TASTE FOR HIGH-GROWTH TECH",
-      "title": "Making Startup & SaaS Brands Feel Editorial",
-      "description": "Applying fashion and lifestyle design standards to B2B technology, trade shows, and SaaS marketing, proven through View AI and New York conference positioning.",
-      "palette": ["#F7F8FA", "#D8DDE3", "#8E99A6", "#1C2127", "#0B0D10"],
+      "tab": "Elevated Tech",
+      "eyebrow": "Consumer taste for B2B brands",
+      "title": "Making Startups Feel Editorial",
+      "description": "Fashion-level design standards applied to tech, trade shows, and SaaS, proven at View AI.",
+      "palette": ["#0B0D10", "#1C2127", "#5D6670", "#B9A27A", "#E8E3DA"],
       "images": [
-        { "id": "mb-tc-1", "src": "media/view-ai-brand.jpg", "caption": "Clean Hardware & Brand Space" },
-        { "id": "mb-tc-2", "src": "media/coastal-brand.jpg", "caption": "Modern Conference Hospitality" }
+        { "id": "mb-tc-1", "src": "media/view-ai-brand.jpg", "caption": "Clean product space" },
+        { "id": "mb-tc-2", "src": "media/hero-editorial.jpg", "caption": "Editorial still life" }
       ]
     }
+  ],
+  "metrics": [
+    { "value": "+2,000", "label": "Followers", "detail": "Five Sushi Brothers, 4 months" },
+    { "value": "+50%", "label": "Engagement", "detail": "Instagram revamp" },
+    { "value": "+100%", "label": "Page growth", "detail": "Youth community launch" },
+    { "value": "+25%", "label": "Social & web", "detail": "Coast Property Management" },
+    { "value": "NYC", "label": "B2B clients won", "detail": "View AI conference" },
+    { "value": "3.87", "label": "GPA", "detail": "BYU Marriott, Dean's List" }
   ],
   "resume": {
     "education": [
