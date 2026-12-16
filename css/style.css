@@ -2514,6 +2514,8 @@ body.curator-active [data-editable] {
 
 @media (max-width: 960px) {
   .collage { height: clamp(460px, 128vw, 640px); max-width: 560px; margin: 30px auto 40px; width: 100%; }
+  .about .hero-right { order: 2; }
+  .about .hero-left { order: 1; }
 }
 
 @media (max-width: 720px) {
