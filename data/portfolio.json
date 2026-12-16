@@ -229,7 +229,7 @@
   "metrics": [
     { "value": "+2,000", "label": "Followers Added", "detail": "Five Sushi Brothers, 4 months" },
     { "value": "+50%", "label": "Engagement Lift", "detail": "Instagram strategy revamp" },
-    { "value": "+100%", "label": "Page Growth", "detail": "Youth community launch" },
+    { "value": "+98%", "label": "Page Growth", "detail": "Youth community launch" },
     { "value": "+25%", "label": "Social & Web", "detail": "Coast Property Management" },
     { "value": "+23%", "label": "Daily Content", "detail": "Crisp Catering" },
     { "value": "3.87", "label": "BYU Marriott GPA", "detail": "Dean's List · BS Marketing" }
@@ -242,7 +242,9 @@
         "role": "Bachelor of Science, Marketing",
         "date": "Apr 2026",
         "bullets": [
-          "3.87 GPA, BYU Marriott School of Business Dean's List, Member of BYU Marketing Association"
+          "3.87 GPA",
+          "BYU Marriott School of Business Dean's List",
+          "Member of BYU Marketing Association"
         ]
       },
       {
@@ -280,7 +282,7 @@
         "bullets": [
           "Built a pitch deck and event plan for an Edikted x Tinder pop-up campaign and reached out to influencers and partners",
           "Created vision boards, creative plans, and slide decks using Adobe Illustrator, Canva, TikTok, and Instagram for corporate parties, podcasts, pop-ups, and concerts",
-          "Tracked daily social and media trends and pitched creative campaign ideas to leadership for client approval"
+          "Tracked daily media trends and pitched creative campaign ideas to leadership for client approval"
         ]
       },
       {
@@ -327,14 +329,14 @@
         "date": "Aug 2021 - Apr 2023",
         "tags": ["brand"],
         "bullets": [
-          "Created an Instagram account focused on youth mental health awareness, posting daily content and increasing page engagement by 100%"
+          "Created an Instagram account focused on youth mental health awareness, posting daily content and increasing page engagement by 98%"
         ]
       }
     ],
     "skills": {
       "creative": "Canva, Adobe Illustrator, TikTok and Instagram content editing, AI content tools, vision boards, pitch decks, event planning, influencer outreach, interactive landing pages",
       "analytics": "Excel, Tableau, SQL, VBA, HTML, PowerPoint, Word, market research, accounting",
-      "interests": "Fashion and design marketing, brand creation, creative direction, travel, tennis"
+      "interests": "Fashion, beauty and design marketing, aesthetic visual content and storytelling, brand events, travel, lifestyle alignment"
     }
   }
 }
