@@ -1,233 +1,238 @@
 {
-  "theme": "after-dark",
+  "theme": "nocturne",
   "profile": {
     "name": "Madyson Young",
     "monogram": "MY",
-    "location": "San Diego & Los Angeles, CA (Relocating Jan 2027)",
+    "location": "San Diego & Los Angeles, CA · Relocating Jan 2027",
     "email": "madsyyoung@gmail.com",
     "phone": "(602) 471-7909",
     "linkedin": "https://www.linkedin.com/in/madyson-young0",
     "resumePdf": "media/Madyson_Young_Resume.pdf"
   },
   "intro": {
-    "invite": "You're invited",
-    "line": "to an evening with the work of",
+    "kicker": "EXHIBITION 01 · BRAND, DESIGN & SOCIAL ARCHITECTURE",
     "name": "Madyson Young"
   },
   "hero": {
-    "eyebrow": "Brand · Events · Content · SoCal 2027",
-    "nameLine1": "Madyson",
-    "nameLine2": "Young",
-    "tagline": "I throw the party your brand gets remembered for.",
-    "subcopy": "Pop-ups, creator moments, scroll-stopping edits, and launch pages for brands and the people who make the internet move.",
-    "collage": [
+    "eyebrow": "CREATIVE DIRECTION · BRAND CREATION · SOCIAL POSITIONING",
+    "headlineLine1": "Madyson",
+    "headlineLine2": "Young",
+    "statement": "Building visual worlds, brand identities, and cultural momentum for creators, influencers, and modern founders.",
+    "subcopy": "Creative projects, design systems, social media management, short-form editing, and live interactive launches. Based in San Diego and Los Angeles starting January 2027.",
+    "focal": {
+      "label": "PLATE 00 · PORTRAIT",
+      "caption": "Replace with your portrait in Curator Mode",
+      "src": "media/portrait-standin.jpg",
+      "type": "image"
+    },
+    "swatch": {
+      "label": "MATERIAL STUDY · 01",
+      "caption": "Leopard velvet, Chantilly lace, concrete & chroma",
+      "src": "media/abstract-gallery-01.jpg",
+      "type": "image"
+    }
+  },
+  "ethos": {
+    "room": "ROOM II · THE ETHOS",
+    "statement": "Taste is the rarest instrument. Attention fades fast unless it lives inside a real brand world. I work beside creators and ambitious founders to shape design, social positioning, launches, and content people return to.",
+    "materials": [
       {
-        "id": "c-portrait",
-        "label": "The Host",
-        "caption": "this is me",
-        "src": "media/portrait-standin.jpg",
+        "id": "mat-1",
+        "code": "MAT · 01",
+        "name": "Leopard Velvet",
+        "src": "media/leopard-texture.jpg",
         "type": "image"
       },
       {
-        "id": "c-party",
-        "label": "After Hours",
-        "caption": "after hours",
-        "src": "media/party-flash.jpg",
+        "id": "mat-2",
+        "code": "MAT · 02",
+        "name": "Chantilly Lace",
+        "src": "media/lace-texture.jpg",
         "type": "image"
       },
       {
-        "id": "c-popup",
-        "label": "The Pop-Up",
-        "caption": "the match house",
-        "src": "media/edikted-popup.jpg",
-        "type": "image"
-      },
-      {
-        "id": "c-stage",
-        "label": "The Stage",
-        "caption": "velvet & gold",
-        "src": "media/velvet-curtain.jpg",
+        "id": "mat-3",
+        "code": "MAT · 03",
+        "name": "Chroma Study",
+        "src": "media/abstract-gallery-02.jpg",
         "type": "image"
       }
     ]
   },
-  "manifesto": {
-    "kicker": "The Taste",
-    "text": "I believe a brand should feel like the best night of your life. Leopard print and lace. Direct flash and vintage film. A guest list worth posting about. Content people actually stop for.",
-    "portrait": {
-      "src": "media/portrait-standin.jpg",
+  "plates": [
+    {
+      "id": "plate-edikted",
+      "number": "PLATE 01",
+      "accent": "fuchsia",
+      "category": "BRAND ACTIVATION & CREATOR OUTREACH",
+      "org": "Full Picture Productions · Los Angeles, CA",
+      "title": "Edikted x Tinder: The Match House",
+      "summary": "Developed the end-to-end Los Angeles pop-up concept, visual pitch deck, activation plan, and influencer and brand-partner outreach.",
+      "tools": ["Adobe Illustrator", "Canva", "TikTok", "Instagram", "Influencer Outreach"],
+      "highlights": [
+        "Built the full pitch deck detailing creative vision, layout, and event specifics",
+        "Conducted targeted outreach to creators and partners aligned with both brands",
+        "Engineered a live interactive RSVP microsite to bring the concept off the slide"
+      ],
+      "src": "media/edikted-popup.jpg",
       "type": "image",
-      "caption": "Swap in a photo of you"
-    },
-    "tastes": [
-      "Leopard print",
-      "Black lace",
-      "Direct flash",
-      "Pearls",
-      "Disco balls",
-      "Vintage film",
-      "Cherry red",
-      "Midnight pop-ups",
-      "Creator gifting",
-      "Trend reports"
-    ]
-  },
-  "services": [
-    {
-      "num": "01",
-      "title": "Pop-Ups & Launch Parties",
-      "desc": "Concept, run of show, photo moments, and the guest list. Built to be filmed.",
-      "tag": "Experiential"
+      "liveMicrosite": "edikted-tinder-popup.html",
+      "liveMicrositeLabel": "OPEN LIVE MICROSITE"
     },
     {
-      "num": "02",
-      "title": "Creator Outreach & Gifting",
-      "desc": "Finding the right creators, pitching them well, and making the drop worth posting.",
-      "tag": "Influencer"
+      "id": "plate-viewai",
+      "number": "PLATE 02",
+      "accent": "turquoise",
+      "category": "BRAND CREATION & B2B GROWTH",
+      "org": "View AI · Provo, UT & New York",
+      "title": "View AI: Modernizing Tech Branding",
+      "summary": "Owned brand design, visual content, and social positioning for a dental technology startup, starred on camera in their promotional ad, and represented the brand at a New York conference.",
+      "tools": ["Brand Design", "Canva", "AI Content Tools", "On-Camera Ad", "NYC Trade Show"],
+      "highlights": [
+        "Elevated startup visual identity and social presence to support B2B lead generation",
+        "Created promotional graphics and campaigns using Canva and AI content workflows",
+        "Represented View AI on-site in New York where multiple B2B clients were acquired"
+      ],
+      "src": "media/view-ai-brand.jpg",
+      "type": "image",
+      "liveMicrosite": "",
+      "liveMicrositeLabel": ""
     },
     {
-      "num": "03",
-      "title": "Short-Form Edits",
-      "desc": "TikTok and Reels cut for the hook, the pacing, and the replay.",
-      "tag": "Content"
+      "id": "plate-sushi",
+      "number": "PLATE 03",
+      "accent": "chartreuse",
+      "category": "SOCIAL POSITIONING & GROWTH",
+      "org": "Five Sushi Brothers · BYU On-Campus Internship",
+      "title": "+50% Engagement & 2,000+ Followers",
+      "summary": "Led a full Instagram strategy and creative revamp as Strategic Team Leader, translating brand personality into consistent audience growth and local sales.",
+      "tools": ["Instagram Strategy", "Social Positioning", "Content Direction", "Analytics"],
+      "highlights": [
+        "Increased Instagram engagement by 50% and added 2,000+ followers in four months",
+        "Directed visual cohesion and campaign cadence across the team",
+        "Connected social storytelling directly to measurable local sales growth"
+      ],
+      "src": "media/party-flash.jpg",
+      "type": "image",
+      "liveMicrosite": "",
+      "liveMicrositeLabel": ""
     },
     {
-      "num": "04",
-      "title": "Launch Pages & Decks",
-      "desc": "Pitch decks, vision boards, and live landing pages that sell the idea before day one.",
-      "tag": "Creative Direction"
+      "id": "plate-archive-1",
+      "number": "PLATE 04",
+      "accent": "fuchsia",
+      "category": "CREATIVE DIRECTION · CURATE SLOT",
+      "org": "Visual Archive · Pinterest & Illustrator",
+      "title": "Brand Identity & Texture Studies",
+      "summary": "Reserved exhibition plate for your saved Pinterest moodboards, Adobe Illustrator layouts, and custom brand identity concepts. Drop your files directly in Curator Mode.",
+      "tools": ["Adobe Illustrator", "Canva", "Vision Boards", "Typography"],
+      "highlights": [
+        "Built for creator merch drops, beauty and fashion identities, and editorial direction",
+        "Replace this frame anytime with your own lookbooks, slides, or Pinterest boards"
+      ],
+      "src": "media/abstract-gallery-01.jpg",
+      "type": "image",
+      "liveMicrosite": "",
+      "liveMicrositeLabel": ""
+    },
+    {
+      "id": "plate-archive-2",
+      "number": "PLATE 05",
+      "accent": "turquoise",
+      "category": "INTERACTIVE ARCHITECTURE · CURATE SLOT",
+      "org": "Digital Drops & Launch Pages",
+      "title": "Chroma, Space & Live Launch Sites",
+      "summary": "Beyond slides and static feeds: I design and build interactive launch pages, waitlists, and digital lookbooks that turn creator campaigns into real destinations.",
+      "tools": ["Interactive Landing Pages", "HTML", "Motion Direction", "Conversion Design"],
+      "highlights": [
+        "Rapid concept-to-live-page execution without waiting weeks on engineering",
+        "Swap in screenshots or live links as you publish new creator and brand pages"
+      ],
+      "src": "media/abstract-gallery-02.jpg",
+      "type": "image",
+      "liveMicrosite": "",
+      "liveMicrositeLabel": ""
     }
   ],
   "reels": [
     {
       "id": "reel-1",
-      "tag": "Real commercial · On camera",
-      "title": "View AI Brand Ad",
-      "subtitle": "On-camera brand talent for a dental tech startup",
-      "tools": "Canva · AI tools · On camera",
+      "index": "REEL 01",
+      "accent": "turquoise",
+      "tag": "COMMERCIAL · ON CAMERA",
+      "title": "View AI Promotional Film",
+      "subtitle": "Featured on-camera brand talent and startup visual storytelling",
+      "tools": "Canva · AI Tools · On Camera",
       "src": "media/view-ai-brand.jpg",
       "type": "image"
     },
     {
       "id": "reel-2",
-      "tag": "Short-form edit · TikTok & Reels",
-      "title": "Raw to Final Cut",
-      "subtitle": "Beat-synced lifestyle edit with hooks and type",
-      "tools": "TikTok · Instagram · Illustrator",
-      "src": "media/party-flash.jpg",
+      "index": "REEL 02",
+      "accent": "chartreuse",
+      "tag": "SHORT-FORM EDITING",
+      "title": "TikTok & Reels Pacing Cut",
+      "subtitle": "Upload your short-form edit showing hooks, rhythm, and typography",
+      "tools": "TikTok · Instagram · Adobe Illustrator",
+      "src": "media/portrait-standin.jpg",
       "type": "image"
     },
     {
       "id": "reel-3",
-      "tag": "Event teaser · Concept",
-      "title": "Pop-Up Launch Reel",
-      "subtitle": "Invite teaser and venue reveal for an LA activation",
-      "tools": "Canva · Illustrator · AI visuals",
+      "index": "REEL 03",
+      "accent": "fuchsia",
+      "tag": "CAMPAIGN TEASER",
+      "title": "Launch & Visual Concept Reel",
+      "subtitle": "High-impact teaser cut for creator drops, podcasts, or brand launches",
+      "tools": "Canva · Illustrator · AI Visuals",
       "src": "media/edikted-popup.jpg",
       "type": "image"
     }
   ],
-  "campaigns": [
+  "practice": [
     {
-      "id": "camp-edikted",
-      "number": "01",
-      "category": "Experiential & Influencer",
-      "org": "Full Picture Productions · Los Angeles",
-      "title": "Edikted x Tinder: The Match House",
-      "summary": "A Los Angeles pop-up concept with a full pitch deck, event plan, photo moments, and creator and partner outreach.",
-      "tools": ["Adobe Illustrator", "Canva", "TikTok", "Instagram", "Influencer Outreach"],
-      "highlights": [
-        "Built the pitch deck and event plan from vision to activation details",
-        "Reached out to influencers and partners aligned with both brands",
-        "Brought it to life as a live interactive RSVP page"
-      ],
-      "src": "media/edikted-popup.jpg",
-      "type": "image",
-      "liveMicrosite": "edikted-tinder-popup.html",
-      "liveMicrositeLabel": "Enter the Pop-Up"
+      "num": "01",
+      "accent": "chartreuse",
+      "title": "Brand Creation & Identity",
+      "scope": "CREATOR BRANDS · NEW LAUNCHES",
+      "desc": "Helping influencers and founders turn an audience into an unmistakable brand: visual language, moodboards, naming direction, and creative worlds."
     },
     {
-      "id": "camp-viewai",
-      "number": "02",
-      "category": "B2B Brand & Field Events",
-      "org": "View AI · Provo & New York",
-      "title": "Making Dental Tech Look Good",
-      "summary": "Brand design, content, and social for a dental tech startup, an on-camera ad, and a New York conference where multiple B2B clients signed on.",
-      "tools": ["Brand Design", "Canva", "AI Content Tools", "On Camera", "Trade Show"],
-      "highlights": [
-        "Led brand design, visual content, and social media to generate B2B leads",
-        "Appeared on camera in the official promotional ad",
-        "Represented the brand in New York where multiple B2B clients were acquired"
-      ],
-      "src": "media/view-ai-brand.jpg",
-      "type": "image",
-      "liveMicrosite": "",
-      "liveMicrositeLabel": ""
+      "num": "02",
+      "accent": "fuchsia",
+      "title": "Creative Projects & Design Help",
+      "scope": "DECKS · ILLUSTRATOR · CANVA · AI",
+      "desc": "Pitch decks, vision boards, campaign visuals, merch and packaging concepts, and fast AI-assisted creative exploration."
     },
     {
-      "id": "camp-sushi",
-      "number": "03",
-      "category": "Social Growth",
-      "org": "Five Sushi Brothers · BYU Internship",
-      "title": "+2,000 Followers in Four Months",
-      "summary": "An Instagram revamp led as Strategic Team Leader, pairing fresh visual storytelling with local promotions.",
-      "tools": ["Instagram Strategy", "Content Direction", "Local Promotions", "Analytics"],
-      "highlights": [
-        "Increased engagement by 50% and added 2,000+ followers",
-        "Led the team from audit through content rollout",
-        "Tied social campaigns to brand awareness and sales"
-      ],
-      "src": "media/party-flash.jpg",
-      "type": "image",
-      "liveMicrosite": "",
-      "liveMicrositeLabel": ""
-    }
-  ],
-  "moodboards": [
-    {
-      "id": "mb-la",
-      "tab": "LA After Dark",
-      "eyebrow": "Pop-ups, concerts & launch parties",
-      "title": "Velvet, Flash & a Velvet Rope",
-      "description": "Inspired by my Full Picture vision boards for corporate parties, podcasts, pop-ups, and concerts. Swap in your saved Pinterest boards with Curator Mode.",
-      "palette": ["#0C0908", "#5A1018", "#9E1B24", "#C9A45C", "#EFE6D6"],
-      "images": [
-        { "id": "mb-la-1", "src": "media/edikted-popup.jpg", "caption": "Mirror moment & lighting" },
-        { "id": "mb-la-2", "src": "media/velvet-curtain.jpg", "caption": "Velvet stage direction" }
-      ]
+      "num": "03",
+      "accent": "turquoise",
+      "title": "Social Positioning & Management",
+      "scope": "STRATEGY · FEED ARCHITECTURE · GROWTH",
+      "desc": "Sharpening how a creator or brand shows up online: daily publishing systems, cultural trend tracking, audience positioning, and measurable engagement growth."
     },
     {
-      "id": "mb-leopard",
-      "tab": "Leopard & Lace",
-      "eyebrow": "Fashion & beauty brand worlds",
-      "title": "Vintage Glamour, Modern Feed",
-      "description": "Animal print, lace, pearls, and direct flash. A visual language for fashion, beauty, and creator-led drops.",
-      "palette": ["#120D09", "#3B2416", "#A5652E", "#D8B06A", "#F0E3CC"],
-      "images": [
-        { "id": "mb-lp-1", "src": "media/portrait-standin.jpg", "caption": "Texture & styling" },
-        { "id": "mb-lp-2", "src": "media/party-flash.jpg", "caption": "Flash still life" }
-      ]
+      "num": "04",
+      "accent": "chartreuse",
+      "title": "Short-Form Content & Campaigns",
+      "scope": "TIKTOK · REELS · INFLUENCER OUTREACH",
+      "desc": "Editing short-form content for retention and shareability while coordinating creator partnerships, podcasts, pop-ups, and cultural moments."
     },
     {
-      "id": "mb-tech",
-      "tab": "Elevated Tech",
-      "eyebrow": "Consumer taste for B2B brands",
-      "title": "Making Startups Feel Editorial",
-      "description": "Fashion-level design standards applied to tech, trade shows, and SaaS, proven at View AI.",
-      "palette": ["#0B0D10", "#1C2127", "#5D6670", "#B9A27A", "#E8E3DA"],
-      "images": [
-        { "id": "mb-tc-1", "src": "media/view-ai-brand.jpg", "caption": "Clean product space" },
-        { "id": "mb-tc-2", "src": "media/hero-editorial.jpg", "caption": "Editorial still life" }
-      ]
+      "num": "05",
+      "accent": "fuchsia",
+      "title": "Interactive Launch Pages",
+      "scope": "DROP SITES · RSVP PAGES · DIGITAL LOOKBOOKS",
+      "desc": "Building custom animated web experiences and landing pages that make every drop, partnership, or portfolio stand apart."
     }
   ],
   "metrics": [
-    { "value": "+2,000", "label": "Followers", "detail": "Five Sushi Brothers, 4 months" },
-    { "value": "+50%", "label": "Engagement", "detail": "Instagram revamp" },
-    { "value": "+100%", "label": "Page growth", "detail": "Youth community launch" },
-    { "value": "+25%", "label": "Social & web", "detail": "Coast Property Management" },
-    { "value": "NYC", "label": "B2B clients won", "detail": "View AI conference" },
-    { "value": "3.87", "label": "GPA", "detail": "BYU Marriott, Dean's List" }
+    { "value": "+2,000", "label": "Followers Added", "detail": "Five Sushi Brothers, 4 months" },
+    { "value": "+50%", "label": "Engagement Lift", "detail": "Instagram strategy revamp" },
+    { "value": "+100%", "label": "Page Growth", "detail": "Youth community launch" },
+    { "value": "+25%", "label": "Social & Web", "detail": "Coast Property Management" },
+    { "value": "+23%", "label": "Daily Content", "detail": "Crisp Catering" },
+    { "value": "3.87", "label": "BYU Marriott GPA", "detail": "Dean's List · BS Marketing" }
   ],
   "resume": {
     "education": [
@@ -329,7 +334,7 @@
     "skills": {
       "creative": "Canva, Adobe Illustrator, TikTok and Instagram content editing, AI content tools, vision boards, pitch decks, event planning, influencer outreach, interactive landing pages",
       "analytics": "Excel, Tableau, SQL, VBA, HTML, PowerPoint, Word, market research, accounting",
-      "interests": "Fashion and design marketing, brand events, travel, tennis"
+      "interests": "Fashion and design marketing, brand creation, creative direction, travel, tennis"
     }
   }
 }

@@ -1,274 +1,268 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="after-dark">
+<html lang="en" data-theme="nocturne">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0c0908" />
-  <title>Madyson Young · You're Invited</title>
-  <meta name="description" content="An evening with the work of Madyson Young. Pop-ups, creator moments, scroll-stopping edits, and launch pages for brands and the people who make the internet move." />
+  <meta name="theme-color" content="#09090b" />
+  <title>Madyson Young · Exhibition 01</title>
+  <meta name="description" content="Brand creation, creative direction, design systems, social positioning, and interactive launch pages by Madyson Young." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
-  <div class="flash" id="flash" aria-hidden="true"></div>
-  <div class="cursor" id="cursor" aria-hidden="true"><span id="cursorLabel"></span></div>
+  <div class="cursor-box" id="cursorBox" aria-hidden="true"><span id="cursorText"></span></div>
 
-  <!-- ================= THE INVITATION (INTRO) ================= -->
-  <div class="intro" id="intro" aria-label="Intro animation">
-    <div class="intro-panel intro-panel--left"></div>
-    <div class="intro-panel intro-panel--right"></div>
-    <div class="intro-lace"></div>
-
-    <div class="intro-frame">
-      <div class="intro-corner intro-corner--tl">Vol. 27</div>
-      <div class="intro-corner intro-corner--tr">San Diego · Los Angeles</div>
-
-      <div class="intro-card">
-        <div class="intro-mask"><span class="intro-script" id="introInvite">You're invited</span></div>
-        <div class="intro-mask"><span class="intro-line" id="introLine">to an evening with the work of</span></div>
-        <h1 class="intro-name" id="introName" aria-label="Madyson Young"></h1>
-        <div class="intro-rule"></div>
-        <div class="intro-seal" id="introSeal"><span>MY</span></div>
+  <!-- ================= QUIET MONOLITH INTRO ================= -->
+  <div class="intro" id="intro" aria-label="Exhibition opening">
+    <div class="intro-veil"></div>
+    <div class="intro-inner">
+      <div class="intro-kicker" id="introKicker">EXHIBITION 01 · BRAND, DESIGN &amp; SOCIAL ARCHITECTURE</div>
+      <div class="intro-mask">
+        <div class="intro-name" id="introName">Madyson Young</div>
       </div>
-
-      <div class="intro-corner intro-corner--bl"><span id="introCount">00</span> / 100</div>
-      <button class="intro-corner intro-corner--br intro-skip" id="introSkip" type="button">Skip intro</button>
+      <div class="intro-beam-track">
+        <div class="intro-beam" id="introBeam"></div>
+      </div>
     </div>
+    <button class="intro-skip" id="introSkip" type="button">SKIP</button>
   </div>
 
-  <!-- ================= NAV ================= -->
+  <!-- ================= ARCHITECTURAL NAV ================= -->
   <header class="nav" id="nav">
     <div class="container nav-inner">
-      <a href="#top" class="brand" data-cursor="Home">
-        <span class="brand-seal">MY</span>
-        <span class="brand-text">
+      <a href="#top" class="brand" data-cursor="INDEX">
+        <span class="brand-mark">MY</span>
+        <span class="brand-meta">
           <span class="brand-name">Madyson Young</span>
-          <span class="brand-sub">Brand · Events · Content</span>
+          <span class="brand-sub">SAN DIEGO · LOS ANGELES · 2027</span>
         </span>
       </a>
 
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#taste" class="nav-link">The Taste</a>
-        <a href="#work" class="nav-link">The Work</a>
-        <a href="#reels" class="nav-link">Now Playing</a>
-        <a href="#worlds" class="nav-link">Brand Worlds</a>
-        <a href="#resume" class="nav-link">Fine Print</a>
+      <nav class="nav-links" aria-label="Exhibition rooms">
+        <a href="#ethos" class="nav-link"><span>01</span> Ethos</a>
+        <a href="#exhibition" class="nav-link"><span>02</span> Exhibition</a>
+        <a href="#screening" class="nav-link"><span>03</span> Screening</a>
+        <a href="#practice" class="nav-link"><span>04</span> Practice</a>
+        <a href="#provenance" class="nav-link"><span>05</span> Resume</a>
       </nav>
 
       <div class="nav-actions">
-        <div class="theme-dots" title="Change the mood">
-          <button class="theme-dot is-active" data-set-theme="after-dark" aria-label="After Dark mood"></button>
-          <button class="theme-dot" data-set-theme="leopard-lounge" aria-label="Leopard Lounge mood"></button>
-          <button class="theme-dot" data-set-theme="velvet-oxblood" aria-label="Velvet Oxblood mood"></button>
+        <div class="theme-squares" title="Switch gallery architecture">
+          <button class="theme-sq is-active" data-set-theme="nocturne" aria-label="Nocturne gallery"></button>
+          <button class="theme-sq" data-set-theme="gallery-stone" aria-label="Gallery Stone daylight"></button>
+          <button class="theme-sq" data-set-theme="plum-archive" aria-label="Aubergine Archive"></button>
         </div>
-        <a href="#rsvp" class="btn btn-accent btn-sm nav-rsvp">RSVP</a>
-        <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false">
+        <a href="#inquiry" class="arch-btn arch-btn--sm nav-inquire">INQUIRE</a>
+        <button class="burger" id="burger" type="button" aria-label="Open directory" aria-expanded="false">
           <span></span><span></span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Mobile Menu -->
-  <div class="menu" id="menu" aria-hidden="true">
-    <div class="menu-lace"></div>
-    <nav class="menu-links">
-      <a href="#taste" class="menu-link"><em>01</em> The Taste</a>
-      <a href="#work" class="menu-link"><em>02</em> The Work</a>
-      <a href="#reels" class="menu-link"><em>03</em> Now Playing</a>
-      <a href="#worlds" class="menu-link"><em>04</em> Brand Worlds</a>
-      <a href="#resume" class="menu-link"><em>05</em> The Fine Print</a>
-      <a href="#rsvp" class="menu-link"><em>06</em> RSVP</a>
+  <!-- Mobile Architectural Directory -->
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-lace" aria-hidden="true"></div>
+    <div class="drawer-kicker">EXHIBITION DIRECTORY</div>
+    <nav class="drawer-links">
+      <a href="#ethos" class="drawer-link"><span>01</span> The Ethos</a>
+      <a href="#exhibition" class="drawer-link"><span>02</span> Selected Exhibition</a>
+      <a href="#screening" class="drawer-link"><span>03</span> Screening Room</a>
+      <a href="#practice" class="drawer-link"><span>04</span> Practice</a>
+      <a href="#provenance" class="drawer-link"><span>05</span> Provenance &amp; Resume</a>
+      <a href="#inquiry" class="drawer-link"><span>06</span> Private Inquiry</a>
     </nav>
-    <div class="menu-foot">
-      <a href="media/Madyson_Young_Resume.pdf" download>Resume PDF</a>
-      <a href="https://www.linkedin.com/in/madyson-young0" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <div class="drawer-themes">
+      <button class="arch-btn arch-btn--sm" data-set-theme="nocturne" type="button">NOCTURNE</button>
+      <button class="arch-btn arch-btn--sm" data-set-theme="gallery-stone" type="button">STONE</button>
+      <button class="arch-btn arch-btn--sm" data-set-theme="plum-archive" type="button">PLUM</button>
+    </div>
+    <div class="drawer-foot">
+      <a href="media/Madyson_Young_Resume.pdf" download>RESUME PDF</a>
+      <a href="https://www.linkedin.com/in/madyson-young0" target="_blank" rel="noopener noreferrer">LINKEDIN</a>
     </div>
   </div>
 
   <main id="top">
-    <!-- ================= HERO: THE PARTY ================= -->
+    <!-- ================= ROOM I · THRESHOLD (HERO) ================= -->
     <section class="hero" id="hero">
-      <div class="hero-lace hero-lace--tr" aria-hidden="true"></div>
-      <div class="hero-lace hero-lace--bl" aria-hidden="true"></div>
-      <div class="spotlight" id="spotlight" aria-hidden="true"></div>
+      <div class="hero-gridlines" aria-hidden="true"></div>
+      <div class="hero-lace" aria-hidden="true"></div>
 
-      <svg class="hero-squiggle" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true">
-        <path id="squigglePath" d="M-20 420 C 160 300, 260 520, 420 400 S 640 160, 800 300 S 1040 520, 1220 260" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
-      </svg>
+      <div class="container hero-layout">
+        <div class="hero-left">
+          <div class="room-tag">
+            <span class="chroma-bar" aria-hidden="true">
+              <i style="background:var(--turquoise)"></i>
+              <i style="background:var(--chartreuse)"></i>
+              <i style="background:var(--fuchsia)"></i>
+            </span>
+            <span id="heroEyebrow" data-editable="hero.eyebrow"></span>
+          </div>
 
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="eyebrow"><span class="live-dot"></span><span id="heroEyebrow" data-editable="hero.eyebrow"></span></div>
+          <h1 class="hero-title">
+            <span class="hero-title-mask"><span class="hero-title-l1" id="heroL1"></span></span>
+            <span class="hero-title-mask"><span class="hero-title-l2" id="heroL2"></span></span>
+          </h1>
 
-          <h2 class="hero-name" aria-label="Madyson Young">
-            <span class="hero-name-line hero-name-first" id="heroFirst"></span>
-            <span class="hero-name-line hero-name-last leopard-text" id="heroLast"></span>
-          </h2>
-
-          <p class="hero-tagline" id="heroTagline" data-editable="hero.tagline"></p>
+          <p class="hero-statement" id="heroStatement" data-editable="hero.statement"></p>
           <p class="hero-sub" id="heroSub" data-editable="hero.subcopy"></p>
 
-          <div class="hero-ctas">
-            <a href="#taste" class="btn btn-accent" data-cursor="Enter">
-              <span>Enter the party</span>
-              <i data-lucide="arrow-down" style="width:16px;height:16px;"></i>
+          <div class="hero-actions">
+            <a href="#exhibition" class="arch-btn arch-btn--solid" data-cursor="ENTER">
+              <span>ENTER EXHIBITION</span>
+              <i data-lucide="arrow-down-right" style="width:15px;height:15px;"></i>
             </a>
-            <a href="edikted-tinder-popup.html" class="btn btn-ghost" data-cursor="Pop-up">
-              <span>See the pop-up</span>
-              <i data-lucide="sparkles" style="width:15px;height:15px;"></i>
+            <a href="edikted-tinder-popup.html" class="arch-btn arch-btn--fuchsia" data-cursor="OPEN">
+              <span>LIVE POP-UP MICROSITE</span>
+              <i data-lucide="arrow-up-right" style="width:15px;height:15px;"></i>
             </a>
           </div>
 
-          <div class="flash-hint" aria-hidden="true"><span class="flash-icon">✦</span> Click anywhere for flash</div>
-        </div>
-
-        <div class="hero-collage" id="heroCollage">
-          <div class="badge" aria-hidden="true">
-            <svg viewBox="0 0 200 200" class="badge-ring">
-              <defs><path id="badgeCircle" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" /></defs>
-              <text><textPath href="#badgeCircle">AN EVENING WITH MADYSON YOUNG ✦ BRAND ✦ EVENTS ✦ CONTENT ✦</textPath></text>
-            </svg>
-            <span class="badge-core">MY</span>
+          <div class="hero-index">
+            <div><span class="idx-k">ROOMS</span><span class="idx-v">I — VII</span></div>
+            <div><span class="idx-k">FOCUS</span><span class="idx-v">CREATORS &amp; BRANDS</span></div>
+            <div><span class="idx-k">BASE</span><span class="idx-v">SAN DIEGO · LA · REMOTE</span></div>
           </div>
         </div>
-      </div>
 
-      <a href="#taste" class="scroll-cue" aria-label="Scroll down">
-        <span>Scroll</span>
-        <span class="scroll-line"></span>
-      </a>
-    </section>
-
-    <!-- Leopard Ticker -->
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker-track" id="tickerTrack"></div>
-    </div>
-
-    <!-- ================= THE TASTE ================= -->
-    <section class="section taste" id="taste">
-      <div class="container taste-grid">
-        <div class="taste-portrait-wrap">
-          <div class="lace-arch">
-            <div class="arch" id="tastePortrait"></div>
+        <div class="hero-right">
+          <div class="hero-diptych">
+            <figure class="hero-focal" id="heroFocal" data-cursor="PLATE 00"></figure>
+            <figure class="hero-swatch" id="heroSwatch" data-cursor="STUDY"></figure>
           </div>
-          <div class="script-note">this is me<br />(swap in your photo)</div>
-        </div>
-
-        <div class="taste-copy">
-          <div class="kicker" id="tasteKicker">The Taste</div>
-          <p class="manifesto" id="manifesto"></p>
-          <div class="taste-chips" id="tasteChips"></div>
         </div>
       </div>
     </section>
 
-    <!-- ================= THE GUEST LIST (SERVICES) ================= -->
-    <section class="section guestlist" id="guestlist">
+    <!-- ================= ROOM II · THE ETHOS (CONTRAST STONE ROOM) ================= -->
+    <section class="room room--contrast ethos" id="ethos">
       <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="kicker">The Guest List</div>
-            <h2 class="section-title">For brands, creators &amp; the people who <em>make the internet move.</em></h2>
-          </div>
+        <div class="room-bar">
+          <span class="room-code" id="ethosRoom">ROOM II · THE ETHOS</span>
+          <span class="room-coord">TASTE · MATERIALITY · IDENTITY</span>
         </div>
-        <div class="services" id="services"></div>
+
+        <div class="ethos-grid">
+          <div class="ethos-copy">
+            <p class="manifesto" id="manifesto"></p>
+            <div class="chroma-legend" id="chromaLegend">
+              <button class="chroma-chip" data-hex="#00B0B5" type="button"><i style="background:#00B0B5"></i><span>TURQUOISE · #00B0B5</span></button>
+              <button class="chroma-chip" data-hex="#BDDB00" type="button"><i style="background:#BDDB00"></i><span>CHARTREUSE · #BDDB00</span></button>
+              <button class="chroma-chip" data-hex="#E0006E" type="button"><i style="background:#E0006E"></i><span>FUCHSIA · #E0006E</span></button>
+              <button class="chroma-chip" data-hex="#4E1454" type="button"><i style="background:#4E1454"></i><span>AUBERGINE · #4E1454</span></button>
+              <button class="chroma-chip" data-hex="#9B1224" type="button"><i style="background:#9B1224"></i><span>OXBLOOD · #9B1224</span></button>
+            </div>
+          </div>
+
+          <div class="materials-grid" id="materialsGrid"></div>
+        </div>
       </div>
     </section>
 
-    <!-- ================= THE MAIN EVENTS (CAMPAIGNS) ================= -->
-    <section class="section work" id="work">
+    <!-- ================= ROOM III · HORIZONTAL GALLERY WALK ================= -->
+    <section class="gallery-room" id="exhibition">
+      <div class="gallery-sticky" id="gallerySticky">
+        <div class="container gallery-head">
+          <div class="gallery-head-left">
+            <span class="room-code">ROOM III · HORIZONTAL EXHIBITION WALK</span>
+            <h2 class="gallery-title">Selected <em>Plates</em> &amp; Visual Archive</h2>
+          </div>
+          <div class="gallery-head-right">
+            <span class="gallery-counter" id="galleryCounter">PLATE 01 · 05</span>
+            <div class="gallery-arrows">
+              <button class="arrow-sq" id="galPrev" type="button" aria-label="Previous plate">←</button>
+              <button class="arrow-sq" id="galNext" type="button" aria-label="Next plate">→</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="gallery-rail">
+          <div class="gallery-rail-fill" id="galleryRailFill"></div>
+        </div>
+
+        <div class="gallery-viewport" id="galleryViewport">
+          <div class="gallery-track" id="galleryTrack"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ROOM IV · SCREENING ROOM (CONTENT EDITING) ================= -->
+    <section class="room screening" id="screening">
       <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="kicker">The Main Events</div>
-            <h2 class="section-title">Selected work, <em>from vision board to live launch.</em></h2>
-          </div>
-          <p class="section-desc">Real campaigns across Los Angeles, New York, and Utah, including a live RSVP page built for the Edikted x Tinder concept.</p>
+        <div class="room-bar">
+          <span class="room-code">ROOM IV · SCREENING ROOM</span>
+          <span class="room-coord">9:16 VERTICAL MOTION · SHORT-FORM EDITING</span>
         </div>
-        <div class="stack" id="campaigns"></div>
+
+        <div class="room-intro">
+          <h2 class="room-title">Motion, pacing <em>&amp; on-camera work.</em></h2>
+          <p class="room-desc">Frameless vertical cinema slots for commercial films, TikTok and Instagram edits, and campaign teasers. Toggle Curator Mode to load your .mp4 or .mov cuts directly.</p>
+        </div>
+
+        <div class="screening-grid" id="screeningGrid"></div>
       </div>
     </section>
 
-    <!-- ================= NOW PLAYING (REELS) ================= -->
-    <section class="section reels" id="reels">
+    <!-- ================= ROOM V · PRACTICE (FOR CREATORS & BRANDS) ================= -->
+    <section class="room practice" id="practice">
       <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="kicker">Now Playing</div>
-            <h2 class="section-title">Edits made for <em>the replay.</em></h2>
-          </div>
-          <p class="section-desc">Vertical stories built for the hook, the pacing, and the share. Drop your View AI ad and TikTok cuts in with Curator Mode.</p>
+        <div class="room-bar">
+          <span class="room-code">ROOM V · PRACTICE &amp; CAPABILITIES</span>
+          <span class="room-coord">BUILT FOR CREATORS, INFLUENCERS &amp; FOUNDERS</span>
         </div>
-        <div class="reels-grid" id="reelsGrid"></div>
+
+        <div class="room-intro">
+          <h2 class="room-title">What I bring to <em>your team.</em></h2>
+          <p class="room-desc">Whether you are a creator launching a brand, an influencer scaling social positioning, or a founder needing sharp creative direction and execution.</p>
+        </div>
+
+        <div class="practice-list" id="practiceList"></div>
       </div>
     </section>
 
-    <!-- ================= BRAND WORLDS ================= -->
-    <section class="section worlds" id="worlds">
+    <!-- ================= ROOM VI · PROVENANCE (METRICS + RESUME) ================= -->
+    <section class="room room--contrast provenance" id="provenance">
       <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="kicker">Brand Worlds</div>
-            <h2 class="section-title">Moodboards with <em>a point of view.</em></h2>
-          </div>
-          <p class="section-desc">Color, venue, and feed direction. Tap a swatch to copy its hex, or swap in your Pinterest saves.</p>
+        <div class="room-bar">
+          <span class="room-code">ROOM VI · PROVENANCE &amp; MONOGRAPH</span>
+          <span class="room-coord">RESULTS · EXPERIENCE · EDUCATION</span>
         </div>
-        <div class="worlds-shell">
-          <div class="worlds-tabs" id="worldsTabs"></div>
-          <div class="worlds-body" id="worldsBody"></div>
-        </div>
-      </div>
-    </section>
 
-    <!-- ================= THE RECEIPTS ================= -->
-    <section class="section receipts" id="receipts">
-      <div class="container receipts-grid">
-        <div>
-          <div class="kicker">The Receipts</div>
-          <h2 class="section-title">Pretty is nice. <em>Proof is better.</em></h2>
-          <p class="section-desc">Real growth from real accounts, before the pop-ups and the launch pages even start.</p>
-        </div>
-        <div class="receipt" id="receipt"></div>
-      </div>
-    </section>
+        <div class="metrics-strip" id="metricsStrip"></div>
 
-    <!-- ================= THE FINE PRINT (RESUME) ================= -->
-    <section class="section fineprint" id="resume">
-      <div class="container">
-        <div class="section-head">
+        <div class="resume-top">
           <div>
-            <div class="kicker">The Fine Print</div>
-            <h2 class="section-title">Experience, education <em>&amp; skills.</em></h2>
+            <h2 class="room-title">Curriculum <em>Vitae</em></h2>
           </div>
-          <a href="media/Madyson_Young_Resume.pdf" download class="btn btn-ghost btn-sm">
-            <i data-lucide="file-down" style="width:14px;height:14px;"></i>
-            <span>One-page resume PDF</span>
+          <a href="media/Madyson_Young_Resume.pdf" download class="arch-btn arch-btn--onlight">
+            <span>DOWNLOAD RESUME PDF</span>
+            <i data-lucide="download" style="width:14px;height:14px;"></i>
           </a>
         </div>
 
-        <div class="filters" id="resumeFilters">
-          <button class="filter is-active" data-filter="all" type="button">Everything</button>
-          <button class="filter" data-filter="brand" type="button">Brand &amp; Social</button>
-          <button class="filter" data-filter="events" type="button">Events</button>
-          <button class="filter" data-filter="analytics" type="button">B2B &amp; Growth</button>
+        <div class="resume-tabs" id="resumeFilters">
+          <button class="tab-line is-active" data-filter="all" type="button">ALL</button>
+          <button class="tab-line" data-filter="brand" type="button">BRAND &amp; SOCIAL</button>
+          <button class="tab-line" data-filter="events" type="button">EXPERIENTIAL</button>
+          <button class="tab-line" data-filter="analytics" type="button">B2B &amp; GROWTH</button>
         </div>
 
-        <div class="resume-layout">
-          <div class="timeline" id="resumeExperience"></div>
+        <div class="resume-grid">
+          <div class="resume-exp" id="resumeExperience"></div>
           <aside class="resume-side">
-            <div class="side-box">
-              <div class="side-head">Education</div>
+            <div class="side-panel">
+              <div class="side-kicker">EDUCATION</div>
               <div id="resumeEducation"></div>
             </div>
-            <div class="side-box">
-              <div class="side-head">Skills &amp; Interests</div>
+            <div class="side-panel">
+              <div class="side-kicker">SKILLS &amp; INTERESTS</div>
               <div id="resumeSkills"></div>
             </div>
           </aside>
@@ -276,59 +270,69 @@
       </div>
     </section>
 
-    <!-- ================= RSVP ================= -->
-    <section class="rsvp" id="rsvp">
-      <div class="rsvp-bg" aria-hidden="true"></div>
-      <div class="container rsvp-inner">
-        <div class="rsvp-script">RSVP</div>
-        <h2 class="rsvp-title">Put me on <em>the guest list.</em></h2>
-        <p class="rsvp-sub">Relocating to San Diego &amp; Los Angeles in January 2027. Open to hybrid, remote, and in-person roles in brand, events, creator partnerships, and content.</p>
-        <div class="rsvp-actions">
-          <button class="btn btn-accent" id="copyEmailBtn" type="button" data-cursor="Copy">
-            <i data-lucide="mail" style="width:15px;height:15px;"></i>
-            <span>madsyyoung@gmail.com</span>
+    <!-- ================= ROOM VII · PRIVATE INQUIRY ================= -->
+    <section class="room inquiry" id="inquiry">
+      <div class="inquiry-lace" aria-hidden="true"></div>
+      <div class="container inquiry-inner">
+        <div class="room-code">ROOM VII · PRIVATE INQUIRY</div>
+        <h2 class="inquiry-title">Let’s build something <em>impossible to ignore.</em></h2>
+        <p class="inquiry-sub">
+          Relocating to San Diego and Los Angeles in January 2027. Available for creator teams, brand launches, creative projects, social positioning, and full-time or hybrid marketing roles.
+        </p>
+
+        <div class="inquiry-actions">
+          <button class="arch-btn arch-btn--solid" id="copyEmailBtn" type="button" data-cursor="COPY">
+            <span>MADSYYOUNG@GMAIL.COM</span>
+            <i data-lucide="copy" style="width:14px;height:14px;"></i>
           </button>
-          <a href="media/Madyson_Young_Resume.pdf" download class="btn btn-ghost">
-            <i data-lucide="download" style="width:15px;height:15px;"></i>
-            <span>Resume PDF</span>
+          <a href="media/Madyson_Young_Resume.pdf" download class="arch-btn arch-btn--turquoise">
+            <span>RESUME PDF</span>
+            <i data-lucide="download" style="width:14px;height:14px;"></i>
           </a>
-          <a href="https://www.linkedin.com/in/madyson-young0" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
-            <i data-lucide="arrow-up-right" style="width:15px;height:15px;"></i>
-            <span>LinkedIn</span>
+          <a href="https://www.linkedin.com/in/madyson-young0" target="_blank" rel="noopener noreferrer" class="arch-btn arch-btn--fuchsia">
+            <span>LINKEDIN</span>
+            <i data-lucide="arrow-up-right" style="width:14px;height:14px;"></i>
           </a>
         </div>
+
+        <div class="chroma-line" aria-hidden="true">
+          <span style="background:var(--turquoise)"></span>
+          <span style="background:var(--chartreuse)"></span>
+          <span style="background:var(--fuchsia)"></span>
+          <span style="background:var(--plum)"></span>
+          <span style="background:var(--oxblood)"></span>
+        </div>
+
+        <footer class="footer">
+          <span>© 2027 MADYSON YOUNG</span>
+          <span>(602) 471-7909</span>
+          <span>SAN DIEGO · LOS ANGELES · REMOTE</span>
+        </footer>
       </div>
-      <footer class="container footer">
-        <span>© 2027 Madyson Young</span>
-        <span>(602) 471-7909</span>
-        <span>Made with taste in SoCal</span>
-      </footer>
     </section>
   </main>
 
-  <!-- Case Brief Modal -->
+  <!-- Exhibition Plate Detail Modal -->
   <div class="modal" id="caseModal" role="dialog" aria-modal="true" aria-hidden="true">
     <div class="modal-dialog">
-      <button class="modal-close" id="closeModalBtn" type="button" aria-label="Close">
-        <i data-lucide="x" style="width:16px;height:16px;"></i>
-      </button>
+      <button class="modal-close" id="closeModalBtn" type="button" aria-label="Close">✕</button>
       <div id="modalBody"></div>
     </div>
   </div>
 
-  <!-- Curator Dock (local only) -->
+  <!-- Local Curator Dock (sharp architectural bar, localhost only) -->
   <div class="curator-dock is-hidden" id="curatorDock">
     <button class="curator-btn" id="toggleCuratorBtn" type="button">
       <i data-lucide="sliders-horizontal" style="width:13px;height:13px;"></i>
-      <span>Curator</span>
+      <span>CURATOR</span>
     </button>
-    <button class="curator-btn curator-btn-save" id="saveCuratorBtn" type="button">
+    <button class="curator-btn curator-btn--save" id="saveCuratorBtn" type="button">
       <i data-lucide="save" style="width:13px;height:13px;"></i>
-      <span>Save</span>
+      <span>SAVE</span>
     </button>
-    <button class="curator-btn" id="replayIntroBtn" type="button" title="Replay the invitation">
+    <button class="curator-btn" id="replayIntroBtn" type="button" title="Replay intro">
       <i data-lucide="play" style="width:13px;height:13px;"></i>
-      <span>Intro</span>
+      <span>INTRO</span>
     </button>
   </div>
 
