@@ -153,7 +153,7 @@ function renderCampaigns(animate = false) {
     <div class="camp-head">
       <div>
         <div class="camp-spec">SPEC CAMPAIGN 0${ci + 1} · NOT AFFILIATED WITH ${c.brand.toUpperCase()}</div>
-        <h3 class="camp-brand">${c.brand}</h3>
+        <h3 class="camp-brand${c.brand.length > 10 ? " camp-brand--long" : ""}">${c.brand}</h3>
         <div class="camp-name">${c.campaignName}</div>
         <p class="camp-tagline">${c.tagline}</p>
       </div>
