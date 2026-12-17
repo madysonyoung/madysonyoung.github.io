@@ -135,94 +135,8 @@ function feedTile(t, ci, j) {
   return `<div class="tile">${mediaTag(t.src, t.type, "")}${slot}</div>`;
 }
 
-function renderCampaigns(animate = false) {
-  const list = state.data.campaigns;
-  const ci = Math.min(state.activeCampaign, list.length - 1);
-  const c = list[ci];
-
-  $("#campTabs").innerHTML = list
-    .map(
-      (x, i) => `<button class="camp-tab ${i === ci ? "is-active" : ""}" data-camp="${i}" role="tab" type="button" style="--camp:${accentHex(x.accent)}">
-        <small>0${i + 1}</small>${x.brand}</button>`
-    )
-    .join("");
-
-  const photo = c.feed.filter((f) => f.type !== "text").map((f) => f.src);
-  const panel = $("#campPanel");
-  panel.dataset.accent = c.accent;
-  panel.innerHTML = `
-    <div class="camp-head">
-      <div>
-        <div class="camp-spec">SPEC CAMPAIGN 0${ci + 1} · NOT AFFILIATED WITH ${c.brand.toUpperCase()}</div>
-        <h3 class="camp-brand${c.brand.length > 10 ? " camp-brand--long" : ""}">${c.brand}</h3>
-        <div class="camp-name">${c.campaignName}</div>
-        <p class="camp-tagline">${c.tagline}</p>
-      </div>
-      <div class="big-idea">
-        <div class="big-idea-k">THE BIG IDEA</div>
-        <p>${c.bigIdea}</p>
-      </div>
-    </div>
-
-    <div class="camp-body">
-      <div class="strat">
-        <div class="strat-row"><div class="strat-k">THE BRIEF</div><div class="strat-v">${c.brief}</div></div>
-        <div class="strat-row"><div class="strat-k">AUDIENCE</div><div class="strat-v">${c.audience}</div></div>
-        <div class="strat-row"><div class="strat-k">CREATOR MIX</div><div class="strat-v"><div class="chip-row">${c.creators.map((x) => `<span class="sq-chip">${x}</span>`).join("")}</div></div></div>
-        <div class="strat-row"><div class="strat-k">LAUNCH MOMENT</div><div class="strat-v">${c.launch}</div></div>
-        <div class="strat-row"><div class="strat-k">HOW I'D MEASURE IT</div><div class="strat-v"><ol class="kpi-list">${c.kpis.map((k) => `<li>${k}</li>`).join("")}</ol></div></div>
-      </div>
-
-      <div class="ig-wrap">
-      <span class="v-cap">[ SOCIAL MEDIA FEED ${c.handle.toUpperCase()} ] · SPEC · LAUNCH WEEK</span>
-      <div class="ig">
-        <div class="ig-head">
-          <div class="ig-avatar">${c.brand.charAt(0)}</div>
-          <div>
-            <div class="ig-handle">${c.handle}</div>
-            <div class="ig-sub">LAUNCH WEEK FEED · CONCEPT</div>
-          </div>
-          <span class="ig-tag">SPEC</span>
-        </div>
-        <div class="ig-grid">${c.feed.map((t, j) => feedTile(t, ci, j)).join("")}</div>
-      </div>
-      </div>
-    </div>
-
-    <div class="tt-head"><strong>TikTok &amp; Reels concepts</strong><span>3 IDEAS · HOOK FIRST</span></div>
-    <div class="tt-grid">
-      ${c.tiktoks
-        .map(
-          (t, i) => `
-        <article class="tt-card">
-          <div class="tt-screen" data-cursor="CONCEPT">
-            <img src="${photo[i % Math.max(1, photo.length)] || ""}" alt="" loading="lazy" />
-            <span class="tt-num">0${i + 1}</span>
-            <div class="tt-hook"><span>${t.hook}</span></div>
-            <span class="tt-format">${t.format}</span>
-          </div>
-          <p class="tt-shot"><b>SHOT IDEA</b>${t.shot}</p>
-        </article>`
-        )
-        .join("")}
-    </div>
-    <p class="camp-disclaimer">Spec work created for my portfolio. Not affiliated with, sponsored, or endorsed by ${c.brand}. Product imagery is illustrative.</p>`;
-
-  $$("[data-camp]").forEach((b) =>
-    b.addEventListener("click", () => {
-      if (Number(b.dataset.camp) === state.activeCampaign) return;
-      state.activeCampaign = Number(b.dataset.camp);
-      renderCampaigns(true);
-      refreshIcons();
-      ScrollTrigger?.refresh();
-    })
-  );
-
-  if (animate && gsap && !reduceMotion) {
-    gsap.from("#campPanel .camp-head > *", { opacity: 0, y: 24, duration: 0.6, stagger: 0.08, ease: "power3.out" });
-    gsap.from("#campPanel .tile", { opacity: 0, scale: 0.88, duration: 0.5, stagger: 0.04, ease: "back.out(1.6)", delay: 0.1 });
-    gsap.from("#campPanel .strat-row, #campPanel .tt-card", { opacity: 0, y: 18, duration: 0.5, stagger: 0.05, ease: "power3.out", delay: 0.15 });
-  }
+function renderCampaigns() {
+  // Mock campaigns section removed per user direction; plates open their own collab brief modal.
 }
 
 function accentHex(a) {
@@ -249,34 +163,17 @@ function updateGalleryIndicator(idx) {
   $("#galleryRailFill").style.width = `${((i + 1) / total) * 100}%`;
 }
 
-function openCampaignFromPlate(idx) {
-  const list = state.data?.campaigns || [];
-  if (!list.length) return;
-  const ci = Math.max(0, Math.min(list.length - 1, Number(idx) || 0));
-  state.activeCampaign = ci;
-  renderCampaigns(true);
-  refreshIcons();
-  ScrollTrigger?.refresh();
-  const target = $("#campaigns");
-  if (target) {
-    state.lenis
-      ? state.lenis.scrollTo(target, { offset: -66, duration: 1.0 })
-      : target.scrollIntoView({ behavior: "smooth" });
-  }
-  showToast(`Campaign mockup: ${list[ci].brand} — ${list[ci].campaignName}`);
-}
-
 function renderWork() {
   const track = $("#galleryTrack");
   track.innerHTML = state.data.plates
     .map(
       (p, i) => `
       <article class="plate-card" data-accent="${p.accent}" data-caption="${p.caption || ""}" style="rotate:${i % 2 ? 1.4 : -1.2}deg">
-        <div class="plate-media is-clickable" data-cursor="VIEW MOCKUP" data-jump-camp="${p.campaignIndex ?? i}">
+        <div class="plate-media is-clickable" data-cursor="OPEN COLLAB" data-open-plate="${p.id}">
           ${mediaTag(p.src, p.type, p.title)}
-          ${uploadSlot(`plates.${i}`, "Drop a visual, slide, or video")}
+          ${uploadSlot(`plates.${i}`, "Drop your collab mockup visual")}
           <span class="plate-num-tag">${p.number}</span>
-          <span class="plate-click-cue">OPEN MOCKUP ↗</span>
+          <span class="plate-click-cue">OPEN COLLAB ↗</span>
         </div>
         <div class="plate-info">
           <div>
@@ -289,11 +186,10 @@ function renderWork() {
           <div>
             <div class="tag-matrix">${p.tools.map((t) => `<span class="tag-sq">${t}</span>`).join("")}</div>
             <div class="plate-actions">
-              <button class="arch-btn arch-btn--fuchsia arch-btn--sm" type="button" data-jump-camp="${p.campaignIndex ?? i}" data-cursor="OPEN">
-                <span>OPEN CAMPAIGN MOCKUP</span>
+              <button class="arch-btn arch-btn--fuchsia arch-btn--sm" type="button" data-open-plate="${p.id}" data-cursor="OPEN">
+                <span>OPEN COLLAB BRIEF</span>
                 <i data-lucide="arrow-up-right" style="width:13px;height:13px;"></i>
               </button>
-              <button class="arch-btn arch-btn--sm" type="button" data-open-plate="${p.id}">CASE BRIEF</button>
             </div>
           </div>
         </div>
@@ -301,17 +197,10 @@ function renderWork() {
     )
     .join("");
 
-  $$("[data-jump-camp]", track).forEach((el) =>
-    el.addEventListener("click", (e) => {
+  $$("[data-open-plate]", track).forEach((el) =>
+    el.addEventListener("click", () => {
       if (document.body.classList.contains("curator-active") && el.classList.contains("plate-media")) return;
-      e.preventDefault();
-      openCampaignFromPlate(el.dataset.jumpCamp);
-    })
-  );
-
-  $$("[data-open-plate]", track).forEach((btn) =>
-    btn.addEventListener("click", () => {
-      const p = state.data.plates.find((x) => x.id === btn.dataset.openPlate);
+      const p = state.data.plates.find((x) => x.id === el.dataset.openPlate);
       if (p) openModal(p);
     })
   );
@@ -385,28 +274,45 @@ function renderScreening() {
 }
 
 function renderPractice() {
-  $("#practiceList").innerHTML = state.data.practice
+  const list = $("#practiceList");
+  const imgEl = $("#bringPreviewImg");
+  const tagEl = $("#bringPreviewTag");
+  list.innerHTML = state.data.practice
     .map(
-      (p) => `
-      <div class="bring-card reveal-up" data-accent="${p.accent}">
+      (p, i) => `
+      <button class="bring-card ${i === 0 ? "is-active" : ""} reveal-up" type="button" data-accent="${p.accent}" data-preview="${p.preview || ""}" data-preview-label="${p.previewLabel || ""}">
         <div class="bring-top">
           <span class="bring-num">${p.num}</span>
           <h3 class="bring-title">${p.title}</h3>
+          <span class="bring-arrow" aria-hidden="true">→</span>
         </div>
         <p class="bring-desc">${p.desc}</p>
-      </div>`
+      </button>`
     )
     .join("");
+
+  const cards = $$(".bring-card", list);
+  const activate = (card) => {
+    cards.forEach((c) => c.classList.remove("is-active"));
+    card.classList.add("is-active");
+    if (imgEl && card.dataset.preview) imgEl.src = card.dataset.preview;
+    if (tagEl && card.dataset.previewLabel) tagEl.textContent = card.dataset.previewLabel;
+  };
+  cards.forEach((card) => {
+    card.addEventListener("mouseenter", () => activate(card));
+    card.addEventListener("click", () => activate(card));
+  });
 }
 
 function renderResume() {
   const chart = $("#impactChart");
+  const metricTones = ["turquoise", "fuchsia", "lime", "coral", "cobalt", "butter"];
   if (chart) {
     chart.innerHTML = state.data.metrics
-      .map((m) => {
+      .map((m, i) => {
         const active = state.selectedMetricOrg && state.selectedMetricOrg === m.jobOrg;
         return `
-        <button class="impact-card ${active ? "is-selected" : ""}" type="button" data-metric-org="${m.jobOrg || ""}" data-cursor="EXPLORE">
+        <button class="impact-card ${active ? "is-selected" : ""}" type="button" data-tone="${metricTones[i % metricTones.length]}" data-metric-org="${m.jobOrg || ""}" data-cursor="EXPLORE">
           <div class="impact-val">${m.value}</div>
           <div class="impact-lbl">${m.label}</div>
           <div class="impact-track"><span class="impact-bar-fill" style="--pct:${m.pct || 75}%"></span></div>
@@ -430,13 +336,14 @@ function renderResume() {
   }
 
   const r = state.data.resume;
+  const roleTones = ["turquoise", "fuchsia", "coral", "lime", "cobalt", "butter"];
   $("#resumeExperience").innerHTML = r.experience
     .map((job, idx) => {
       const hidden = state.resumeFilter !== "all" && !job.tags.includes(state.resumeFilter) ? "is-hidden" : "";
       const spotlit = state.selectedMetricOrg && state.selectedMetricOrg === job.org;
       const openByDefault = spotlit;
       return `
-      <article class="exp-card ${hidden} ${spotlit ? "is-spotlit is-open" : ""}" data-exp-idx="${idx}">
+      <article class="exp-card ${hidden} ${spotlit ? "is-spotlit is-open" : ""}" data-tone="${roleTones[idx % roleTones.length]}" data-exp-idx="${idx}">
         <button class="exp-trigger" type="button" aria-expanded="${openByDefault ? "true" : "false"}">
           <div class="exp-meta-row">
             <span class="exp-date">${job.date} · ${job.loc}</span>
@@ -476,15 +383,16 @@ function renderResume() {
       )
       .join("");
     meta.innerHTML = `
-      <div class="meta-box">
+      <div class="meta-box meta-box--edu">
         <div class="meta-kicker">EDUCATION</div>
         ${eduHtml}
       </div>
-      <div class="meta-box">
+      <div class="meta-box meta-box--tools">
         <div class="meta-kicker">CREATIVE &amp; AI TOOLKIT</div>
-        <div class="meta-pills">${r.skills.creative.split(",").map((s) => `<span class="meta-pill">${s.trim()}</span>`).join("")}</div>
+        <div class="meta-pills">${r.skills.creative.split(",").map((s, i) => `<span class="meta-pill" data-tone="${metricTones[i % metricTones.length]}">${s.trim()}</span>`).join("")}</div>
       </div>
-      <div class="meta-box">
+      <div class="meta-box meta-box--vibe">
+        <div class="meta-vibe-thumb"><img src="media/pasted/zebra-anthuriums.jpg" alt="" loading="lazy" /></div>
         <div class="meta-kicker">ANALYTICS &amp; INTERESTS</div>
         <p class="meta-txt"><b>Technical:</b> ${r.skills.analytics}</p>
         <p class="meta-txt"><b>Interests:</b> ${r.skills.interests}</p>
@@ -702,11 +610,6 @@ function initScroll() {
     gsap.from(el, { y: 50, opacity: 0, rotation: (i % 2 ? 10 : -10), duration: 0.9, delay: (i % 3) * 0.1, ease: "back.out(1.4)", scrollTrigger: { trigger: el, start: "top 92%", once: true } })
   );
 
-  // Campaigns: brand + feed tiles pop in like a fresh grid
-  gsap.from("#campPanel .camp-head > *", { opacity: 0, y: 30, stagger: 0.1, duration: 0.8, ease: "power3.out", scrollTrigger: { trigger: "#campPanel", start: "top 80%", once: true } });
-  gsap.from("#campPanel .tile", { opacity: 0, scale: 0.85, stagger: 0.05, duration: 0.6, ease: "back.out(1.6)", scrollTrigger: { trigger: "#campPanel .ig", start: "top 80%", once: true } });
-  gsap.from("#campPanel .tt-card", { opacity: 0, y: 40, stagger: 0.12, duration: 0.8, ease: "power3.out", scrollTrigger: { trigger: "#campPanel .tt-grid", start: "top 85%", once: true } });
-
   // Generic reveals
   $$(".reveal-up").forEach((el) =>
     gsap.to(el, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 92%", once: true } })
@@ -796,7 +699,8 @@ function initBubbleTrail() {
   let live = 0;
   let lastX = -999;
   let lastY = -999;
-  const glintTones = ["#ffffff", "#fbf1a4", "#d9f6fb", "#fde8f0"];
+  // Clear colorless crystal glints (zero pink/blue tint)
+  const glintTones = ["#ffffff", "rgba(255, 255, 255, 0.92)", "rgba(248, 250, 252, 0.88)"];
 
   addEventListener("mousemove", (e) => {
     const now = performance.now();

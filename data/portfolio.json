@@ -78,98 +78,87 @@
   },
   "plates": [
     {
-      "id": "plate-holiday-advent",
+      "id": "plate-collab-1",
       "number": "PLATE 01",
       "accent": "fuchsia",
-      "campaignIndex": 0,
-      "category": "HOLIDAY ADVENT · CAMPAIGN CONCEPT",
-      "org": "Spec Campaign 01 · Rhode",
-      "title": "12 Days of Glaze: Holiday Advent",
-      "summary": "A collectible 12-drawer holiday advent calendar concept built for daily December unboxing TikToks, gift-guide saves, and a West Hollywood gift shop pop-up.",
+      "category": "BRAND COLLABORATION · CONCEPT 01",
+      "org": "Upcoming Brand Collab · Curate Slot",
+      "title": "Collab Concept 01",
+      "summary": "Reserved for your first custom brand collaboration and marketing campaign concept. Drop your visuals, deck slides, or video straight into this hanging plate using Curator Mode.",
       "tools": [
-        "Campaign Strategy",
+        "Brand Strategy",
+        "Visual Direction",
         "Creator Seeding",
-        "IG Launch Grid",
-        "TikTok Hooks"
+        "Launch Concept"
       ],
       "highlights": [
-        "12-day serialized creator unboxing cadence timed for December gifting",
-        "West Hollywood velvet gift shop pop-up with spiced-cherry mocktails",
-        "Click this plate to jump straight into the full interactive campaign mockup"
+        "Ready for your own brand collaboration mockup, moodboard, and rollout plan",
+        "Tap this plate anytime to open the full visual case brief",
+        "Swap photo and copy directly in Curator Mode whenever you're ready"
       ],
       "src": "media/pasted/backstage-polaroids.jpg",
       "type": "image",
-      "liveMicrosite": "",
-      "liveMicrositeLabel": "",
-      "caption": "[ IDEA 01 · CLICK FOR MOCKUP ]"
+      "caption": "[ COLLAB 01 · CLICK TO VIEW ]"
     },
     {
-      "id": "plate-winter-collab",
+      "id": "plate-collab-2",
       "number": "PLATE 02",
       "accent": "turquoise",
-      "campaignIndex": 1,
-      "category": "WINTER BRAND COLLAB · CONCEPT",
-      "org": "Spec Campaign 02 · Chamberlain × SKIMS",
-      "title": "The Cozy Club: Winter Chalet Drop",
-      "summary": "A cross-brand December loungewear and peppermint-espresso collaboration anchored by a giftable holiday trunk and Aspen and Melrose chalet pop-ups.",
+      "category": "BRAND COLLABORATION · CONCEPT 02",
+      "org": "Upcoming Brand Collab · Curate Slot",
+      "title": "Collab Concept 02",
+      "summary": "Reserved for your second brand partnership, gifting drop, or experiential pop-up concept. Built to showcase how you pair taste with social momentum.",
       "tools": [
-        "Brand Partnerships",
+        "Partnerships",
         "Experiential Pop-Up",
-        "Creator Trunks",
-        "Launch Strategy"
+        "Social Positioning",
+        "Creative Deck"
       ],
       "highlights": [
-        "Co-branded holiday trunk pairing fleece loungewear with spiced espresso tins",
-        "Pajama-night creator seeding designed for organic December hosting Reels",
-        "Click this plate to jump straight into the full interactive campaign mockup"
+        "Showcase product storytelling, creator outreach, and event moments",
+        "Tap this plate anytime to open the full visual case brief",
+        "Drop in your custom visuals or deck slides via Curator Mode"
       ],
       "src": "media/pasted/shoe-boxes.jpg",
       "type": "image",
-      "liveMicrosite": "",
-      "liveMicrositeLabel": "",
-      "caption": "[ IDEA 02 · CLICK FOR MOCKUP ]"
+      "caption": "[ COLLAB 02 · CLICK TO VIEW ]"
     },
     {
-      "id": "plate-euro-summer",
+      "id": "plate-collab-3",
       "number": "PLATE 03",
       "accent": "chartreuse",
-      "campaignIndex": 2,
-      "category": "SOCIAL LAUNCH · POSTCARD CLUB",
-      "org": "Spec Campaign 03 · Frankies Bikinis",
-      "title": "Mamma Mia Summer: Postcard Club",
-      "summary": "A Euro vintage beach-lace swim launch inspired by my +50% engagement and 2,000+ follower social revamp, built around collectible postcards and a Venice Beach pop-up.",
+      "category": "SOCIAL GROWTH & COLLAB · CONCEPT 03",
+      "org": "Five Sushi Brothers (+50% / 2,000+) & Concept 03",
+      "title": "+50% Engagement & Collab Concept 03",
+      "summary": "Anchored by my +50% engagement and 2,000+ follower social growth revamp and ready for your third original brand collaboration mockup.",
       "tools": [
+        "Instagram Strategy",
         "Social Positioning",
-        "IG Grid Direction",
-        "Travel Creators",
-        "Pop-Up Concept"
+        "Content Direction",
+        "Analytics"
       ],
       "highlights": [
-        "Postcard-to-real-life TikTok transition series built for travel creators",
-        "Venice Beach Postcard Shop pop-up driving foot traffic and organic UGC",
-        "Click this plate to jump straight into the full interactive campaign mockup"
+        "Increased Instagram engagement by 50% and added 2,000+ followers in four months",
+        "Directed visual cohesion and campaign cadence across the team",
+        "Ready to showcase your third custom brand collaboration concept"
       ],
       "src": "media/party-flash.jpg",
       "type": "image",
-      "liveMicrosite": "",
-      "liveMicrositeLabel": "",
-      "caption": "[ IDEA 03 · CLICK FOR MOCKUP ]"
+      "caption": "[ COLLAB 03 · CLICK TO VIEW ]"
     }
   ],
   "editorial": {
     "wall": {
-      "label": "[ CAMPAIGN MOODBOARDS & CASTING · 01 ]",
-      "caption": "Translating brand positioning into visual direction, creator casting, and shoot references",
+      "label": "[ VISUAL ARCHIVE · CASTING & MOOD ]",
+      "caption": "Curating visual references, styling direction, and mood before shoots and brand rollouts",
       "src": "media/pasted/editorial-model-wall.jpg",
       "type": "image"
     },
     "magazine": {
-      "label": "[ PITCH DECKS & LAUNCH LOOKBOOKS · 02 ]",
-      "caption": "Marketing pitch decks, brand rollout lookbooks, and LA activation plans (Edikted × Tinder)",
+      "label": "[ VISUAL ARCHIVE · PRINT & LAYOUT ]",
+      "caption": "Translating tactile magazine spreads, typography, and color stories into brand decks and social feeds",
       "src": "media/pasted/editorial-magazine.jpg",
-      "type": "image",
-      "ctaHref": "edikted-tinder-popup.html",
-      "ctaLabel": "OPEN EDIKTED × TINDER MICROSITE"
+      "type": "image"
     }
   },
   "reels": [
@@ -210,7 +199,9 @@
   "practice": [
     {
       "num": "01",
-      "accent": "chartreuse",
+      "accent": "turquoise",
+      "preview": "media/pasted/zebra-anthuriums.jpg",
+      "previewLabel": "BRAND WORLDS & VISUAL TASTE",
       "title": "Brand Creation & Identity",
       "scope": "CREATOR BRANDS · NEW LAUNCHES",
       "desc": "Helping influencers and founders turn an audience into an unmistakable brand: visual language, moodboards, naming direction, and creative worlds."
@@ -218,27 +209,35 @@
     {
       "num": "02",
       "accent": "fuchsia",
+      "preview": "media/pasted/shoe-boxes.jpg",
+      "previewLabel": "DECKS, PACKAGING & POP OF COLOR",
       "title": "Creative Projects & Design Help",
       "scope": "DECKS · ILLUSTRATOR · CANVA · AI",
       "desc": "Pitch decks, vision boards, campaign visuals, merch and packaging concepts, and fast AI-assisted creative exploration."
     },
     {
       "num": "03",
-      "accent": "turquoise",
+      "accent": "lime",
+      "preview": "media/pasted/paris-cafe.jpg",
+      "previewLabel": "CULTURE, POSITIONING & GROWTH",
       "title": "Social Positioning & Management",
       "scope": "STRATEGY · FEED ARCHITECTURE · GROWTH",
       "desc": "Sharpening how a creator or brand shows up online: daily publishing systems, cultural trend tracking, audience positioning, and measurable engagement growth."
     },
     {
       "num": "04",
-      "accent": "chartreuse",
+      "accent": "coral",
+      "preview": "media/pasted/zebra-turquoise.jpg",
+      "previewLabel": "SHORT-FORM, REELS & CREATOR DROPS",
       "title": "Short-Form Content & Campaigns",
       "scope": "TIKTOK · REELS · INFLUENCER OUTREACH",
       "desc": "Editing short-form content for retention and shareability while coordinating creator partnerships, podcasts, pop-ups, and cultural moments."
     },
     {
       "num": "05",
-      "accent": "fuchsia",
+      "accent": "butter",
+      "preview": "media/pasted/turquoise-umbrellas.jpg",
+      "previewLabel": "DIGITAL DESTINATIONS & LAUNCH PAGES",
       "title": "Interactive Launch Pages",
       "scope": "DROP SITES · RSVP PAGES · DIGITAL LOOKBOOKS",
       "desc": "Building custom animated web experiences and landing pages that make every drop, partnership, or portfolio stand apart."
