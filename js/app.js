@@ -306,13 +306,12 @@ function renderPractice() {
 
 function renderResume() {
   const chart = $("#impactChart");
-  const metricTones = ["turquoise", "fuchsia", "lime", "coral", "cobalt", "butter"];
   if (chart) {
     chart.innerHTML = state.data.metrics
-      .map((m, i) => {
+      .map((m) => {
         const active = state.selectedMetricOrg && state.selectedMetricOrg === m.jobOrg;
         return `
-        <button class="impact-card ${active ? "is-selected" : ""}" type="button" data-tone="${metricTones[i % metricTones.length]}" data-metric-org="${m.jobOrg || ""}" data-cursor="EXPLORE">
+        <button class="impact-card ${active ? "is-selected" : ""}" type="button" data-metric-org="${m.jobOrg || ""}" data-cursor="EXPLORE">
           <div class="impact-val">${m.value}</div>
           <div class="impact-lbl">${m.label}</div>
           <div class="impact-track"><span class="impact-bar-fill" style="--pct:${m.pct || 75}%"></span></div>
@@ -336,14 +335,13 @@ function renderResume() {
   }
 
   const r = state.data.resume;
-  const roleTones = ["turquoise", "fuchsia", "coral", "lime", "cobalt", "butter"];
   $("#resumeExperience").innerHTML = r.experience
     .map((job, idx) => {
       const hidden = state.resumeFilter !== "all" && !job.tags.includes(state.resumeFilter) ? "is-hidden" : "";
       const spotlit = state.selectedMetricOrg && state.selectedMetricOrg === job.org;
       const openByDefault = spotlit;
       return `
-      <article class="exp-card ${hidden} ${spotlit ? "is-spotlit is-open" : ""}" data-tone="${roleTones[idx % roleTones.length]}" data-exp-idx="${idx}">
+      <article class="exp-card ${hidden} ${spotlit ? "is-spotlit is-open" : ""}" data-exp-idx="${idx}">
         <button class="exp-trigger" type="button" aria-expanded="${openByDefault ? "true" : "false"}">
           <div class="exp-meta-row">
             <span class="exp-date">${job.date} · ${job.loc}</span>
@@ -389,7 +387,7 @@ function renderResume() {
       </div>
       <div class="meta-box meta-box--tools">
         <div class="meta-kicker">CREATIVE &amp; AI TOOLKIT</div>
-        <div class="meta-pills">${r.skills.creative.split(",").map((s, i) => `<span class="meta-pill" data-tone="${metricTones[i % metricTones.length]}">${s.trim()}</span>`).join("")}</div>
+        <div class="meta-pills">${r.skills.creative.split(",").map((s) => `<span class="meta-pill">${s.trim()}</span>`).join("")}</div>
       </div>
       <div class="meta-box meta-box--vibe">
         <div class="meta-vibe-thumb"><img src="media/pasted/zebra-anthuriums.jpg" alt="" loading="lazy" /></div>
@@ -694,43 +692,33 @@ function initSparkles() {
 }
 
 function initBubbleTrail() {
+  // Shimmery sun-reflection ocean water sparkles (switchable back to .irid-bubble anytime)
   if (reduceMotion || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
   let last = 0;
   let live = 0;
   let lastX = -999;
   let lastY = -999;
-  // Clear colorless crystal glints (zero pink/blue tint)
-  const glintTones = ["#ffffff", "rgba(255, 255, 255, 0.92)", "rgba(248, 250, 252, 0.88)"];
 
   addEventListener("mousemove", (e) => {
     const now = performance.now();
     const dist = Math.hypot(e.clientX - lastX, e.clientY - lastY);
-    if (now - last < 44 || dist < 10 || live > 26) return;
+    if (now - last < 40 || dist < 9 || live > 28) return;
     last = now;
     lastX = e.clientX;
     lastY = e.clientY;
 
-    const isGlint = Math.random() < 0.38;
     const node = document.createElement("span");
-    const dur = isGlint ? 880 + Math.random() * 340 : 1150 + Math.random() * 520;
+    const isMajor = Math.random() < 0.42;
+    const dur = isMajor ? 920 + Math.random() * 420 : 680 + Math.random() * 340;
+    const sz = isMajor ? 16 + Math.random() * 16 : 8 + Math.random() * 10;
 
-    if (isGlint) {
-      node.className = "irid-glint";
-      node.textContent = ["✦", "✧", "⋆"][Math.floor(Math.random() * 3)];
-      node.style.setProperty("--sz", `${8 + Math.random() * 7}px`);
-      node.style.setProperty("--c", glintTones[Math.floor(Math.random() * glintTones.length)]);
-      node.style.setProperty("--dx", `${Math.random() * 30 - 15}px`);
-      node.style.setProperty("--dy", `${-(14 + Math.random() * 28)}px`);
-    } else {
-      node.className = "irid-bubble";
-      node.style.setProperty("--sz", `${10 + Math.random() * 14}px`);
-      node.style.setProperty("--ang", `${Math.floor(Math.random() * 360)}deg`);
-      node.style.setProperty("--dx", `${Math.random() * 38 - 19}px`);
-      node.style.setProperty("--dy", `${-(24 + Math.random() * 40)}px`);
-    }
-
-    node.style.left = `${e.clientX + (Math.random() * 16 - 8)}px`;
-    node.style.top = `${e.clientY + (Math.random() * 16 - 8)}px`;
+    node.className = isMajor ? "sun-glint sun-glint--star" : "sun-glint";
+    node.style.left = `${e.clientX + (Math.random() * 20 - 10)}px`;
+    node.style.top = `${e.clientY + (Math.random() * 20 - 10)}px`;
+    node.style.setProperty("--sz", `${sz}px`);
+    node.style.setProperty("--rot", `${Math.floor(Math.random() * 40 - 20)}deg`);
+    node.style.setProperty("--dx", `${Math.random() * 22 - 11}px`);
+    node.style.setProperty("--dy", `${Math.random() * 18 - 12}px`);
     node.style.setProperty("--dur", `${dur}ms`);
     document.body.appendChild(node);
     live++;
