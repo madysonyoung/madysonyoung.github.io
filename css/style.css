@@ -369,12 +369,13 @@ em { font-style: normal; }
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  text-shadow: none;
   filter:
-    contrast(1.18)
-    drop-shadow(0.55px 0 0 rgba(253, 232, 240, 0.78))
-    drop-shadow(-0.55px 0 0 rgba(253, 232, 240, 0.78))
-    drop-shadow(0 0.55px 0 rgba(253, 232, 240, 0.78))
-    drop-shadow(0 -0.55px 0 rgba(253, 232, 240, 0.78));
+    contrast(1.22)
+    drop-shadow(0.5px 0 0 rgba(253, 232, 240, 0.72))
+    drop-shadow(-0.5px 0 0 rgba(253, 232, 240, 0.72))
+    drop-shadow(0 0.5px 0 rgba(253, 232, 240, 0.72))
+    drop-shadow(0 -0.5px 0 rgba(253, 232, 240, 0.72));
   animation: pinkZebraMorph 8s ease-in-out infinite;
   pointer-events: none;
 }
@@ -866,7 +867,7 @@ body.drawer-open .drawer { transform: translateY(0); pointer-events: auto; }
     url("../media/sparkling-ocean-crisp.jpg") center / cover;
   --contrast-accent: #fbf1a4;
   --contrast-teal: #fbf1a4;
-  --contrast-hot: #f6c1ba;
+  --contrast-hot: #f589b3;
   --contrast-lace-opacity: 0;
 }
 
