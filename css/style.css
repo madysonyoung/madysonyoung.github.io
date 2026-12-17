@@ -2782,6 +2782,7 @@ body.curator-active [data-editable] {
 
 .gallery-room--line .gallery-title,
 .gallery-room--line .gallery-counter { color: #fbf6ec; }
+.gallery-room--line .room-code { color: #fde8f0; text-shadow: 0 1px 10px rgba(14, 30, 42, 0.55); }
 .gallery-room--line .gallery-title em { color: var(--python); }
 .gallery-room--line .arrow-sq { border-color: rgba(251, 246, 236, 0.5); color: #fbf6ec; }
 .gallery-room--line .gallery-rail { display: none; }
