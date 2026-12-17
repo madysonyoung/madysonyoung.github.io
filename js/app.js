@@ -234,43 +234,7 @@ function renderEditorial() {
 }
 
 function renderScreening() {
-  const grid = $("#screeningGrid");
-  grid.innerHTML = state.data.reels
-    .map((r, i) => {
-      const vid = isVideo(r.src, r.type);
-      return `
-      <article class="reel-frame reveal-up" data-accent="${r.accent}">
-        <div class="reel-head"><span class="reel-idx">${r.index}</span><span class="reel-tag">${r.tag}</span></div>
-        <div class="reel-stage" data-cursor="${vid ? "PLAY" : "SCREEN"}">
-          ${vid ? `<video src="${r.src}" playsinline loop muted data-reel="${r.id}"></video>` : `<img src="${r.src}" alt="${r.title}" loading="lazy" />`}
-          ${uploadSlot(`reels.${i}`, "Upload .MP4, .MOV, or a cover")}
-          <button class="reel-play" type="button" data-play="${r.id}">
-            <i data-lucide="play" style="width:12px;height:12px;"></i><span>${vid ? "PLAY FILM" : "ADD VIDEO"}</span>
-          </button>
-        </div>
-        <div class="reel-foot">
-          <h3 class="reel-title">${r.title}</h3>
-          <p class="reel-sub">${r.subtitle}</p>
-          <div class="reel-tools">${r.tools}</div>
-        </div>
-      </article>`;
-    })
-    .join("");
-
-  $$("[data-play]", grid).forEach((btn) =>
-    btn.addEventListener("click", () => {
-      const v = grid.querySelector(`[data-reel="${btn.dataset.play}"]`);
-      if (!v) return showToast("Turn on CURATOR (bottom right) to upload a video here.");
-      if (v.paused) {
-        v.muted = false;
-        v.play();
-        btn.querySelector("span").textContent = "PAUSE";
-      } else {
-        v.pause();
-        btn.querySelector("span").textContent = "PLAY FILM";
-      }
-    })
-  );
+  // Reels / short-form edits section removed per user direction.
 }
 
 function renderPractice() {
@@ -406,7 +370,6 @@ function renderAll() {
   renderDream();
   renderWork();
   renderEditorial();
-  renderScreening();
   renderPractice();
   renderResume();
   refreshIcons();

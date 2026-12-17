@@ -3043,7 +3043,7 @@ body.curator-active [data-editable] {
   grid-template-columns: 1.22fr 0.78fr;
   gap: clamp(18px, 2.8vw, 34px);
   align-items: start;
-  margin-bottom: clamp(54px, 7vw, 88px);
+  margin-bottom: 0;
 }
 
 .editorial-plate {
