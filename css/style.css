@@ -725,7 +725,7 @@ body.drawer-open .drawer { transform: translateY(0); pointer-events: auto; }
 
 .hero-title-l1 {
   display: block;
-  font-size: clamp(2.3rem, 10.2vw, 9rem);
+  font-size: clamp(1.9rem, 6.2vw, 5.4rem);
   color: #fde8f0;
 }
 
@@ -734,7 +734,7 @@ body.drawer-open .drawer { transform: translateY(0); pointer-events: auto; }
   font-family: var(--font-grotesk);
   font-weight: 800;
   text-transform: uppercase;
-  font-size: clamp(3rem, 13.2vw, 11.6rem);
+  font-size: clamp(2.3rem, 7.8vw, 6.8rem);
   letter-spacing: -0.04em;
   text-align: right;
   background:

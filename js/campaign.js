@@ -190,62 +190,28 @@ function initLightbox() {
   });
 }
 
-/* ---------------- Cursor + Ocean Sun-Glints ---------------- */
-function initCursor() {
-  const box = $("#cursorBox");
-  const txt = $("#cursorText");
-  if (!box || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-  let touched = false;
-  let mx = innerWidth / 2, my = innerHeight / 2, cx = mx, cy = my;
-  addEventListener("touchstart", () => { touched = true; box.classList.remove("is-on"); }, { passive: true });
-  addEventListener("mousemove", (e) => {
-    if (touched) return;
-    mx = e.clientX;
-    my = e.clientY;
-    box.classList.add("is-on");
-  });
-  document.addEventListener("mouseover", (e) => {
-    const t = e.target.closest("[data-cursor]");
-    const plain = e.target.closest("a, button");
-    if (t) {
-      txt.textContent = t.dataset.cursor;
-      box.classList.add("is-label");
-      box.classList.remove("is-hover");
-    } else {
-      txt.textContent = "";
-      box.classList.remove("is-label");
-      box.classList.toggle("is-hover", Boolean(plain));
-    }
-  });
-  (function loop() {
-    cx += (mx - cx) * 0.22;
-    cy += (my - cy) * 0.22;
-    box.style.transform = `translate(${cx}px, ${cy}px) translate(-50%, -50%)`;
-    requestAnimationFrame(loop);
-  })();
-}
-
+/* ---------------- Simple Ocean Sun-Glint Sparkles ---------------- */
 function initSunGlints() {
   if (reduceMotion || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
   let last = 0, live = 0, lastX = -999, lastY = -999;
   addEventListener("mousemove", (e) => {
     const now = performance.now();
     const dist = Math.hypot(e.clientX - lastX, e.clientY - lastY);
-    if (now - last < 44 || dist < 10 || live > 24) return;
+    if (now - last < 68 || dist < 16 || live > 14) return;
     last = now;
     lastX = e.clientX;
     lastY = e.clientY;
     const node = document.createElement("span");
-    const isMajor = Math.random() < 0.4;
-    const dur = isMajor ? 900 + Math.random() * 380 : 660 + Math.random() * 320;
-    const sz = isMajor ? 15 + Math.random() * 14 : 8 + Math.random() * 9;
+    const isMajor = Math.random() < 0.45;
+    const dur = isMajor ? 780 + Math.random() * 260 : 580 + Math.random() * 220;
+    const sz = isMajor ? 13 + Math.random() * 9 : 6 + Math.random() * 6;
     node.className = isMajor ? "sun-glint sun-glint--star" : "sun-glint";
-    node.style.left = `${e.clientX + (Math.random() * 18 - 9)}px`;
-    node.style.top = `${e.clientY + (Math.random() * 18 - 9)}px`;
+    node.style.left = `${e.clientX + (Math.random() * 14 - 7)}px`;
+    node.style.top = `${e.clientY + (Math.random() * 14 - 7)}px`;
     node.style.setProperty("--sz", `${sz}px`);
-    node.style.setProperty("--rot", `${Math.floor(Math.random() * 40 - 20)}deg`);
-    node.style.setProperty("--dx", `${Math.random() * 20 - 10}px`);
-    node.style.setProperty("--dy", `${Math.random() * 16 - 10}px`);
+    node.style.setProperty("--rot", `${Math.floor(Math.random() * 30 - 15)}deg`);
+    node.style.setProperty("--dx", `${Math.random() * 14 - 7}px`);
+    node.style.setProperty("--dy", `${Math.random() * 12 - 8}px`);
     node.style.setProperty("--dur", `${dur}ms`);
     document.body.appendChild(node);
     live++;
@@ -261,7 +227,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initFlipCards();
   initBloomAdvent();
   initLightbox();
-  initCursor();
   initSunGlints();
   if (window.lucide) window.lucide.createIcons();
 });

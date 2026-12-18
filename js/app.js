@@ -702,19 +702,25 @@ function initScroll() {
       // Page Flip 1: UGG x Levi's -> rhode yacht club (0.14 -> 0.44)
       .to(leaf1, { rotationY: -180, duration: 0.3, ease: "power1.inOut" }, 0.14)
       .to(flipState, { f1: 1, duration: 0.3, ease: "power1.inOut" }, 0.14)
-      // Subtle living weight shift in boots during Flip 1
-      .to(bootRight, { y: -2, rotation: -0.45, duration: 0.15, ease: "sine.inOut" }, 0.2)
-      .to(bootRight, { y: 0, rotation: 0, duration: 0.15, ease: "sine.inOut" }, 0.35)
       // Breath on Spread 2 (0.44 -> 0.58)
       .to({}, { duration: 0.14 }, 0.44)
       // Page Flip 2: rhode yacht club -> 12 Days of Bloom (0.58 -> 0.88)
       .to(leaf2, { rotationY: -180, duration: 0.3, ease: "power1.inOut" }, 0.58)
       .to(flipState, { f2: 1, duration: 0.3, ease: "power1.inOut" }, 0.58)
-      // Subtle living weight shift in boots during Flip 2
-      .to(bootLeft, { y: -2, rotation: 0.45, duration: 0.15, ease: "sine.inOut" }, 0.64)
-      .to(bootLeft, { y: 0, rotation: 0, duration: 0.15, ease: "sine.inOut" }, 0.79)
       // Breath on Spread 3 before unsticking down to masthead & Resume (0.88 -> 1.00)
       .to({}, { duration: 0.12 }, 0.88);
+
+    // Subtle living weight shift in boots during flips (only active when boots are enabled)
+    if (bootRight) {
+      bookTl
+        .to(bootRight, { y: -2, rotation: -0.45, duration: 0.15, ease: "sine.inOut" }, 0.2)
+        .to(bootRight, { y: 0, rotation: 0, duration: 0.15, ease: "sine.inOut" }, 0.35);
+    }
+    if (bootLeft) {
+      bookTl
+        .to(bootLeft, { y: -2, rotation: 0.45, duration: 0.15, ease: "sine.inOut" }, 0.64)
+        .to(bootLeft, { y: 0, rotation: 0, duration: 0.15, ease: "sine.inOut" }, 0.79);
+    }
 
     // Chapter buttons smoothly jump straight to each spread's resting scroll position
     const targetProgress = [0.06, 0.51, 0.94];
@@ -813,7 +819,7 @@ function initSparkles() {
 }
 
 function initBubbleTrail() {
-  // Shimmery sun-reflection ocean water sparkles (switchable back to .irid-bubble anytime)
+  // Simple, clean sun-reflection ocean water sparkles
   if (reduceMotion || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
   let last = 0;
   let live = 0;
@@ -823,23 +829,23 @@ function initBubbleTrail() {
   addEventListener("mousemove", (e) => {
     const now = performance.now();
     const dist = Math.hypot(e.clientX - lastX, e.clientY - lastY);
-    if (now - last < 40 || dist < 9 || live > 28) return;
+    if (now - last < 68 || dist < 16 || live > 14) return;
     last = now;
     lastX = e.clientX;
     lastY = e.clientY;
 
     const node = document.createElement("span");
-    const isMajor = Math.random() < 0.42;
-    const dur = isMajor ? 920 + Math.random() * 420 : 680 + Math.random() * 340;
-    const sz = isMajor ? 16 + Math.random() * 16 : 8 + Math.random() * 10;
+    const isMajor = Math.random() < 0.45;
+    const dur = isMajor ? 780 + Math.random() * 260 : 580 + Math.random() * 220;
+    const sz = isMajor ? 13 + Math.random() * 9 : 6 + Math.random() * 6;
 
     node.className = isMajor ? "sun-glint sun-glint--star" : "sun-glint";
-    node.style.left = `${e.clientX + (Math.random() * 20 - 10)}px`;
-    node.style.top = `${e.clientY + (Math.random() * 20 - 10)}px`;
+    node.style.left = `${e.clientX + (Math.random() * 14 - 7)}px`;
+    node.style.top = `${e.clientY + (Math.random() * 14 - 7)}px`;
     node.style.setProperty("--sz", `${sz}px`);
-    node.style.setProperty("--rot", `${Math.floor(Math.random() * 40 - 20)}deg`);
-    node.style.setProperty("--dx", `${Math.random() * 22 - 11}px`);
-    node.style.setProperty("--dy", `${Math.random() * 18 - 12}px`);
+    node.style.setProperty("--rot", `${Math.floor(Math.random() * 30 - 15)}deg`);
+    node.style.setProperty("--dx", `${Math.random() * 14 - 7}px`);
+    node.style.setProperty("--dy", `${Math.random() * 12 - 8}px`);
     node.style.setProperty("--dur", `${dur}ms`);
     document.body.appendChild(node);
     live++;
@@ -865,7 +871,6 @@ async function boot() {
 
   setTheme(state.data.theme || "closet");
   renderAll();
-  initCursor();
   initSparkles();
   initBubbleTrail();
 
