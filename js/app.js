@@ -113,8 +113,57 @@ function accentHex(a) {
 }
 
 function renderDream() {
+  const track = $("#dreamTrack");
+  const viewport = $("#dreamViewport");
+  const band = viewport ? viewport.closest(".dream-band") : null;
+  if (!track || !viewport) return;
+
   const run = state.data.dreamBrands.map((b) => `<span class="dream-item">${b} <i>✦</i></span>`).join("");
-  $("#dreamTrack").innerHTML = run + run;
+  track.innerHTML = `<div class="dream-group">${run}</div><div class="dream-group" aria-hidden="true">${run}</div>`;
+
+  if (state.dreamRaf) {
+    cancelAnimationFrame(state.dreamRaf);
+    state.dreamRaf = null;
+  }
+
+  // Native scrollLeft ticker avoids iOS Safari's max GPU texture limit on wide CSS-transformed layers
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const firstGroup = track.querySelector(".dream-group");
+  let halfWidth = firstGroup ? firstGroup.getBoundingClientRect().width : 0;
+  let offset = viewport.scrollLeft || 0;
+  let lastTs = 0;
+  let paused = false;
+
+  const measure = () => {
+    halfWidth = firstGroup ? firstGroup.getBoundingClientRect().width : 0;
+  };
+  measure();
+  window.addEventListener("resize", measure, { passive: true });
+  document.fonts?.ready?.then(measure);
+
+  if (band && !band.dataset.dreamBound) {
+    band.dataset.dreamBound = "1";
+    band.addEventListener("mouseenter", () => { paused = true; });
+    band.addEventListener("mouseleave", () => { paused = false; lastTs = 0; });
+  }
+
+  const tick = (ts) => {
+    if (!paused && !document.hidden && halfWidth > 0) {
+      if (lastTs) {
+        const dt = Math.min(0.05, (ts - lastTs) / 1000);
+        const speed = window.matchMedia("(max-width: 720px)").matches ? 72 : 95;
+        offset = (offset + speed * dt) % halfWidth;
+        viewport.scrollLeft = offset;
+      }
+      lastTs = ts;
+    } else {
+      lastTs = 0;
+    }
+    state.dreamRaf = requestAnimationFrame(tick);
+  };
+
+  state.dreamRaf = requestAnimationFrame(tick);
 }
 
 function updateGalleryIndicator(idx) {

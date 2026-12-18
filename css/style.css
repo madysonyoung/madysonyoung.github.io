@@ -2621,8 +2621,27 @@ body.drawer-open .drawer { transform: translateY(0); pointer-events: auto; }
   z-index: 2;
 }
 
-.dream-track { display: flex; width: max-content; animation: dreamMove 80s linear infinite; }
-.dream-band:hover .dream-track { animation-play-state: paused; }
+.dream-viewport {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  position: relative;
+  touch-action: pan-y;
+}
+
+.dream-track {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  width: max-content;
+}
+
+.dream-group {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  flex-shrink: 0;
+}
 
 .dream-item {
   display: inline-flex;
@@ -2638,8 +2657,6 @@ body.drawer-open .drawer { transform: translateY(0); pointer-events: auto; }
 }
 
 .dream-item i { font-style: normal; color: var(--python); font-size: 0.7em; }
-
-@keyframes dreamMove { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
 /* =========================================================
    SOCIAL IDEAS
