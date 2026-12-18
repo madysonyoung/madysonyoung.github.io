@@ -289,48 +289,38 @@
   "practice": [
     {
       "num": "01",
-      "accent": "turquoise",
       "preview": "media/pasted/zebra-anthuriums.jpg",
-      "previewLabel": "BRAND WORLDS & VISUAL TASTE",
-      "title": "Brand Creation & Identity",
-      "scope": "CREATOR BRANDS · NEW LAUNCHES",
-      "desc": "Helping influencers and founders turn an audience into an unmistakable brand: visual language, moodboards, naming direction, and creative worlds."
+      "previewLabel": "TASTE · VISUAL WORLDS",
+      "title": "Real Taste & Brand Worlds",
+      "desc": "Turning creators and founders into unmistakable visual worlds people instantly recognize."
     },
     {
       "num": "02",
-      "accent": "fuchsia",
       "preview": "media/pasted/shoe-boxes.jpg",
-      "previewLabel": "DECKS, PACKAGING & POP OF COLOR",
-      "title": "Creative Projects & Design Help",
-      "scope": "DECKS · ILLUSTRATOR · CANVA · AI",
-      "desc": "Pitch decks, vision boards, campaign visuals, merch and packaging concepts, and fast AI-assisted creative exploration."
+      "previewLabel": "DECKS · PACKAGING · AI",
+      "title": "Decks, PR Boxes & AI Speed",
+      "desc": "Pitch decks, packaging concepts, Illustrator, Canva, and AI visuals executed fast."
     },
     {
       "num": "03",
-      "accent": "lime",
       "preview": "media/pasted/paris-cafe.jpg",
-      "previewLabel": "CULTURE, POSITIONING & GROWTH",
-      "title": "Social Positioning & Management",
-      "scope": "STRATEGY · FEED ARCHITECTURE · GROWTH",
-      "desc": "Sharpening how a creator or brand shows up online: daily publishing systems, cultural trend tracking, audience positioning, and measurable engagement growth."
+      "previewLabel": "STRATEGY · ANALYTICS",
+      "title": "Proven Social Growth",
+      "desc": "Cultural trend instinct backed by +98%, +50%, and +2,000-follower organic lifts."
     },
     {
       "num": "04",
-      "accent": "coral",
       "preview": "media/pasted/zebra-turquoise.jpg",
-      "previewLabel": "SHORT-FORM, REELS & CREATOR DROPS",
-      "title": "Short-Form Content & Campaigns",
-      "scope": "TIKTOK · REELS · INFLUENCER OUTREACH",
-      "desc": "Editing short-form content for retention and shareability while coordinating creator partnerships, podcasts, pop-ups, and cultural moments."
+      "previewLabel": "INFLUENCERS · EVENTS",
+      "title": "Creators & IRL Pop-Ups",
+      "desc": "Influencer seeding, brand events, and pop-up moments built to get posted organically."
     },
     {
       "num": "05",
-      "accent": "butter",
       "preview": "media/pasted/turquoise-umbrellas.jpg",
-      "previewLabel": "DIGITAL DESTINATIONS & LAUNCH PAGES",
-      "title": "Interactive Launch Pages",
-      "scope": "DROP SITES · RSVP PAGES · DIGITAL LOOKBOOKS",
-      "desc": "Building custom animated web experiences and landing pages that make every drop, partnership, or portfolio stand apart."
+      "previewLabel": "WEB · DIGITAL LOOKBOOKS",
+      "title": "Custom Launch Sites",
+      "desc": "Building interactive animated landing pages and digital lookbooks from scratch."
     }
   ],
   "metrics": [

@@ -214,48 +214,87 @@ function renderScreening() {
 }
 
 function renderPractice() {
-  const list = $("#practiceList");
-  const imgEl = $("#bringPreviewImg");
-  const tagEl = $("#bringPreviewTag");
-  list.innerHTML = state.data.practice
-    .map(
-      (p, i) => `
-      <button class="bring-card ${i === 0 ? "is-active" : ""} reveal-up" type="button" data-accent="${p.accent}" data-preview="${p.preview || ""}" data-preview-label="${p.previewLabel || ""}">
-        <div class="bring-top">
-          <span class="bring-num">${p.num}</span>
-          <h3 class="bring-title">${p.title}</h3>
-          <span class="bring-arrow" aria-hidden="true">→</span>
-        </div>
-        <p class="bring-desc">${p.desc}</p>
-      </button>`
-    )
-    .join("");
+  const items = state.data.practice || [];
+  const lcd = $("#digicamLcd");
+  const controls = $("#digicamControls");
+  if (!lcd || !items.length) return;
 
-  const cards = $$(".bring-card", list);
-  const activate = (card) => {
-    cards.forEach((c) => c.classList.remove("is-active"));
-    card.classList.add("is-active");
-    if (imgEl && card.dataset.preview) imgEl.src = card.dataset.preview;
-    if (tagEl && card.dataset.previewLabel) tagEl.textContent = card.dataset.previewLabel;
+  const bgImg = $("#lcdBgImg");
+  const counterEl = $("#lcdCounter");
+  const kickerEl = $("#lcdKicker");
+  const titleEl = $("#lcdTitle");
+  const descEl = $("#lcdDesc");
+  const shutterEl = $("#lcdShutter");
+
+  let active = 0;
+
+  controls.innerHTML = `
+    <button type="button" class="cam-ctrl-arrow" id="camBarPrev" aria-label="Previous">◀</button>
+    <div class="cam-ctrl-nums">
+      ${items.map((p, i) => `<button type="button" class="cam-ctrl-num ${i === 0 ? "is-active" : ""}" data-cam-idx="${i}">${p.num}</button>`).join("")}
+    </div>
+    <button type="button" class="cam-ctrl-arrow" id="camBarNext" aria-label="Next">▶</button>`;
+
+  const numBtns = $$("[data-cam-idx]", controls);
+
+  const showSlide = (idx, animate = true) => {
+    active = (idx + items.length) % items.length;
+    const item = items[active];
+
+    if (animate && shutterEl && !reduceMotion) {
+      shutterEl.classList.remove("is-blink");
+      void shutterEl.offsetWidth;
+      shutterEl.classList.add("is-blink");
+    }
+
+    if (bgImg && item.preview) bgImg.src = item.preview;
+    if (counterEl) counterEl.textContent = `▸ PLAY · ${String(active + 1).padStart(2, "0")} / ${String(items.length).padStart(2, "0")}`;
+    if (kickerEl) kickerEl.textContent = item.previewLabel || "WHAT SETS ME APART";
+    if (titleEl) titleEl.textContent = item.title;
+    if (descEl) descEl.textContent = item.desc;
+
+    numBtns.forEach((b, i) => b.classList.toggle("is-active", i === active));
   };
-  cards.forEach((card) => {
-    card.addEventListener("mouseenter", () => activate(card));
-    card.addEventListener("click", () => activate(card));
+
+  showSlide(0, false);
+
+  const step = (delta) => showSlide(active + delta, true);
+
+  $("#camPrevBtn")?.addEventListener("click", () => step(-1));
+  $("#camNextBtn")?.addEventListener("click", () => step(1));
+  $("#camSetBtn")?.addEventListener("click", () => step(1));
+  $("#camBarPrev")?.addEventListener("click", () => step(-1));
+  $("#camBarNext")?.addEventListener("click", () => step(1));
+  lcd.addEventListener("click", () => step(1));
+  lcd.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight" || e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      step(1);
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      step(-1);
+    }
   });
+  numBtns.forEach((b) => b.addEventListener("click", () => showSlide(Number(b.dataset.camIdx), true)));
 }
 
 function renderResume() {
   const chart = $("#impactChart");
   if (chart) {
-    chart.innerHTML = state.data.metrics
+    const standout = [
+      { value: "+98%", label: "Page Growth", detail: "Community Youth Org", jobOrg: "Community Youth Organization" },
+      { value: "+50%", label: "IG Lift · +2K", detail: "Five Sushi Brothers", jobOrg: "Five Sushi Brothers" },
+      { value: "+25%", label: "Social & Web", detail: "Coast Property Mgmt", jobOrg: "Coast Property Management" },
+      { value: "3.87", label: "BYU Marriott", detail: "BS Marketing · Apr 2026", jobOrg: "View AI" },
+    ];
+    chart.innerHTML = standout
       .map((m) => {
         const active = state.selectedMetricOrg && state.selectedMetricOrg === m.jobOrg;
         return `
-        <button class="impact-card ${active ? "is-selected" : ""}" type="button" data-metric-org="${m.jobOrg || ""}" data-cursor="EXPLORE">
-          <div class="impact-val">${m.value}</div>
-          <div class="impact-lbl">${m.label}</div>
-          <div class="impact-track"><span class="impact-bar-fill" style="--pct:${m.pct || 75}%"></span></div>
-          <div class="impact-det">${m.detail}</div>
+        <button class="impact-stat ${active ? "is-selected" : ""}" type="button" data-metric-org="${m.jobOrg}" data-cursor="VIEW">
+          <span class="impact-stat-val">${m.value}</span>
+          <span class="impact-stat-lbl">${m.label}</span>
+          <span class="impact-stat-det">${m.detail}</span>
         </button>`;
       })
       .join("");
@@ -264,10 +303,6 @@ function renderResume() {
       btn.addEventListener("click", () => {
         const org = btn.dataset.metricOrg;
         state.selectedMetricOrg = state.selectedMetricOrg === org ? "" : org;
-        if (state.selectedMetricOrg) {
-          state.resumeFilter = "all";
-          $$("#resumeFilters .tab-line").forEach((x) => x.classList.toggle("is-active", x.dataset.filter === "all"));
-        }
         renderResume();
         ScrollTrigger?.refresh();
       })
@@ -275,65 +310,65 @@ function renderResume() {
   }
 
   const r = state.data.resume;
+  const shortTag = {
+    "View AI": "Brand design, on-camera ad & NY B2B conference",
+    "Full Picture Productions": "Edikted × Tinder pop-up deck & trend pitching",
+    "Coast Property Management": "+25% social/web lift & owner outreach",
+    "Five Sushi Brothers": "+50% IG engagement & +2,000 followers",
+    "Crisp Catering": "+23% daily social growth & event ops",
+    "Community Youth Organization": "+98% Instagram engagement launch",
+  };
+
   $("#resumeExperience").innerHTML = r.experience
     .map((job, idx) => {
-      const hidden = state.resumeFilter !== "all" && !job.tags.includes(state.resumeFilter) ? "is-hidden" : "";
       const spotlit = state.selectedMetricOrg && state.selectedMetricOrg === job.org;
-      const openByDefault = spotlit;
       return `
-      <article class="exp-card ${hidden} ${spotlit ? "is-spotlit is-open" : ""}" data-exp-idx="${idx}">
-        <button class="exp-trigger" type="button" aria-expanded="${openByDefault ? "true" : "false"}">
-          <div class="exp-meta-row">
-            <span class="exp-date">${job.date} · ${job.loc}</span>
-            <span class="exp-toggle">${openByDefault ? "−" : "+"}</span>
-          </div>
-          <div class="exp-org">${job.org} ${job.orgSub ? `<small>(${job.orgSub})</small>` : ""}</div>
-          <div class="exp-role">${job.role}</div>
-          <p class="exp-preview">${job.bullets[0]}</p>
+      <article class="exp-row ${spotlit ? "is-spotlit is-open" : ""}" data-exp-idx="${idx}">
+        <button class="exp-row-btn" type="button" aria-expanded="${spotlit ? "true" : "false"}">
+          <span class="exp-row-date">${job.date}</span>
+          <span class="exp-row-main"><strong>${job.org}</strong> <em>· ${job.role}</em></span>
+          <span class="exp-row-win">${shortTag[job.org] || job.bullets[0]}</span>
+          <span class="exp-row-plus">${spotlit ? "−" : "+"}</span>
         </button>
-        <div class="exp-details">
+        <div class="exp-row-body">
+          <div class="exp-row-loc">${job.loc}${job.orgSub ? ` · ${job.orgSub}` : ""}</div>
           <ul class="exp-bullets">${job.bullets.map((b) => `<li>${b}</li>`).join("")}</ul>
         </div>
       </article>`;
     })
     .join("");
 
-  $$(".exp-trigger", $("#resumeExperience")).forEach((btn) =>
+  $$(".exp-row-btn", $("#resumeExperience")).forEach((btn) =>
     btn.addEventListener("click", () => {
-      const card = btn.closest(".exp-card");
-      const open = card.classList.toggle("is-open");
+      const row = btn.closest(".exp-row");
+      const open = row.classList.toggle("is-open");
       btn.setAttribute("aria-expanded", String(open));
-      btn.querySelector(".exp-toggle").textContent = open ? "−" : "+";
+      btn.querySelector(".exp-row-plus").textContent = open ? "−" : "+";
       ScrollTrigger?.refresh();
     })
   );
 
   const meta = $("#resumeMetaStrip");
   if (meta) {
-    const eduHtml = r.education
-      .map(
-        (ed) => `
-        <div class="meta-edu-item">
-          <strong>${ed.org}</strong>
-          <div class="meta-edu-role">${ed.role} · <span>${ed.date}</span></div>
-          <ul class="exp-bullets">${ed.bullets.map((b) => `<li>${b}</li>`).join("")}</ul>
-        </div>`
-      )
-      .join("");
+    const coreTools = [
+      "Canva",
+      "Adobe Illustrator",
+      "TikTok & Instagram",
+      "AI Content Tools",
+      "Pitch Decks",
+      "Events & Outreach",
+      "Interactive Web",
+      "SQL · Tableau · Excel",
+    ];
     meta.innerHTML = `
-      <div class="meta-box meta-box--edu">
+      <div class="foot-strip-col">
         <div class="meta-kicker">EDUCATION</div>
-        ${eduHtml}
+        <p class="foot-edu-line"><strong>Brigham Young University, Marriott School of Business</strong> — BS Marketing (Apr 2026) · 3.87 GPA · Dean's List</p>
+        <p class="foot-edu-line"><strong>Europe Study Abroad</strong> — Analyzed marketing strategies across 9 companies in Italy, England &amp; France</p>
       </div>
-      <div class="meta-box meta-box--tools">
-        <div class="meta-kicker">CREATIVE &amp; AI TOOLKIT</div>
-        <div class="meta-pills">${r.skills.creative.split(",").map((s) => `<span class="meta-pill">${s.trim()}</span>`).join("")}</div>
-      </div>
-      <div class="meta-box meta-box--vibe">
-        <div class="meta-vibe-thumb"><img src="media/pasted/zebra-anthuriums.jpg" alt="" loading="lazy" /></div>
-        <div class="meta-kicker">ANALYTICS &amp; INTERESTS</div>
-        <p class="meta-txt"><b>Technical:</b> ${r.skills.analytics}</p>
-        <p class="meta-txt"><b>Interests:</b> ${r.skills.interests}</p>
+      <div class="foot-strip-col">
+        <div class="meta-kicker">CORE TOOLKIT</div>
+        <div class="meta-pills">${coreTools.map((s) => `<span class="meta-pill">${s}</span>`).join("")}</div>
       </div>`;
   }
 }
