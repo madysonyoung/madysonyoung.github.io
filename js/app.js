@@ -101,31 +101,7 @@ function renderAbout() {
 }
 
 function renderEthos() {
-  const e = state.data.ethos;
-  const hot = new Set(["taste", "favorite", "creators", "brand"]);
-  const teal = new Set(["attention", "design", "positioning", "back"]);
-  $("#manifesto").innerHTML = e.statement
-    .split(/\s+/)
-    .map((w) => {
-      const k = w.toLowerCase().replace(/[^a-z]/g, "");
-      return `<span class="w${hot.has(k) ? " is-hot" : teal.has(k) ? " is-teal" : ""}">${w}</span>`;
-    })
-    .join(" ");
-
-  const rots = [-3, 2, -1.5, 2.5, -2, 1.5];
-  $("#materialsGrid").innerHTML = e.materials
-    .map(
-      (m, i) => `
-      <figure class="mat-plate" style="--r:${rots[i % rots.length]}deg">
-        ${CLIP_SVG.replace('class="clip"', `class="clip" style="--clip-r:${i % 2 ? 8 : -6}deg"`)}
-        <div class="mat-plate-media" data-cursor="MATERIAL">
-          ${mediaTag(m.src, m.type, m.name)}
-          ${uploadSlot(`ethos.materials.${i}`, "Swap in a Pinterest save")}
-        </div>
-        <figcaption class="mat-plate-foot"><span>${m.code}</span><strong>${m.name}</strong></figcaption>
-      </figure>`
-    )
-    .join("");
+  // The Taste section removed per user direction.
 }
 
 function feedTile(t, ci, j) {
@@ -564,12 +540,6 @@ function initScroll() {
   gsap.from(".about .clip-photo", { y: 90, opacity: 0, rotation: (i) => [-10, 12, -8][i] || 0, duration: 1.1, stagger: 0.15, ease: "power3.out", scrollTrigger: { trigger: "#about", start: "top 75%", once: true } });
   gsap.from(".about-script", { clipPath: "inset(0 100% 0 0)", duration: 1.2, ease: "power2.inOut", scrollTrigger: { trigger: ".about-script", start: "top 85%", once: true } });
   gsap.from(".about .hero-left > *:not(.about-script)", { y: 24, opacity: 0, stagger: 0.08, duration: 0.7, ease: "power3.out", scrollTrigger: { trigger: ".about .hero-left", start: "top 80%", once: true } });
-
-  // Taste: words light up, plates unmask
-  gsap.to(".manifesto .w", { opacity: 1, stagger: 0.08, ease: "none", scrollTrigger: { trigger: "#manifesto", start: "top 90%", end: "top 35%", scrub: true } });
-  $$(".mat-plate").forEach((el, i) =>
-    gsap.from(el, { y: 50, opacity: 0, rotation: (i % 2 ? 10 : -10), duration: 0.9, delay: (i % 3) * 0.1, ease: "back.out(1.4)", scrollTrigger: { trigger: el, start: "top 92%", once: true } })
-  );
 
   // Generic reveals
   $$(".reveal-up").forEach((el) =>
