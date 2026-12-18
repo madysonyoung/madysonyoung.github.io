@@ -289,38 +289,38 @@
   "practice": [
     {
       "num": "01",
-      "preview": "media/pasted/zebra-anthuriums.jpg",
-      "previewLabel": "COMMERCIAL TASTE",
-      "title": "Strategy + Taste in One",
-      "desc": "I connect cultural trends to real sell-through, pricing, and brand equity—not just moodboards."
-    },
-    {
-      "num": "02",
-      "preview": "media/pasted/paris-cafe.jpg",
-      "previewLabel": "PROVEN METRICS",
-      "title": "Proven Organic Growth",
-      "desc": "Real results on the board: +98% page growth, +50% IG engagement, and +2,000 followers."
-    },
-    {
-      "num": "03",
       "preview": "media/pasted/zebra-turquoise.jpg",
       "previewLabel": "AGENCY + STARTUP",
       "title": "LA Agency & Startup Tested",
       "desc": "Pitched an Edikted × Tinder pop-up in LA and led brand content & NYC B2B events at a startup."
     },
     {
-      "num": "04",
+      "num": "02",
       "preview": "media/pasted/shoe-boxes.jpg",
       "previewLabel": "DESIGN + AI SPEED",
       "title": "Design & AI Execution Speed",
       "desc": "Illustrator, Canva, pitch decks, packaging mockups, and AI tools—shipping studio work fast."
     },
     {
-      "num": "05",
+      "num": "03",
       "preview": "media/pasted/turquoise-umbrellas.jpg",
       "previewLabel": "CREATIVE + DATA",
       "title": "Creative + Business Rigor",
       "desc": "3.87 BYU Marriott Marketing grad fluent in TikTok culture, influencer outreach, SQL, and Tableau."
+    },
+    {
+      "num": "04",
+      "preview": "media/pasted/zebra-anthuriums.jpg",
+      "previewLabel": "COMMERCIAL TASTE",
+      "title": "Strategy + Taste in One",
+      "desc": "I connect cultural trends to real sell-through, pricing, and brand equity—not just moodboards."
+    },
+    {
+      "num": "05",
+      "preview": "media/pasted/paris-cafe.jpg",
+      "previewLabel": "PROVEN METRICS",
+      "title": "Proven Organic Growth",
+      "desc": "Real results on the board: +98% page growth, +50% IG engagement, and +2,000 followers."
     }
   ],
   "metrics": [

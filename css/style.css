@@ -4028,8 +4028,8 @@ body.curator-active [data-editable] {
   align-items: center;
   gap: 10px;
   padding: 12px 24px;
-  background: #351552;
-  border: 1px solid #351552;
+  background: #4a0b12;
+  border: 1px solid #4a0b12;
   color: #fbf1a4;
   font-family: "Barlow Condensed", sans-serif;
   font-weight: 700;
@@ -4043,7 +4043,7 @@ body.curator-active [data-editable] {
 .res-pdf-btn:hover {
   background: #fbf1a4;
   border-color: #fbf1a4;
-  color: #351552;
+  color: #4a0b12;
   transform: translateY(-2px);
 }
 
@@ -4070,8 +4070,8 @@ body.curator-active [data-editable] {
 
 .res-stat-cell:hover,
 .res-stat-cell.is-selected {
-  background: #351552;
-  border-color: #351552;
+  background: #4a0b12;
+  border-color: #4a0b12;
   transform: translateY(-2px);
 }
 
@@ -4081,7 +4081,7 @@ body.curator-active [data-editable] {
   font-size: clamp(2.15rem, 3.2vw, 2.85rem);
   line-height: 0.92;
   letter-spacing: 0.01em;
-  color: #351552;
+  color: #4a0b12;
 }
 
 .res-stat-cell:hover .res-stat-num,
@@ -4144,7 +4144,7 @@ body.curator-active [data-editable] {
   font-size: 15.5px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #351552;
+  color: #4a0b12;
 }
 
 .res-tool-list {
@@ -4162,13 +4162,13 @@ body.curator-active [data-editable] {
   font-size: 13px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #351552;
+  color: #4a0b12;
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .res-tool-chip:hover {
-  background: #351552;
-  border-color: #351552;
+  background: #4a0b12;
+  border-color: #4a0b12;
   color: #fbf1a4;
 }
 
@@ -4257,8 +4257,8 @@ body.curator-active [data-editable] {
 
 .res-entry:hover .res-entry-toggle,
 .res-entry.is-open .res-entry-toggle {
-  background: #351552;
-  border-color: #351552;
+  background: #4a0b12;
+  border-color: #4a0b12;
   color: #fbf1a4;
 }
 
@@ -4276,7 +4276,7 @@ body.curator-active [data-editable] {
   line-height: 1;
   letter-spacing: 0.03em;
   text-transform: uppercase;
-  color: #351552;
+  color: #4a0b12;
 }
 
 .res-entry-role {
