@@ -4076,11 +4076,11 @@ body.curator-active [data-editable] {
   position: relative;
   padding: clamp(64px, 7.5vw, 102px) 0;
   background:
-    radial-gradient(ellipse 56% 52% at 14% 22%, rgba(206, 46, 118, 0.76) 0%, rgba(226, 86, 152, 0.32) 45%, transparent 74%),
-    radial-gradient(ellipse 46% 44% at 38% 68%, rgba(255, 242, 248, 0.94) 0%, rgba(255, 214, 234, 0.46) 48%, transparent 76%),
+    radial-gradient(ellipse 56% 52% at 14% 22%, rgba(206, 46, 118, 0.78) 0%, rgba(226, 86, 152, 0.34) 45%, transparent 74%),
+    radial-gradient(ellipse 42% 38% at 16% 64%, rgba(198, 42, 112, 0.52) 0%, rgba(224, 84, 148, 0.22) 52%, transparent 78%),
+    radial-gradient(ellipse 46% 44% at 44% 58%, rgba(255, 242, 248, 0.94) 0%, rgba(255, 214, 234, 0.46) 48%, transparent 76%),
     radial-gradient(ellipse 52% 48% at 88% 16%, rgba(214, 58, 130, 0.72) 0%, rgba(240, 118, 174, 0.28) 48%, transparent 74%),
     radial-gradient(ellipse 50% 48% at 84% 88%, rgba(255, 236, 245, 0.9) 0%, transparent 72%),
-    radial-gradient(ellipse 44% 40% at 10% 94%, rgba(186, 36, 104, 0.56) 0%, transparent 70%),
     linear-gradient(145deg, #f095bf 0%, #f8c6de 46%, #e87cb0 100%);
   color: #230a16;
   border-bottom: 0;
@@ -4169,12 +4169,15 @@ body.curator-active [data-editable] {
 }
 
 .res-pdf-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   gap: 10px;
   padding: 12px 24px;
-  background: #4a0b12;
-  border: 1px solid #4a0b12;
+  background: #21070d;
+  border: 1px solid #380b15;
   color: #fbf1a4;
   font-family: "Barlow Condensed", sans-serif;
   font-weight: 700;
@@ -4182,14 +4185,32 @@ body.curator-active [data-editable] {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   margin-bottom: 26px;
+  text-shadow: 0 1px 6px rgba(18, 4, 8, 0.72);
   transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s var(--ease);
+}
+
+.res-pdf-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("../media/zebra-texture.jpg") center / 190px auto repeat;
+  filter: grayscale(1) contrast(1.08);
+  opacity: 0.26;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
 }
 
 .res-pdf-btn:hover {
   background: #fbf1a4;
   border-color: #fbf1a4;
   color: #4a0b12;
+  text-shadow: none;
   transform: translateY(-2px);
+}
+
+.res-pdf-btn:hover::before {
+  opacity: 0;
 }
 
 /* 2x2 Modern Skinny Bold Metric Highlights */
@@ -4276,10 +4297,11 @@ body.curator-active [data-editable] {
 
 .res-side-text {
   font-family: "Jost", sans-serif;
-  font-weight: 400;
+  font-weight: 500;
   font-size: 13.8px;
   line-height: 1.48;
-  color: #3d1d2d;
+  color: #fde8f0;
+  text-shadow: 0 1px 6px rgba(96, 12, 50, 0.58), 0 0 12px rgba(132, 18, 68, 0.34);
 }
 
 .res-side-text + .res-side-text { margin-top: 8px; }
@@ -4290,6 +4312,7 @@ body.curator-active [data-editable] {
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: #4a0b12;
+  text-shadow: none;
 }
 
 .res-tool-list {
@@ -4317,14 +4340,28 @@ body.curator-active [data-editable] {
   color: #fbf1a4;
 }
 
-/* Right Column: Modern Skinny Bold Career Timeline */
+/* Right Column: Modern Skinny Bold Career Timeline (Super Faded Zebra Watermark) */
 .res-timeline-col {
-  background: rgba(255, 251, 253, 0.8);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: rgba(255, 251, 253, 0.88);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border: 1px solid rgba(158, 26, 88, 0.2);
   padding: clamp(22px, 3vw, 34px);
   box-shadow: 0 20px 50px rgba(118, 22, 66, 0.12);
+}
+
+.res-timeline-col::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("../media/zebra-texture.jpg") center / cover no-repeat;
+  filter: grayscale(1) contrast(1.05);
+  opacity: 0.075;
+  pointer-events: none;
 }
 
 .res-col-head {
