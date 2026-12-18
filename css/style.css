@@ -2170,7 +2170,7 @@ body.drawer-open .drawer { transform: translateY(0); pointer-events: auto; }
 
 .cover-script {
   font-family: var(--font-script);
-  font-size: clamp(3.2rem, 8.4vw, 8rem);
+  font-size: clamp(4.2rem, 10.6vw, 10.2rem);
   line-height: 1;
   color: var(--gold);
   transform: rotate(-6deg);
@@ -2710,7 +2710,7 @@ body.drawer-open .drawer { transform: translateY(0); pointer-events: auto; }
 @media (max-width: 720px) {
   .cover-media img, .cover-media video { object-position: 50% 44%; }
   .cover-row { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px; padding-top: 2vh; }
-  .cover-script { font-size: clamp(2.8rem, 15vw, 4rem); text-shadow: 0 3px 18px rgba(30, 4, 8, 0.94), 0 1px 5px rgba(30, 4, 8, 0.88); }
+  .cover-script { font-size: clamp(3.6rem, 18vw, 5.2rem); text-shadow: 0 3px 18px rgba(30, 4, 8, 0.94), 0 1px 5px rgba(30, 4, 8, 0.88); }
   .cover-caps { font-size: 1.25rem; letter-spacing: 0.14em; text-align: left; display: flex; align-items: center; gap: 10px; padding-left: 6px; }
   .cover-caps span { display: inline; }
   .cover-foot { flex-direction: column; align-items: flex-start; gap: 8px; padding-right: 0; }
