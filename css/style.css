@@ -4126,7 +4126,7 @@ body.curator-active [data-editable] {
   text-shadow:
     0 4px 22px rgba(108, 14, 58, 0.46),
     0 1px 3px rgba(84, 10, 44, 0.36);
-  margin: 6px 0 34px;
+  margin: 2px 0 14px;
 }
 
 .res-serif-title .res-t1 {
@@ -4514,7 +4514,7 @@ body.curator-active [data-editable] {
 .inquiry--digicam .inquiry-title em { color: #fbf1a4; }
 
 .inquiry--digicam .inquiry-sub {
-  color: rgba(255, 246, 242, 0.84);
+  color: #fde8f0;
   max-width: 440px;
   margin-bottom: 24px;
 }
@@ -4576,14 +4576,19 @@ body.curator-active [data-editable] {
   color: rgba(253, 232, 240, 0.78);
 }
 
+.digicam-zebra-frame {
+  padding: 4px;
+  background: url("../media/zebra-texture.jpg") center / 210px repeat;
+  box-shadow: 0 26px 60px rgba(4, 9, 20, 0.55);
+}
+
 .digicam-stage {
   position: relative;
   width: 100%;
   aspect-ratio: 920 / 640;
   background: #121d33;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 26px 60px rgba(4, 9, 20, 0.55);
+  border: 0;
   container-type: inline-size;
 }
 
@@ -4763,8 +4768,8 @@ body.curator-active [data-editable] {
 }
 
 .cam-ctrl-arrow:hover {
-  background: #fbf1a4;
-  border-color: #fbf1a4;
+  background: #fde8f0;
+  border-color: #fde8f0;
   color: #121d33;
 }
 
@@ -4779,17 +4784,19 @@ body.curator-active [data-editable] {
   height: 30px;
   border: 1px solid rgba(255, 246, 242, 0.22);
   background: rgba(255, 255, 255, 0.04);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  color: rgba(253, 232, 240, 0.78);
+  font-family: "Jost", "Manrope", sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: rgba(253, 232, 240, 0.82);
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .cam-ctrl-num:hover,
 .cam-ctrl-num.is-active {
-  background: #fbf1a4;
-  border-color: #fbf1a4;
+  background: #fde8f0;
+  border-color: #fde8f0;
   color: #121d33;
   font-weight: 600;
 }

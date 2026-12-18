@@ -3,7 +3,7 @@
   --font-display: "Syne", "Helvetica Neue", Arial, sans-serif;
   --font-script: "Pinyon Script", "Snell Roundhand", cursive;
   --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
-  --font-mono: "DM Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-mono: "Jost", "Manrope", sans-serif;
 
   /* Default: CLOSET (moody cherry red, Y2K pop of color) */
   --bg: #4a0b12;
