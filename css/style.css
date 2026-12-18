@@ -3803,6 +3803,10 @@ body.curator-active [data-editable] {
   font-weight: 500;
 }
 
+.book-room-bar .room-coord {
+  color: rgba(24, 23, 22, 0.78);
+}
+
 .book-stage-wrap {
   width: 100%;
   display: flex;
