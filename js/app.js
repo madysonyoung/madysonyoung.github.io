@@ -158,7 +158,7 @@ function renderWork() {
             ${item.lines.map((l) => `<span>${l}</span>`).join("")}
           </a>
           <a href="${item.page}" class="book-photo-link" data-cursor="${item.cursor}" aria-label="Open ${item.alt} full campaign">
-            <img src="${item.src}" alt="${item.alt}" style="object-position:${item.objectPosition || "center"}" loading="lazy" />
+            <img src="${item.src}" alt="${item.alt}" style="object-position:${item.objectPosition || "center"};--img-scale:${item.scale || 1};transform-origin:${item.transformOrigin || "center"}" loading="lazy" />
             <span class="book-open-cue">OPEN ↗</span>
           </a>
         </div>`

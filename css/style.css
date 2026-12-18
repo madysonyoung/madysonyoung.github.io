@@ -4033,6 +4033,7 @@ body.curator-active [data-editable] {
   object-fit: cover;
   mix-blend-mode: multiply;
   filter: contrast(0.94) saturate(0.84) brightness(0.99) sepia(0.06);
+  transform: scale(var(--img-scale, 1));
   transition: transform 0.5s var(--ease), filter 0.3s ease;
 }
 
@@ -4044,7 +4045,7 @@ body.curator-active [data-editable] {
 .book-entry:hover .book-photo-link img,
 .book-entry.is-group-hover .book-photo-link img {
   filter: contrast(1.02) saturate(1.04) brightness(1.01) sepia(0);
-  transform: scale(1.028);
+  transform: scale(calc(var(--img-scale, 1) * 1.03));
 }
 
 .book-open-cue {
