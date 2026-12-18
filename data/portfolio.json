@@ -85,11 +85,10 @@
         "page": "campaign-ugg-levis.html",
         "src": "media/campaigns/ugg-levis-boot-hero.jpg",
         "objectPosition": "center 88%",
-        "alt": "UGG x Levi's 501 Concho Platform Boot",
+        "alt": "UGG x Levi's 501 Concho Platform Boots",
         "lines": [
           "[ 01 · UGG × LEVI'S ]",
-          "501® CONCHO BOOT",
-          "BRAND COLLAB"
+          "501® CONCHO BOOTS"
         ]
       },
       {
@@ -98,12 +97,11 @@
         "cursor": "RHODE",
         "page": "campaign-rhode.html",
         "src": "media/campaigns/rhode-mask-hero.jpg",
-        "objectPosition": "center 24%",
-        "alt": "rhode yacht club Peptide Glazing Mask",
+        "objectPosition": "center 22%",
+        "alt": "rhode Peptide Glazing Face Mask",
         "lines": [
-          "[ 02 · RHODE YACHT CLUB ]",
-          "PEPTIDE GLAZING MASK",
-          "SUMMER LAUNCH"
+          "[ 02 · RHODE ]",
+          "PEPTIDE GLAZING MASK"
         ]
       },
       {
@@ -113,26 +111,25 @@
         "page": "campaign-bloom.html",
         "src": "media/campaigns/bloom-carousel-hero.jpg",
         "objectPosition": "center 64%",
-        "alt": "12 Days of Bloom Aura-Festive 2-Tier Rotating Carousel",
+        "alt": "12 Days of Bloom Holiday Advent Calendar",
         "lines": [
-          "[ 03 · 12 DAYS OF BLOOM ]",
-          "ROTATING CAROUSEL",
-          "HOLIDAY ADVENT"
+          "[ 03 · BLOOM ]",
+          "12 DAYS ADVENT"
         ]
       }
     ],
     "right": [
       {
-        "id": "book-ugg-pr",
+        "id": "book-ugg-slippers",
         "group": "ugg-levis",
         "cursor": "UGG × LEVI'S",
         "page": "campaign-ugg-levis.html",
-        "src": "media/campaigns/ugg-levis-pr-boots.jpg",
-        "objectPosition": "center 48%",
-        "alt": "UGG x Levi's Belted Cream Shearling PR Trunk",
+        "src": "media/campaigns/ugg-levis-slippers-hero.jpg",
+        "objectPosition": "center 94%",
+        "alt": "UGG x Levi's 501 Denim Platform Slippers",
         "lines": [
-          "[ PR UNBOXING · LOT 501 ]",
-          "BELTED SHEARLING TRUNK"
+          "[ 01 · UGG × LEVI'S ]",
+          "501® DENIM SLIPPERS"
         ]
       },
       {
@@ -140,11 +137,11 @@
         "group": "rhode",
         "cursor": "RHODE",
         "page": "campaign-rhode.html",
-        "src": "media/campaigns/rhode-spf-clothesline.jpg",
-        "objectPosition": "center 44%",
-        "alt": "rhode Glazing Mist SPF 50 on seaside bikini clothesline",
+        "src": "media/campaigns/rhode-spf-ledge.jpg",
+        "objectPosition": "center 64%",
+        "alt": "rhode Glazing Mist SPF 50",
         "lines": [
-          "[ 35MM EURO FILM ]",
+          "[ 02 · RHODE ]",
           "GLAZING MIST SPF 50"
         ]
       },
@@ -154,11 +151,11 @@
         "cursor": "BLOOM",
         "page": "campaign-bloom.html",
         "src": "media/campaigns/bloom-cans-snow.jpg",
-        "objectPosition": "center 62%",
-        "alt": "Bloom 3 Exclusive Holiday Cans in Snow",
+        "objectPosition": "center 60%",
+        "alt": "Bloom 3 Exclusive Holiday Cans",
         "lines": [
-          "[ LIMITED HOLIDAY CANS ]",
-          "CRANBERRY · POM · FROST"
+          "[ 03 · BLOOM ]",
+          "HOLIDAY FLAVOR TRIO"
         ]
       }
     ]
@@ -248,9 +245,9 @@
       "type": "image"
     },
     "magazine": {
-      "label": "[ VISUAL ARCHIVE · PRINT & LAYOUT ]",
-      "caption": "Translating tactile magazine spreads, typography, and color stories into brand decks and social feeds",
-      "src": "media/pasted/editorial-magazine.jpg",
+      "label": "[ VISUAL ARCHIVE · WINDOW & STYLING ]",
+      "caption": "Translating vintage silhouettes, tactile fabrics, and color stories into brand worlds and social direction",
+      "src": "media/pasted/dresses-window.jpg",
       "type": "image"
     }
   },
