@@ -322,6 +322,28 @@ function renderResume() {
     "Community Youth Organization": "Founded and scaled an Instagram awareness channel with +98% engagement growth.",
   };
 
+  const highlightBullet = (text) => {
+    const keyTerms = [
+      "B2B leads",
+      "Canva and AI content generation tools",
+      "promotional advertisement",
+      "New York dental conference",
+      "multiple B2B clients",
+      "Edikted x Tinder pop-up campaign",
+      "Adobe Illustrator, Canva, TikTok, and Instagram",
+      "daily media trends",
+      "25%",
+      "local realtors and homeowners",
+      "50%",
+      "2,000+ followers",
+      "brand awareness and sales growth",
+      "23%",
+      "98%",
+    ];
+    const pattern = new RegExp(`(${keyTerms.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`, "g");
+    return text.replace(pattern, "<strong>$1</strong>");
+  };
+
   $("#resumeExperience").innerHTML = r.experience
     .map((job, idx) => {
       const spotlit = state.selectedMetricOrg && state.selectedMetricOrg === job.org;
@@ -340,7 +362,7 @@ function renderResume() {
         </button>
         <div class="res-entry-details">
           ${job.orgSub ? `<div class="res-entry-sub">${job.orgSub}</div>` : ""}
-          <ul class="res-entry-bullets">${job.bullets.map((b) => `<li>${b}</li>`).join("")}</ul>
+          <ul class="res-entry-bullets">${job.bullets.map((b) => `<li>${highlightBullet(b)}</li>`).join("")}</ul>
         </div>
       </article>`;
     })

@@ -4112,8 +4112,9 @@ body.curator-active [data-editable] {
 }
 
 .res-serif-title {
-  display: inline-flex;
+  display: flex;
   flex-direction: column;
+  width: fit-content;
   font-family: var(--font-script);
   font-weight: 400;
   font-size: clamp(3.3rem, 5.5vw, 5.15rem);
@@ -4125,7 +4126,7 @@ body.curator-active [data-editable] {
   text-shadow:
     0 4px 22px rgba(108, 14, 58, 0.46),
     0 1px 3px rgba(84, 10, 44, 0.36);
-  margin: 6px 0 32px;
+  margin: 6px 0 34px;
 }
 
 .res-serif-title .res-t1 {
@@ -4253,10 +4254,10 @@ body.curator-active [data-editable] {
 
 .res-side-text {
   font-family: "Jost", sans-serif;
-  font-weight: 500;
-  font-size: 14px;
+  font-weight: 400;
+  font-size: 13.8px;
   line-height: 1.48;
-  color: #7c1444;
+  color: #3d1d2d;
 }
 
 .res-side-text + .res-side-text { margin-top: 8px; }
@@ -4403,19 +4404,19 @@ body.curator-active [data-editable] {
 
 .res-entry-role {
   font-family: "Barlow Condensed", sans-serif;
-  font-weight: 600;
+  font-weight: 700;
   font-size: clamp(1.1rem, 1.45vw, 1.28rem);
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #9e1a58;
+  color: #148b99;
 }
 
 .res-entry-summary {
   font-family: "Jost", sans-serif;
-  font-weight: 500;
-  font-size: 14.5px;
-  line-height: 1.48;
-  color: #9e1a58;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.46;
+  color: #3d2430;
 }
 
 .res-entry-details {
@@ -4429,10 +4430,10 @@ body.curator-active [data-editable] {
   font-family: "Barlow Condensed", sans-serif;
   font-weight: 700;
   font-size: 12px;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #9e1a58;
-  margin-bottom: 6px;
+  margin-bottom: 7px;
 }
 
 .res-entry-bullets {
@@ -4446,11 +4447,16 @@ body.curator-active [data-editable] {
   position: relative;
   padding-left: 12px;
   font-family: "Jost", sans-serif;
-  font-weight: 500;
+  font-weight: 400;
   font-size: 12.2px;
-  line-height: 1.42;
+  line-height: 1.44;
   letter-spacing: -0.006em;
-  color: #8f1650;
+  color: #3a202c;
+}
+
+.res-entry-bullets li strong {
+  font-weight: 600;
+  color: #137f8c;
 }
 
 .res-entry-bullets li::before {
@@ -4460,7 +4466,7 @@ body.curator-active [data-editable] {
   top: 8px;
   width: 5px;
   height: 1.5px;
-  background: #9e1a58;
+  background: #148b99;
 }
 
 @media (max-width: 960px) {
@@ -4522,8 +4528,8 @@ body.curator-active [data-editable] {
 }
 
 .arch-btn--silver:hover {
-  background: #e2e6ee;
-  border-color: #e2e6ee;
+  background: #fde8f0;
+  border-color: #fde8f0;
   color: #121d33;
 }
 
