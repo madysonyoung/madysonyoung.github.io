@@ -69,59 +69,60 @@ function renderCover() {
 
 const CLIP_SVG = `<svg class="clip clip--gem" viewBox="0 0 64 64" aria-hidden="true">
   <defs>
-    <radialGradient id="pearlGemCore" cx="38%" cy="32%" r="68%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
-      <stop offset="34%" stop-color="#f7fbff" stop-opacity="0.72"/>
-      <stop offset="68%" stop-color="#f9eff5" stop-opacity="0.58"/>
-      <stop offset="100%" stop-color="#dfe9f0" stop-opacity="0.78"/>
+    <radialGradient id="pearlGemCore" cx="36%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.98"/>
+      <stop offset="38%" stop-color="#f2f8fc" stop-opacity="0.72"/>
+      <stop offset="72%" stop-color="#f7edf4" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#cad6e2" stop-opacity="0.88"/>
     </radialGradient>
-    <linearGradient id="pearlGemBevelTop" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="pearlGemTable" x1="12%" y1="8%" x2="88%" y2="92%">
       <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
-      <stop offset="55%" stop-color="#eaf6fa" stop-opacity="0.45"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="44%" stop-color="#ffffff" stop-opacity="0.46"/>
+      <stop offset="76%" stop-color="#fdebf4" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#d5eef6" stop-opacity="0.86"/>
     </linearGradient>
-    <linearGradient id="pearlGemBevelBot" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.16"/>
-      <stop offset="50%" stop-color="#e3d9e6" stop-opacity="0.34"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.88"/>
+    <linearGradient id="gemFacetDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8c9fae" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#5d6e7d" stop-opacity="0.34"/>
     </linearGradient>
-    <linearGradient id="pearlGemTable" x1="15%" y1="10%" x2="85%" y2="90%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>
-      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.38"/>
-      <stop offset="78%" stop-color="#fef4fa" stop-opacity="0.52"/>
-      <stop offset="100%" stop-color="#e8f7fa" stop-opacity="0.82"/>
+    <linearGradient id="gemFacetMid" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#b5c6d6" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.85"/>
     </linearGradient>
   </defs>
-  <!-- Outer modern octagonal crystal body -->
-  <polygon points="21,6 43,6 58,21 58,43 43,58 21,58 6,43 6,21" fill="url(#pearlGemCore)" stroke="rgba(255,255,255,0.92)" stroke-width="1.3"/>
-  <!-- Crown faceted bevels -->
-  <polygon points="21,6 43,6 39,17 25,17" fill="url(#pearlGemBevelTop)"/>
-  <polygon points="43,6 58,21 47,25 39,17" fill="rgba(255,255,255,0.72)"/>
-  <polygon points="58,21 58,43 47,39 47,25" fill="rgba(220,238,246,0.44)"/>
-  <polygon points="58,43 43,58 39,47 47,39" fill="url(#pearlGemBevelBot)"/>
-  <polygon points="43,58 21,58 25,47 39,47" fill="rgba(246,232,242,0.52)"/>
-  <polygon points="21,58 6,43 17,39 25,47" fill="rgba(218,228,236,0.42)"/>
-  <polygon points="6,43 6,21 17,25 17,39" fill="rgba(255,255,255,0.68)"/>
-  <polygon points="6,21 21,6 25,17 17,25" fill="rgba(255,255,255,0.88)"/>
-  <!-- Inner clear pearly table facet -->
-  <polygon points="25,17 39,17 47,25 47,39 39,47 25,47 17,39 17,25" fill="url(#pearlGemTable)" stroke="rgba(255,255,255,0.86)" stroke-width="0.95"/>
-  <!-- Subtle architectural facet lines -->
-  <g stroke="rgba(255,255,255,0.72)" stroke-width="0.7" fill="none">
-    <line x1="21" y1="6" x2="25" y2="17"/>
-    <line x1="43" y1="6" x2="39" y2="17"/>
-    <line x1="58" y1="21" x2="47" y2="25"/>
-    <line x1="58" y1="43" x2="47" y2="39"/>
-    <line x1="43" y1="58" x2="39" y2="47"/>
-    <line x1="21" y1="58" x2="25" y2="47"/>
-    <line x1="6" y1="43" x2="17" y2="39"/>
-    <line x1="6" y1="21" x2="17" y2="25"/>
+  <!-- Crisp modern faceted octagonal crystal gem -->
+  <polygon points="20,5 44,5 59,20 59,44 44,59 20,59 5,44 5,20" fill="url(#pearlGemCore)"/>
+  <!-- High-contrast translucent crystal facets (alternating light pearl & cool refractive glass) -->
+  <polygon points="20,5 44,5 39,17 25,17" fill="rgba(255,255,255,0.95)"/>
+  <polygon points="44,5 59,20 47,25 39,17" fill="url(#gemFacetMid)"/>
+  <polygon points="59,20 59,44 47,39 47,25" fill="url(#gemFacetDark)"/>
+  <polygon points="59,44 44,59 39,47 47,39" fill="rgba(214,228,240,0.68)"/>
+  <polygon points="44,59 20,59 25,47 39,47" fill="url(#gemFacetDark)"/>
+  <polygon points="20,59 5,44 17,39 25,47" fill="rgba(244,220,234,0.62)"/>
+  <polygon points="5,44 5,20 17,25 17,39" fill="url(#gemFacetMid)"/>
+  <polygon points="5,20 20,5 25,17 17,25" fill="rgba(255,255,255,0.92)"/>
+  <!-- Inner clear pearly table facet + diagonal internal refraction -->
+  <polygon points="25,17 39,17 47,25 47,39 39,47 25,47 17,39 17,25" fill="url(#pearlGemTable)" stroke="rgba(128,144,160,0.45)" stroke-width="0.95"/>
+  <polygon points="25,17 39,17 32,32 17,25" fill="rgba(255,255,255,0.58)"/>
+  <polygon points="47,25 47,39 39,47 32,32" fill="rgba(148,176,196,0.22)"/>
+  <!-- Crisp geometric facet ridges -->
+  <g stroke="rgba(104,118,132,0.46)" stroke-width="0.85" fill="none">
+    <line x1="20" y1="5" x2="25" y2="17"/>
+    <line x1="44" y1="5" x2="39" y2="17"/>
+    <line x1="59" y1="20" x2="47" y2="25"/>
+    <line x1="59" y1="44" x2="47" y2="39"/>
+    <line x1="44" y1="59" x2="39" y2="47"/>
+    <line x1="20" y1="59" x2="25" y2="47"/>
+    <line x1="5" y1="44" x2="17" y2="39"/>
+    <line x1="5" y1="20" x2="17" y2="25"/>
   </g>
-  <!-- Outer subtle crisp hairline border for light-background definition -->
-  <polygon points="21,6 43,6 58,21 58,43 43,58 21,58 6,43 6,21" fill="none" stroke="rgba(162,174,186,0.52)" stroke-width="0.9"/>
-  <!-- Crisp luminous pearl-crystal specular glints -->
-  <ellipse cx="26" cy="24" rx="5.5" ry="2.6" transform="rotate(-34 26 24)" fill="#ffffff" opacity="0.92"/>
-  <path d="M20 14 L21.2 17.8 L25 19 L21.2 20.2 L20 24 L18.8 20.2 L15 19 L18.8 17.8 Z" fill="#ffffff" opacity="0.96"/>
-  <circle cx="43" cy="43" r="1.8" fill="#ffffff" opacity="0.82"/>
+  <!-- Crisp pearly outer bezel + specular highlight rim -->
+  <polygon points="20,5 44,5 59,20 59,44 44,59 20,59 5,44 5,20" fill="none" stroke="rgba(112,126,142,0.58)" stroke-width="1.2"/>
+  <polyline points="6,20 20,6 44,6" fill="none" stroke="#ffffff" stroke-width="1.4" opacity="0.95"/>
+  <!-- Specular crystal glint + 4-point sparkle -->
+  <ellipse cx="26" cy="24" rx="5.2" ry="2.4" transform="rotate(-34 26 24)" fill="#ffffff" opacity="0.96"/>
+  <path d="M18 11 L19.4 15.6 L24 17 L19.4 18.4 L18 23 L16.6 18.4 L12 17 L16.6 15.6 Z" fill="#ffffff" opacity="0.98"/>
+  <circle cx="43" cy="43" r="1.9" fill="#ffffff" opacity="0.9"/>
 </svg>`;
 
 function clipPhoto(item, clipRot) {

@@ -2726,15 +2726,15 @@ body.drawer-open .drawer { transform: translateY(0); pointer-events: auto; }
    ========================================================= */
 .clip {
   position: absolute;
-  top: -17px;
+  top: -19px;
   left: 50%;
   z-index: 6;
-  width: 34px;
-  height: 34px;
+  width: 38px;
+  height: 38px;
   transform: translateX(-50%) rotate(var(--clip-r, 0deg));
   filter:
-    drop-shadow(0 6px 10px rgba(34, 24, 28, 0.22))
-    drop-shadow(0 1px 3px rgba(255, 255, 255, 0.85));
+    drop-shadow(0 6px 10px rgba(34, 24, 28, 0.28))
+    drop-shadow(0 1px 2px rgba(255, 255, 255, 0.9));
   pointer-events: none;
   transition: transform 0.55s var(--ease), filter 0.45s ease;
 }
