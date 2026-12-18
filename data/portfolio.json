@@ -78,73 +78,82 @@
   },
   "plates": [
     {
-      "id": "plate-collab-1",
+      "id": "plate-ugg-levis",
       "number": "PLATE 01",
       "accent": "fuchsia",
-      "category": "BRAND COLLABORATION · CONCEPT 01",
-      "org": "Upcoming Brand Collab · Curate Slot",
-      "title": "Collab Concept 01",
-      "summary": "Reserved for your first custom brand collaboration and marketing campaign concept. Drop your visuals, deck slides, or video straight into this hanging plate using Curator Mode.",
+      "category": "BRAND COLLABORATION · FALL DROP OCT 9",
+      "org": "UGG × Levi's · $165–$250 · 3 Finalized Creatives",
+      "title": "California Born. Built to Live In.",
+      "summary": "First-ever official UGG × Levi's footwear capsule turning proven DIY denim-UGG demand into a strictly light-wash vintage denim and cream shearling drop built for year-round women's DTC growth.",
       "tools": [
-        "Brand Strategy",
-        "Visual Direction",
-        "Creator Seeding",
-        "Launch Concept"
+        "Brand Collab",
+        "Product & PR Box",
+        "3-Phase GTM",
+        "SF + LA Pop-Up",
+        "300K+ Waitlist KPI"
       ],
       "highlights": [
-        "Ready for your own brand collaboration mockup, moodboard, and rollout plan",
-        "Tap this plate anytime to open the full visual case brief",
-        "Swap photo and copy directly in Curator Mode whenever you're ready"
+        "2-SKU tiering: 501® Concho Platform Boot ($250 hero) + smooth 501® Platform Clog ($165 sell-out engine)",
+        "Belted Cream Shearling PR Trunk creators unbuckle on TikTok (Boots & Slippers editions)",
+        "Dual-coast Denim Tailor & Shearling Bar pop-ups in SF Hayes Valley and LA Abbot Kinney"
       ],
-      "src": "media/pasted/backstage-polaroids.jpg",
+      "src": "media/campaigns/ugg-levis-boot-hero.jpg",
+      "objectPosition": "center 74%",
       "type": "image",
-      "caption": "[ COLLAB 01 · CLICK TO VIEW ]"
+      "caption": "[ BRAND COLLAB · 3 CREATIVES ]",
+      "page": "campaign-ugg-levis.html"
     },
     {
-      "id": "plate-collab-2",
+      "id": "plate-rhode",
       "number": "PLATE 02",
       "accent": "turquoise",
-      "category": "BRAND COLLABORATION · CONCEPT 02",
-      "org": "Upcoming Brand Collab · Curate Slot",
-      "title": "Collab Concept 02",
-      "summary": "Reserved for your second brand partnership, gifting drop, or experiential pop-up concept. Built to showcase how you pair taste with social momentum.",
+      "category": "PRODUCT LAUNCH · SUMMER DROP JUNE 12",
+      "org": "rhode · $28–$58 · 6 Finalized Creatives",
+      "title": "rhode yacht club — Glazed at Sea",
+      "summary": "Dual-SKU summer category expansion closing rhode's two largest post-e.l.f. whitespace gaps—daily SPF mist and a wearable monogrammed hydrogel mask—in a fresh Mediterranean ocean-blue color story.",
       "tools": [
-        "Partnerships",
-        "Experiential Pop-Up",
-        "Social Positioning",
-        "Creative Deck"
+        "Category Expansion",
+        "Packaging Continuity",
+        "Amalfi Brand Trip",
+        "Conflict Governance",
+        "6 Creatives"
       ],
       "highlights": [
-        "Showcase product storytelling, creator outreach, and event moments",
-        "Tap this plate anytime to open the full visual case brief",
-        "Drop in your custom visuals or deck slides via Curator Mode"
+        "Peptide Glazing Mask ($28 / 4-pack), Glazing Mist SPF 50 ($34), and $58 Yacht Club Duo bundle",
+        "2 sculptural beach PR boxes (Ocean Scallop Seashell & Plush Terry Cabana) + dual-track 35mm film",
+        "Amalfi sailing trip, UV-camera marina pop-ups, and real-world creator conflict screening"
       ],
-      "src": "media/pasted/shoe-boxes.jpg",
+      "src": "media/campaigns/rhode-mask-hero.jpg",
+      "objectPosition": "center 34%",
       "type": "image",
-      "caption": "[ COLLAB 02 · CLICK TO VIEW ]"
+      "caption": "[ PRODUCT LAUNCH · 6 CREATIVES ]",
+      "page": "campaign-rhode.html"
     },
     {
-      "id": "plate-collab-3",
+      "id": "plate-bloom",
       "number": "PLATE 03",
       "accent": "chartreuse",
-      "category": "SOCIAL GROWTH & COLLAB · CONCEPT 03",
-      "org": "Five Sushi Brothers (+50% / 2,000+) & Concept 03",
-      "title": "+50% Engagement & Collab Concept 03",
-      "summary": "Anchored by my +50% engagement and 2,000+ follower social growth revamp and ready for your third original brand collaboration mockup.",
+      "category": "HOLIDAY ADVENT · LAUNCH NOV 20",
+      "org": "Bloom Sparkling Energy · $39.99 · 2 Finalized Creatives",
+      "title": "12 Days of Bloom",
+      "summary": "Bloom's first official holiday advent calendar disrupting $100+ mini-sample beauty boxes with 12 full-size cans inside an Aura-Festive 2-Tier Rotating Carousel built for Target margin and 12-day TikTok virality.",
       "tools": [
-        "Instagram Strategy",
-        "Social Positioning",
-        "Content Direction",
-        "Analytics"
+        "Structural Packaging",
+        "Unit Economics",
+        "2-Tier PR Seeding",
+        "QR Flavor Vote",
+        "Target Exclusive"
       ],
       "highlights": [
-        "Increased Instagram engagement by 50% and added 2,000+ followers in four months",
-        "Directed visual cohesion and campaign cadence across the team",
-        "Ready to showcase your third custom brand collaboration concept"
+        "3 calendar-exclusive holiday flavors (Merry Cranberry, Pomegranate Berry, Crisp Winter Frost) + 9 core cans",
+        "$39.99 margin discipline: standard 12oz cans + lavender mini fridge reserved for 25 Flex PR creators",
+        "Dec 13–24 serialized openings, on-can QR vote for Q1 2027 release, and Grove LA / SoHo NYC Pop Shops"
       ],
-      "src": "media/party-flash.jpg",
+      "src": "media/campaigns/bloom-carousel-hero.jpg",
+      "objectPosition": "center 60%",
       "type": "image",
-      "caption": "[ COLLAB 03 · CLICK TO VIEW ]"
+      "caption": "[ HOLIDAY ADVENT · 2 CREATIVES ]",
+      "page": "campaign-bloom.html"
     }
   ],
   "editorial": {

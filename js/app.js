@@ -30,10 +30,11 @@ function showToast(msg) {
 /* ---------------- Helpers ---------------- */
 const isVideo = (src, type) => type === "video" || /\.(mp4|mov|webm|m4v)(\?|$)/i.test(src || "");
 
-function mediaTag(src, type, alt = "") {
+function mediaTag(src, type, alt = "", objectPosition = "") {
+  const posStyle = objectPosition ? ` style="object-position:${objectPosition}"` : "";
   return isVideo(src, type)
-    ? `<video src="${src}" muted loop playsinline autoplay></video>`
-    : `<img src="${src}" alt="${alt}" loading="lazy" />`;
+    ? `<video src="${src}" muted loop playsinline autoplay${posStyle}></video>`
+    : `<img src="${src}" alt="${alt}" loading="lazy"${posStyle} />`;
 }
 
 function uploadSlot(path, hint = "Click or drop a photo or video") {
@@ -169,11 +170,11 @@ function renderWork() {
     .map(
       (p, i) => `
       <article class="plate-card" data-accent="${p.accent}" data-caption="${p.caption || ""}" style="rotate:${i % 2 ? 1.4 : -1.2}deg">
-        <div class="plate-media is-clickable" data-cursor="OPEN COLLAB" data-open-plate="${p.id}">
-          ${mediaTag(p.src, p.type, p.title)}
-          ${uploadSlot(`plates.${i}`, "Drop your collab mockup visual")}
+        <div class="plate-media is-clickable" data-cursor="OPEN CAMPAIGN" data-open-plate="${p.id}" role="link" tabindex="0" aria-label="Open ${p.title} full campaign">
+          ${mediaTag(p.src, p.type, p.title, p.objectPosition || "")}
+          ${uploadSlot(`plates.${i}`, "Drop your campaign hero visual")}
           <span class="plate-num-tag">${p.number}</span>
-          <span class="plate-click-cue">OPEN COLLAB ↗</span>
+          <span class="plate-click-cue">OPEN CAMPAIGN ↗</span>
         </div>
         <div class="plate-info">
           <div>
@@ -186,10 +187,17 @@ function renderWork() {
           <div>
             <div class="tag-matrix">${p.tools.map((t) => `<span class="tag-sq">${t}</span>`).join("")}</div>
             <div class="plate-actions">
-              <button class="arch-btn arch-btn--fuchsia arch-btn--sm" type="button" data-open-plate="${p.id}" data-cursor="OPEN">
-                <span>OPEN COLLAB BRIEF</span>
-                <i data-lucide="arrow-up-right" style="width:13px;height:13px;"></i>
-              </button>
+              ${
+                p.page
+                  ? `<a class="arch-btn arch-btn--fuchsia arch-btn--sm" href="${p.page}" data-cursor="OPEN">
+                      <span>EXPLORE FULL CAMPAIGN</span>
+                      <i data-lucide="arrow-up-right" style="width:13px;height:13px;"></i>
+                    </a>`
+                  : `<button class="arch-btn arch-btn--fuchsia arch-btn--sm" type="button" data-open-plate="${p.id}" data-cursor="OPEN">
+                      <span>OPEN COLLAB BRIEF</span>
+                      <i data-lucide="arrow-up-right" style="width:13px;height:13px;"></i>
+                    </button>`
+              }
             </div>
           </div>
         </div>
@@ -197,13 +205,26 @@ function renderWork() {
     )
     .join("");
 
-  $$("[data-open-plate]", track).forEach((el) =>
-    el.addEventListener("click", () => {
-      if (document.body.classList.contains("curator-active") && el.classList.contains("plate-media")) return;
-      const p = state.data.plates.find((x) => x.id === el.dataset.openPlate);
-      if (p) openModal(p);
-    })
-  );
+  const handleOpenPlate = (el) => {
+    if (document.body.classList.contains("curator-active") && el.classList.contains("plate-media")) return;
+    const p = state.data.plates.find((x) => x.id === el.dataset.openPlate);
+    if (!p) return;
+    if (p.page) {
+      window.location.href = p.page;
+    } else {
+      openModal(p);
+    }
+  };
+
+  $$("[data-open-plate]", track).forEach((el) => {
+    el.addEventListener("click", () => handleOpenPlate(el));
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        handleOpenPlate(el);
+      }
+    });
+  });
   updateGalleryIndicator(0);
 }
 
@@ -768,7 +789,23 @@ async function boot() {
 
   initCurator({ state, rerender: rerenderAfterUpload, showToast });
   initScroll();
-  playIntro();
+
+  const initialHash = window.location.hash;
+  if (initialHash && initialHash !== "#top" && document.querySelector(initialHash)) {
+    $("#intro").style.display = "none";
+    document.body.classList.remove("is-locked");
+    showStatic();
+    requestAnimationFrame(() => {
+      const target = document.querySelector(initialHash);
+      ScrollTrigger?.refresh();
+      if (target) {
+        const y = target.getBoundingClientRect().top + window.scrollY - 66;
+        window.scrollTo({ top: Math.max(0, y), behavior: "instant" });
+      }
+    });
+  } else {
+    playIntro();
+  }
 }
 
 boot();
