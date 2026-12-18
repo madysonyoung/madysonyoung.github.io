@@ -93,8 +93,10 @@ function clipPhoto(item, path, hint, clipRot) {
 
 function renderAbout() {
   const a = state.data.about;
-  $("#heroStatement").textContent = a.statement;
-  $("#heroSub").textContent = a.subcopy;
+  const st = $("#heroStatement");
+  const sub = $("#heroSub");
+  if (st) st.textContent = a.statement;
+  if (sub) sub.textContent = a.subcopy;
   const focal = $("#heroFocal");
   if (focal && a.focal) {
     focal.innerHTML = clipPhoto(a.focal, "about.focal", "Swap your portrait", -6);
