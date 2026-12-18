@@ -162,21 +162,21 @@ function renderWork() {
     </div>
     <div class="book-flip-shadow" id="bookFlipShadow" aria-hidden="true"></div>
     <div class="book-leaf book-leaf--2" id="bookLeaf2">
-      <div class="leaf-face leaf-face--front">
+      <div class="leaf-face leaf-face--front" id="leaf2Front">
         ${rightPageHtml(c2, 1)}
         <div class="leaf-sheen" id="leaf2FrontSheen" aria-hidden="true"></div>
       </div>
-      <div class="leaf-face leaf-face--back">
+      <div class="leaf-face leaf-face--back" id="leaf2Back">
         ${leftPageHtml(c3, 2)}
         <div class="leaf-sheen" id="leaf2BackSheen" aria-hidden="true"></div>
       </div>
     </div>
     <div class="book-leaf book-leaf--1" id="bookLeaf1">
-      <div class="leaf-face leaf-face--front">
+      <div class="leaf-face leaf-face--front" id="leaf1Front">
         ${rightPageHtml(c1, 0)}
         <div class="leaf-sheen" id="leaf1FrontSheen" aria-hidden="true"></div>
       </div>
-      <div class="leaf-face leaf-face--back">
+      <div class="leaf-face leaf-face--back" id="leaf1Back">
         ${leftPageHtml(c2, 1)}
         <div class="leaf-sheen" id="leaf1BackSheen" aria-hidden="true"></div>
       </div>
@@ -621,9 +621,39 @@ function initScroll() {
   const chapterBtns = $$("[data-book-chapter]");
 
   if (bookRoom && leaf1 && leaf2) {
+    const baseLeft = $("#bookBaseLeft");
+    const baseRight = $("#bookBaseRight");
+    const leaf1Front = $("#leaf1Front");
+    const leaf1Back = $("#leaf1Back");
+    const leaf2Front = $("#leaf2Front");
+    const leaf2Back = $("#leaf2Back");
+    const l1f = $("#leaf1FrontSheen");
+    const l1b = $("#leaf1BackSheen");
+    const l2f = $("#leaf2FrontSheen");
+    const l2b = $("#leaf2BackSheen");
+
+    const setFaceVisible = (el, visible) => {
+      if (!el) return;
+      el.style.visibility = visible ? "visible" : "hidden";
+      el.style.opacity = visible ? "1" : "0";
+    };
+
     const syncBookState = (flip1Prog, flip2Prog) => {
       const f1 = Math.max(0, Math.min(1, flip1Prog));
       const f2 = Math.max(0, Math.min(1, flip2Prog));
+
+      // Lock 3D leaf rotation and face visibility to the exact same frame
+      leaf1.style.transform = `rotateY(${(-180 * f1).toFixed(3)}deg)`;
+      leaf2.style.transform = `rotateY(${(-180 * f2).toFixed(3)}deg)`;
+
+      // Explicitly hide back-facing faces at the exact -90deg (0.5) crossing
+      // and hide fully covered underlying pages so mirrored text can never bleed through
+      setFaceVisible(leaf1Front, f1 < 0.5);
+      setFaceVisible(leaf1Back, f1 >= 0.5 && f2 < 0.99);
+      setFaceVisible(leaf2Front, f1 > 0.001 && f2 < 0.5);
+      setFaceVisible(leaf2Back, f2 >= 0.5);
+      if (baseLeft) baseLeft.style.visibility = f1 < 0.99 ? "visible" : "hidden";
+      if (baseRight) baseRight.style.visibility = f2 > 0.001 ? "visible" : "hidden";
 
       // Physically accurate z-index stacking on spine pass (-90deg)
       const activeIdx = f2 >= 0.5 ? 2 : f1 >= 0.5 ? 1 : 0;
@@ -631,11 +661,11 @@ function initScroll() {
         leaf1.style.zIndex = "5";
         leaf2.style.zIndex = "3";
       } else if (activeIdx === 1) {
-        leaf1.style.zIndex = "3";
+        leaf1.style.zIndex = "4";
         leaf2.style.zIndex = "5";
       } else {
-        leaf1.style.zIndex = "2";
-        leaf2.style.zIndex = "5";
+        leaf1.style.zIndex = "3";
+        leaf2.style.zIndex = "6";
       }
 
       // Only active spread accepts clicks so underneath pages never intercept clicks
@@ -646,10 +676,6 @@ function initScroll() {
       // Dynamic realistic paper-turn sheen & cast spine shadow
       const s1 = Math.sin(f1 * Math.PI);
       const s2 = Math.sin(f2 * Math.PI);
-      const l1f = $("#leaf1FrontSheen");
-      const l1b = $("#leaf1BackSheen");
-      const l2f = $("#leaf2FrontSheen");
-      const l2b = $("#leaf2BackSheen");
       if (l1f) l1f.style.opacity = String((f1 < 0.5 ? s1 * 0.72 : 0).toFixed(3));
       if (l1b) l1b.style.opacity = String((f1 >= 0.5 ? s1 * 0.72 : 0).toFixed(3));
       if (l2f) l2f.style.opacity = String((f2 < 0.5 ? s2 * 0.72 : 0).toFixed(3));
@@ -701,12 +727,10 @@ function initScroll() {
     bookTl
       .to({}, { duration: 0.14 }, 0)
       // Page Flip 1: UGG x Levi's -> rhode yacht club (0.14 -> 0.44)
-      .to(leaf1, { rotationY: -180, duration: 0.3, ease: "power1.inOut" }, 0.14)
       .to(flipState, { f1: 1, duration: 0.3, ease: "power1.inOut" }, 0.14)
       // Breath on Spread 2 (0.44 -> 0.58)
       .to({}, { duration: 0.14 }, 0.44)
       // Page Flip 2: rhode yacht club -> 12 Days of Bloom (0.58 -> 0.88)
-      .to(leaf2, { rotationY: -180, duration: 0.3, ease: "power1.inOut" }, 0.58)
       .to(flipState, { f2: 1, duration: 0.3, ease: "power1.inOut" }, 0.58)
       // Breath on Spread 3 before unsticking down to masthead & Resume (0.88 -> 1.00)
       .to({}, { duration: 0.12 }, 0.88);
