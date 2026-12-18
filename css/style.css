@@ -2726,15 +2726,24 @@ body.drawer-open .drawer { transform: translateY(0); pointer-events: auto; }
    ========================================================= */
 .clip {
   position: absolute;
-  top: -22px;
+  top: -17px;
   left: 50%;
   z-index: 6;
-  width: 22px;
-  height: 58px;
-  color: #cfcbc4;
-  transform: translateX(-50%) rotate(var(--clip-r, 6deg));
-  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35));
+  width: 34px;
+  height: 34px;
+  transform: translateX(-50%) rotate(var(--clip-r, 0deg));
+  filter:
+    drop-shadow(0 6px 10px rgba(34, 24, 28, 0.22))
+    drop-shadow(0 1px 3px rgba(255, 255, 255, 0.85));
   pointer-events: none;
+  transition: transform 0.55s var(--ease), filter 0.45s ease;
+}
+
+.about-portrait:hover .clip--gem {
+  transform: translateX(-50%) rotate(calc(var(--clip-r, 0deg) + 8deg)) scale(1.06);
+  filter:
+    drop-shadow(0 8px 14px rgba(34, 24, 28, 0.24))
+    drop-shadow(0 0 10px rgba(255, 255, 255, 0.95));
 }
 
 .about-portrait-stage {
@@ -3061,7 +3070,11 @@ body.drawer-open .drawer { transform: translateY(0); pointer-events: auto; }
   color: #ffffff;
 }
 
-.room--silk .clip { color: #9c958b; filter: drop-shadow(0 2px 3px rgba(31, 23, 24, 0.25)); }
+.room--silk .clip {
+  filter:
+    drop-shadow(0 6px 11px rgba(31, 23, 24, 0.2))
+    drop-shadow(0 1px 4px rgba(255, 255, 255, 0.92));
+}
 
 /* =========================================================
    ROOM 06 · MODERN / MODEL EDITORIAL LOOKBOOK & REELS

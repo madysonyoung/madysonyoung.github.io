@@ -67,11 +67,66 @@ function renderCover() {
   $("#coverKicker").textContent = h.kicker;
 }
 
-const CLIP_SVG = `<svg class="clip" viewBox="0 0 24 64" aria-hidden="true"><path d="M8 22V9a4 4 0 0 1 8 0v39a6 6 0 0 1-12 0V15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+const CLIP_SVG = `<svg class="clip clip--gem" viewBox="0 0 64 64" aria-hidden="true">
+  <defs>
+    <radialGradient id="pearlGemCore" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
+      <stop offset="34%" stop-color="#f7fbff" stop-opacity="0.72"/>
+      <stop offset="68%" stop-color="#f9eff5" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#dfe9f0" stop-opacity="0.78"/>
+    </radialGradient>
+    <linearGradient id="pearlGemBevelTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
+      <stop offset="55%" stop-color="#eaf6fa" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.18"/>
+    </linearGradient>
+    <linearGradient id="pearlGemBevelBot" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="50%" stop-color="#e3d9e6" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.88"/>
+    </linearGradient>
+    <linearGradient id="pearlGemTable" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.38"/>
+      <stop offset="78%" stop-color="#fef4fa" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#e8f7fa" stop-opacity="0.82"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer modern octagonal crystal body -->
+  <polygon points="21,6 43,6 58,21 58,43 43,58 21,58 6,43 6,21" fill="url(#pearlGemCore)" stroke="rgba(255,255,255,0.92)" stroke-width="1.3"/>
+  <!-- Crown faceted bevels -->
+  <polygon points="21,6 43,6 39,17 25,17" fill="url(#pearlGemBevelTop)"/>
+  <polygon points="43,6 58,21 47,25 39,17" fill="rgba(255,255,255,0.72)"/>
+  <polygon points="58,21 58,43 47,39 47,25" fill="rgba(220,238,246,0.44)"/>
+  <polygon points="58,43 43,58 39,47 47,39" fill="url(#pearlGemBevelBot)"/>
+  <polygon points="43,58 21,58 25,47 39,47" fill="rgba(246,232,242,0.52)"/>
+  <polygon points="21,58 6,43 17,39 25,47" fill="rgba(218,228,236,0.42)"/>
+  <polygon points="6,43 6,21 17,25 17,39" fill="rgba(255,255,255,0.68)"/>
+  <polygon points="6,21 21,6 25,17 17,25" fill="rgba(255,255,255,0.88)"/>
+  <!-- Inner clear pearly table facet -->
+  <polygon points="25,17 39,17 47,25 47,39 39,47 25,47 17,39 17,25" fill="url(#pearlGemTable)" stroke="rgba(255,255,255,0.86)" stroke-width="0.95"/>
+  <!-- Subtle architectural facet lines -->
+  <g stroke="rgba(255,255,255,0.72)" stroke-width="0.7" fill="none">
+    <line x1="21" y1="6" x2="25" y2="17"/>
+    <line x1="43" y1="6" x2="39" y2="17"/>
+    <line x1="58" y1="21" x2="47" y2="25"/>
+    <line x1="58" y1="43" x2="47" y2="39"/>
+    <line x1="43" y1="58" x2="39" y2="47"/>
+    <line x1="21" y1="58" x2="25" y2="47"/>
+    <line x1="6" y1="43" x2="17" y2="39"/>
+    <line x1="6" y1="21" x2="17" y2="25"/>
+  </g>
+  <!-- Outer subtle crisp hairline border for light-background definition -->
+  <polygon points="21,6 43,6 58,21 58,43 43,58 21,58 6,43 6,21" fill="none" stroke="rgba(162,174,186,0.52)" stroke-width="0.9"/>
+  <!-- Crisp luminous pearl-crystal specular glints -->
+  <ellipse cx="26" cy="24" rx="5.5" ry="2.6" transform="rotate(-34 26 24)" fill="#ffffff" opacity="0.92"/>
+  <path d="M20 14 L21.2 17.8 L25 19 L21.2 20.2 L20 24 L18.8 20.2 L15 19 L18.8 17.8 Z" fill="#ffffff" opacity="0.96"/>
+  <circle cx="43" cy="43" r="1.8" fill="#ffffff" opacity="0.82"/>
+</svg>`;
 
 function clipPhoto(item, clipRot) {
   return `
-    ${CLIP_SVG.replace('class="clip"', `class="clip" style="--clip-r:${clipRot}deg"`)}
+    ${CLIP_SVG.replace('class="clip clip--gem"', `class="clip clip--gem" style="--clip-r:${clipRot}deg"`)}
     <div class="clip-media">
       ${mediaTag(item.src, item.type, item.label || "Madyson Young portrait")}
     </div>
@@ -86,7 +141,7 @@ function renderAbout() {
   if (sub) sub.textContent = a.subcopy;
   const focal = $("#heroFocal");
   if (focal && a.focal) {
-    focal.innerHTML = clipPhoto(a.focal, -6);
+    focal.innerHTML = clipPhoto(a.focal, 2);
   }
 }
 
