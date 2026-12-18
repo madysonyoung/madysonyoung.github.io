@@ -4322,22 +4322,44 @@ body.curator-active [data-editable] {
 }
 
 .res-tool-chip {
-  padding: 5px 11px;
-  background: rgba(255, 250, 253, 0.8);
-  border: 1px solid rgba(158, 26, 88, 0.24);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 6px 12px;
+  background: #21070d;
+  border: 1px solid #380b15;
   font-family: "Barlow Condensed", sans-serif;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 13px;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #4a0b12;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  color: #fbf1a4;
+  text-shadow: 0 1px 6px rgba(18, 4, 8, 0.72);
+  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.22s var(--ease);
+}
+
+.res-tool-chip::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("../media/zebra-texture.jpg") center / 170px auto repeat;
+  filter: grayscale(1) contrast(1.08);
+  opacity: 0.26;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
 }
 
 .res-tool-chip:hover {
-  background: #4a0b12;
-  border-color: #4a0b12;
-  color: #fbf1a4;
+  background: #fbf1a4;
+  border-color: #fbf1a4;
+  color: #4a0b12;
+  text-shadow: none;
+  transform: translateY(-1px);
+}
+
+.res-tool-chip:hover::before {
+  opacity: 0;
 }
 
 /* Right Column: Modern Skinny Bold Career Timeline (Super Faded Zebra Watermark) */
