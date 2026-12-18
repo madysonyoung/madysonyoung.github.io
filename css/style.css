@@ -2840,9 +2840,14 @@ body.curator-active [data-editable] {
   white-space: nowrap;
 }
 
-.gallery-room--line .plate-media { border-right: 0; margin: 10px 0 10px 10px; }
-.gallery-room--line .plate-org { color: #7d6a62; }
-.gallery-room--line .plate-summary { color: #5f4d47; }
+.gallery-room--line .plate-media { border-right: 0; margin: 10px 0 10px 10px; min-height: min(390px, 48vh); }
+.gallery-room--line .plate-info { padding: clamp(18px, 2.2vw, 26px); gap: 12px; }
+.gallery-room--line .plate-org { color: #7d6a62; margin-bottom: 8px; }
+.gallery-room--line .plate-title { margin-bottom: 8px; font-size: clamp(1.28rem, 1.9vw, 1.78rem); }
+.gallery-room--line .plate-summary { color: #5f4d47; margin-bottom: 12px; font-size: 13.4px; line-height: 1.5; }
+.gallery-room--line .plate-bullets { gap: 5px; margin-bottom: 12px; }
+.gallery-room--line .plate-bullets li { font-size: 12.6px; line-height: 1.44; }
+.gallery-room--line .tag-matrix { margin-bottom: 12px; }
 .gallery-room--line .plate-bullets li::before { background: #1b0a0c; }
 .gallery-room--line .tag-sq { border-color: rgba(27, 10, 12, 0.25); color: #5f4d47; }
 .gallery-room--line .plate-card .arch-btn { color: #1b0a0c; border-color: rgba(27, 10, 12, 0.45); }

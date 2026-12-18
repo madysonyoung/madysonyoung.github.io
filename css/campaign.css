@@ -43,7 +43,7 @@
   --camp-accent-soft: rgba(169, 196, 221, 0.28);
   --camp-dark-bg: #1b2738;
   --camp-dark-ink: #f7f3eb;
-  --camp-dark-muted: rgba(247, 243, 235, 0.8);
+  --camp-dark-muted: rgba(247, 243, 235, 0.9);
   --camp-hero-grad:
     radial-gradient(ellipse at 14% 18%, rgba(169, 196, 221, 0.45) 0%, transparent 52%),
     radial-gradient(ellipse at 86% 78%, rgba(201, 142, 85, 0.16) 0%, transparent 48%),
@@ -66,7 +66,7 @@
   --camp-accent-soft: rgba(127, 211, 214, 0.24);
   --camp-dark-bg: #0f384a;
   --camp-dark-ink: #f5fbfb;
-  --camp-dark-muted: rgba(245, 251, 251, 0.82);
+  --camp-dark-muted: rgba(245, 251, 251, 0.92);
   --camp-hero-grad:
     radial-gradient(ellipse at 18% 15%, rgba(127, 211, 214, 0.42) 0%, transparent 54%),
     radial-gradient(ellipse at 84% 76%, rgba(168, 225, 223, 0.35) 0%, transparent 50%),
@@ -89,7 +89,7 @@
   --camp-accent-soft: rgba(201, 182, 232, 0.32);
   --camp-dark-bg: #1b3629;
   --camp-dark-ink: #fbf8ff;
-  --camp-dark-muted: rgba(251, 248, 255, 0.82);
+  --camp-dark-muted: rgba(251, 248, 255, 0.9);
   --camp-hero-grad:
     radial-gradient(ellipse at 15% 15%, rgba(201, 182, 232, 0.52) 0%, transparent 54%),
     radial-gradient(ellipse at 85% 22%, rgba(224, 71, 63, 0.12) 0%, transparent 44%),
@@ -905,6 +905,18 @@ body.drawer-open .camp-drawer { transform: translateY(0); pointer-events: auto; 
 .strat-card--highlight .clean-list li::before { background: #fbf1a4; }
 .clean-list li strong { color: var(--camp-ink); }
 .strat-card--highlight .clean-list li strong { color: #ffffff; }
+
+.strat-card.strat-card--highlight p,
+.strat-card.strat-card--highlight .clean-list li,
+.camp-sec--dark .strat-card--highlight p,
+.camp-sec--dark .strat-card--highlight .clean-list li {
+  color: var(--camp-dark-muted);
+}
+
+.strat-card.strat-card--highlight em,
+.camp-sec--dark .strat-card--highlight em {
+  color: #ffffff;
+}
 
 /* Audience strip */
 .audience-band {
