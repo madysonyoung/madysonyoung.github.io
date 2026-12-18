@@ -3816,10 +3816,11 @@ body.curator-active [data-editable] {
 .book-stage {
   position: relative;
   width: 100%;
-  max-width: min(740px, calc(100vh - 122px));
+  max-width: min(760px, calc(100vh - 112px));
   aspect-ratio: 1 / 1;
   overflow: hidden;
   background: #a5a8a3;
+  container-type: inline-size;
 }
 
 .book-stage-bg {
@@ -3866,24 +3867,24 @@ body.curator-active [data-editable] {
   gap: 1px;
   writing-mode: vertical-rl;
   transform: rotate(180deg);
-  padding: 2px 0 2px clamp(4px, 0.8vw, 10px);
+  padding: 2px 0 2px 1.2cqw;
   font-family: var(--font-mono);
-  font-size: clamp(5.8px, 0.62vw, 7.6px);
+  font-size: clamp(4.5px, 1.05cqw, 8px);
   line-height: 1.28;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: rgba(34, 32, 30, 0.68);
+  color: rgba(34, 32, 30, 0.7);
   transition: color 0.25s ease;
   overflow: hidden;
 }
 
 .book-page--right .book-cap {
-  padding-left: clamp(3px, 0.65vw, 8px);
+  padding-left: 1cqw;
 }
 
 .book-cap span:first-child {
   font-weight: 500;
-  color: rgba(24, 22, 20, 0.88);
+  color: rgba(24, 22, 20, 0.9);
 }
 
 .book-entry:hover .book-cap,
@@ -3929,7 +3930,7 @@ body.curator-active [data-editable] {
   background: rgba(18, 17, 16, 0.86);
   color: #fbf1a4;
   font-family: var(--font-mono);
-  font-size: 7px;
+  font-size: clamp(5.5px, 1cqw, 7.5px);
   letter-spacing: 0.14em;
   opacity: 0;
   transform: translateY(3px);
@@ -3944,55 +3945,16 @@ body.curator-active [data-editable] {
 }
 
 @media (max-width: 740px) {
+  .campaign-book-room {
+    padding: 26px 0 38px;
+  }
+
   .book-stage {
     max-width: 100%;
-    aspect-ratio: auto;
-    overflow: visible;
-    background: transparent;
   }
 
-  .book-stage-bg {
-    display: none;
-  }
-
-  .book-spread {
-    position: static;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .book-page {
-    position: static;
-    width: 100%;
-    background: #efede7;
-    padding: 16px 14px;
-    border: 1px solid rgba(26, 25, 24, 0.18);
-    box-shadow: 0 14px 32px rgba(18, 20, 18, 0.18);
-    grid-template-rows: auto;
-    gap: 16px;
-  }
-
-  .book-entry {
-    grid-template-columns: 74px 1fr;
-    gap: 10px;
-    align-items: center;
-  }
-
-  .book-cap {
+  .book-room-bar {
     font-size: 8.5px;
-    padding: 0;
-    justify-content: center;
-  }
-
-  .book-photo-link {
-    aspect-ratio: 1 / 1.04;
-    height: auto;
-  }
-
-  .book-open-cue {
-    opacity: 0.92;
-    transform: none;
-    font-size: 8.5px;
+    margin-bottom: 10px;
   }
 }
