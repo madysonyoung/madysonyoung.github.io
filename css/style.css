@@ -4076,17 +4076,39 @@ body.curator-active [data-editable] {
   position: relative;
   padding: clamp(64px, 7.5vw, 102px) 0;
   background:
-    radial-gradient(ellipse at 14% 20%, rgba(214, 68, 134, 0.52) 0%, transparent 52%),
-    radial-gradient(ellipse at 86% 24%, rgba(240, 126, 176, 0.5) 0%, transparent 52%),
-    radial-gradient(ellipse at 48% 58%, rgba(232, 98, 158, 0.36) 0%, transparent 56%),
-    radial-gradient(ellipse at 22% 88%, rgba(196, 56, 118, 0.34) 0%, transparent 50%),
-    radial-gradient(ellipse at 84% 86%, rgba(248, 168, 204, 0.5) 0%, transparent 50%),
-    linear-gradient(155deg, #f7c5dc 0%, #f5b9d5 48%, #f8d2e4 100%);
+    radial-gradient(ellipse 56% 52% at 14% 22%, rgba(206, 46, 118, 0.76) 0%, rgba(226, 86, 152, 0.32) 45%, transparent 74%),
+    radial-gradient(ellipse 46% 44% at 38% 68%, rgba(255, 242, 248, 0.94) 0%, rgba(255, 214, 234, 0.46) 48%, transparent 76%),
+    radial-gradient(ellipse 52% 48% at 88% 16%, rgba(214, 58, 130, 0.72) 0%, rgba(240, 118, 174, 0.28) 48%, transparent 74%),
+    radial-gradient(ellipse 50% 48% at 84% 88%, rgba(255, 236, 245, 0.9) 0%, transparent 72%),
+    radial-gradient(ellipse 44% 40% at 10% 94%, rgba(186, 36, 104, 0.56) 0%, transparent 70%),
+    linear-gradient(145deg, #f095bf 0%, #f8c6de 46%, #e87cb0 100%);
   color: #230a16;
   border-bottom: 0;
   overflow: hidden;
   isolation: isolate;
   font-family: "Barlow Condensed", "Jost", sans-serif;
+}
+
+.room--resume-pink::before,
+.room--resume-pink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("../media/pearly-glass-silk.jpg") center / cover no-repeat;
+  pointer-events: none;
+}
+
+.room--resume-pink::before {
+  mix-blend-mode: soft-light;
+  opacity: 0.82;
+  filter: contrast(1.22) brightness(1.06);
+}
+
+.room--resume-pink::after {
+  mix-blend-mode: screen;
+  opacity: 0.22;
+  filter: contrast(1.12);
 }
 
 .res-monograph {
@@ -4408,7 +4430,7 @@ body.curator-active [data-editable] {
   font-size: clamp(1.1rem, 1.45vw, 1.28rem);
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #148b99;
+  color: #dc5293;
 }
 
 .res-entry-summary {
@@ -4456,7 +4478,9 @@ body.curator-active [data-editable] {
 
 .res-entry-bullets li strong {
   font-weight: 600;
-  color: #137f8c;
+  color: #c8377c;
+  background: rgba(253, 224, 238, 0.78);
+  padding: 0 3px;
 }
 
 .res-entry-bullets li::before {
@@ -4466,7 +4490,7 @@ body.curator-active [data-editable] {
   top: 8px;
   width: 5px;
   height: 1.5px;
-  background: #148b99;
+  background: #dc5293;
 }
 
 @media (max-width: 960px) {
