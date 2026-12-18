@@ -2642,7 +2642,7 @@ body.curator-active [data-editable] {
   z-index: 2;
 }
 
-.dream-track { display: flex; width: max-content; animation: dreamMove 60s linear infinite; }
+.dream-track { display: flex; width: max-content; animation: dreamMove 80s linear infinite; }
 .dream-band:hover .dream-track { animation-play-state: paused; }
 
 .dream-item {
