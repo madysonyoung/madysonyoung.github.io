@@ -1,12 +1,9 @@
-import { initCurator } from "./curator.js";
-
 const state = {
   data: null,
   resumeFilter: "all",
   selectedMetricOrg: "",
   activeCampaign: 0,
   lenis: null,
-  introTl: null,
   galleryST: null,
   activePlate: 0,
 };
@@ -30,20 +27,11 @@ function showToast(msg) {
 /* ---------------- Helpers ---------------- */
 const isVideo = (src, type) => type === "video" || /\.(mp4|mov|webm|m4v)(\?|$)/i.test(src || "");
 
-function mediaTag(src, type, alt = "", objectPosition = "") {
+function mediaTag(src, type, alt = "", objectPosition = "", loading = "lazy") {
   const posStyle = objectPosition ? ` style="object-position:${objectPosition}"` : "";
   return isVideo(src, type)
     ? `<video src="${src}" muted loop playsinline autoplay${posStyle}></video>`
-    : `<img src="${src}" alt="${alt}" loading="lazy"${posStyle} />`;
-}
-
-function uploadSlot(path, hint = "Click or drop a photo or video") {
-  return `
-    <div class="upload-trigger" data-upload-target="${path}">
-      <i data-lucide="image-plus" style="width:20px;height:20px;"></i>
-      <span>REPLACE</span>
-      <small>${hint}</small>
-    </div>`;
+    : `<img src="${src}" alt="${alt}" loading="${loading}"${posStyle} />`;
 }
 
 function refreshIcons() {
@@ -71,7 +59,7 @@ function renderCover() {
   $("#introScript").textContent = state.data.intro.script;
   $("#introName").innerHTML = `${first} <span class="leopard-fill">${rest.join(" ")}</span>`;
 
-  $("#coverMedia").innerHTML = `${mediaTag(h.cover.src, h.cover.type, "Portfolio cover")}${uploadSlot("hero.cover", "Drop your cover photo")}`;
+  $("#coverMedia").innerHTML = mediaTag(h.cover.src, h.cover.type, "Portfolio cover", "", "eager");
   $("#coverScript").textContent = h.script;
   $("#coverCaps").innerHTML = h.caps.map((c) => `<span class="${c === "+" ? "plus" : ""}">${c}</span>`).join("");
   $("#heroL1").textContent = h.headlineLine1;
@@ -81,12 +69,11 @@ function renderCover() {
 
 const CLIP_SVG = `<svg class="clip" viewBox="0 0 24 64" aria-hidden="true"><path d="M8 22V9a4 4 0 0 1 8 0v39a6 6 0 0 1-12 0V15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>`;
 
-function clipPhoto(item, path, hint, clipRot) {
+function clipPhoto(item, clipRot) {
   return `
     ${CLIP_SVG.replace('class="clip"', `class="clip" style="--clip-r:${clipRot}deg"`)}
     <div class="clip-media">
       ${mediaTag(item.src, item.type, item.label || "Madyson Young portrait")}
-      ${uploadSlot(path, hint)}
     </div>
     <figcaption class="portrait-mat-cap"><span>${item.label || "MADYSON YOUNG"}</span><small>${item.caption || ""}</small></figcaption>`;
 }
@@ -99,7 +86,7 @@ function renderAbout() {
   if (sub) sub.textContent = a.subcopy;
   const focal = $("#heroFocal");
   if (focal && a.focal) {
-    focal.innerHTML = clipPhoto(a.focal, "about.focal", "Swap your portrait", -6);
+    focal.innerHTML = clipPhoto(a.focal, -6);
   }
 }
 
@@ -107,12 +94,11 @@ function renderEthos() {
   // The Taste section removed per user direction.
 }
 
-function feedTile(t, ci, j) {
-  const slot = uploadSlot(`campaigns.${ci}.feed.${j}`, "Drop a photo");
+function feedTile(t) {
   if (t.type === "text") {
-    return `<div class="tile tile--${t.style}"><div class="tile-text">${t.text}</div>${slot}</div>`;
+    return `<div class="tile tile--${t.style}"><div class="tile-text">${t.text}</div></div>`;
   }
-  return `<div class="tile">${mediaTag(t.src, t.type, "")}${slot}</div>`;
+  return `<div class="tile">${mediaTag(t.src, t.type, "")}</div>`;
 }
 
 function renderCampaigns() {
@@ -200,7 +186,6 @@ function renderEditorial() {
       <figure class="editorial-plate ${item.cls} reveal-up">
         <div class="editorial-frame" data-cursor="DIRECTION">
           ${mediaTag(item.data.src, item.data.type, item.data.caption)}
-          ${uploadSlot(item.key, item.hint)}
         </div>
         <figcaption class="editorial-cap">
           <span>${item.data.label}</span>
@@ -424,14 +409,6 @@ function showStatic() {
   $$(".manifesto .w").forEach((el) => (el.style.opacity = "1"));
 }
 
-function rerenderAfterUpload() {
-  renderAll();
-  showStatic();
-  initSparkles();
-  setupHorizontalGallery();
-  ScrollTrigger?.refresh();
-}
-
 /* =========================================================
    MODAL
    ========================================================= */
@@ -538,51 +515,8 @@ function stepGallery(delta) {
 }
 
 /* =========================================================
-   INTRO + SCROLL MOTION
+   SCROLLABLE OPENING CURTAIN + SCROLL MOTION
    ========================================================= */
-function playIntro() {
-  const intro = $("#intro");
-  if (!gsap || reduceMotion) {
-    intro.style.display = "none";
-    return;
-  }
-  document.body.classList.add("is-locked");
-  state.lenis?.stop();
-  window.scrollTo(0, 0);
-  intro.style.display = "grid";
-
-  gsap.set(intro, { yPercent: 0 });
-  gsap.set("#introScript", { opacity: 0, y: 14, rotate: -6 });
-  gsap.set("#introName", { y: "105%" });
-  gsap.set("#introBeam", { width: "0%" });
-  gsap.set(".hero-title-l1, .hero-title-l2", { yPercent: 105 });
-  gsap.set(".cover-script", { opacity: 0, x: -40 });
-  gsap.set(".cover-caps", { opacity: 0, x: 40 });
-  gsap.set(".cover-foot", { opacity: 0 });
-  gsap.set(".cover-media img, .cover-media video", { scale: 1.12 });
-
-  state.introTl?.kill();
-  const tl = gsap.timeline({
-    onComplete: () => {
-      intro.style.display = "none";
-      document.body.classList.remove("is-locked");
-      state.lenis?.start();
-      ScrollTrigger?.refresh();
-    },
-  });
-  state.introTl = tl;
-
-  tl.to("#introScript", { opacity: 1, y: 0, rotate: -4, duration: 0.6, ease: "power3.out" }, 0.05)
-    .to("#introName", { y: "0%", duration: 0.75, ease: "power4.out" }, 0.2)
-    .to("#introBeam", { width: "100%", duration: 0.75, ease: "power2.inOut" }, 0.3)
-    .to(intro, { yPercent: -100, duration: 0.9, ease: "power4.inOut" }, "+=0.15")
-    .to(".cover-media img, .cover-media video", { scale: 1, duration: 1.6, ease: "power3.out" }, "-=0.7")
-    .to(".cover-script", { opacity: 1, x: 0, duration: 0.9, ease: "power3.out" }, "-=1.3")
-    .to(".cover-caps", { opacity: 1, x: 0, duration: 0.9, ease: "power3.out" }, "<")
-    .to(".hero-title-l1, .hero-title-l2", { yPercent: 0, duration: 0.9, stagger: 0.1, ease: "power4.out" }, "-=0.7")
-    .to(".cover-foot", { opacity: 1, duration: 0.6 }, "-=0.4");
-}
-
 function initScroll() {
   if (!gsap) return showStatic();
   if (ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
@@ -593,13 +527,56 @@ function initScroll() {
     gsap.ticker.add((time) => state.lenis.raf(time * 1000));
     gsap.ticker.lagSmoothing(0);
   }
-  if (!ScrollTrigger || reduceMotion) return showStatic();
+  if (!ScrollTrigger || reduceMotion) {
+    document.body.classList.remove("at-ocean-intro");
+    return showStatic();
+  }
 
-  // Cover: satin drifts and the name parts as you scroll away
-  gsap.to("#coverMedia", { yPercent: 18, ease: "none", scrollTrigger: { trigger: ".cover", start: "top top", end: "bottom top", scrub: true } });
-  gsap.to(".cover-script", { yPercent: -60, ease: "none", scrollTrigger: { trigger: ".cover", start: "top top", end: "bottom top", scrub: true } });
-  gsap.to("#heroL1", { xPercent: -6, ease: "none", scrollTrigger: { trigger: ".cover", start: "top top", end: "bottom top", scrub: 1 } });
-  gsap.to("#heroL2", { xPercent: 6, ease: "none", scrollTrigger: { trigger: ".cover", start: "top top", end: "bottom top", scrub: 1 } });
+  // Scroll-scrubbed reversible Ocean Intro -> Main Cover reveal
+  const intro = $("#intro");
+  const stage = $(".opening-stage");
+  if (intro && stage) {
+    gsap.set(".cover-media img, .cover-media video", { scale: 1.12 });
+    gsap.set(".cover-script", { opacity: 0, x: -34 });
+    gsap.set(".cover-caps", { opacity: 0, x: 34 });
+    gsap.set(".hero-title-l1, .hero-title-l2", { yPercent: 72, opacity: 0 });
+    gsap.set(".cover-foot", { opacity: 0, y: 14 });
+
+    const openingTl = gsap.timeline({
+      scrollTrigger: {
+        trigger: stage,
+        start: "top top",
+        end: "bottom bottom",
+        scrub: 0.55,
+        onUpdate: (self) => {
+          document.body.classList.toggle("at-ocean-intro", self.progress < 0.35);
+          intro.style.pointerEvents = self.progress > 0.65 ? "none" : "auto";
+        },
+      },
+    });
+
+    openingTl
+      .to("#introBeam", { width: "100%", duration: 0.32, ease: "none" }, 0)
+      .to(".intro-scroll-cue", { opacity: 0, y: 12, duration: 0.2, ease: "none" }, 0)
+      .to(".intro-bg", { scale: 1.09, yPercent: 6, duration: 0.72, ease: "none" }, 0)
+      .to("#introScript", { y: -38, opacity: 0, duration: 0.34, ease: "power1.in" }, 0.06)
+      .to("#introName", { y: -28, scale: 0.96, opacity: 0, duration: 0.36, ease: "power1.in" }, 0.1)
+      .to(".intro-beam-track", { opacity: 0, duration: 0.2, ease: "none" }, 0.28)
+      .to(intro, { yPercent: -100, duration: 0.64, ease: "power2.inOut" }, 0.16)
+      .to(".cover-media img, .cover-media video", { scale: 1, duration: 0.68, ease: "power2.out" }, 0.24)
+      .to(".cover-script", { opacity: 1, x: 0, duration: 0.44, ease: "power2.out" }, 0.34)
+      .to(".cover-caps", { opacity: 1, x: 0, duration: 0.44, ease: "power2.out" }, 0.34)
+      .to(".hero-title-l1, .hero-title-l2", { yPercent: 0, opacity: 1, stagger: 0.08, duration: 0.46, ease: "power3.out" }, 0.38)
+      .to(".cover-foot", { opacity: 1, y: 0, duration: 0.32, ease: "power2.out" }, 0.56)
+      .to({}, { duration: 0.12 });
+  }
+
+  // Subtle parallax drift on cover photo as you scroll past into About Me
+  gsap.to("#coverMedia", {
+    yPercent: -6,
+    ease: "none",
+    scrollTrigger: { trigger: "#about", start: "top bottom", end: "top top", scrub: true },
+  });
 
   // About: single portrait print rises in, script writes in
   gsap.from(".about .clip-photo", { y: 56, opacity: 0, rotation: -4.5, duration: 1.0, ease: "power3.out", scrollTrigger: { trigger: "#about", start: "top 75%", once: true } });
@@ -642,7 +619,7 @@ function initCursor() {
   document.addEventListener("mouseover", (e) => {
     const t = e.target.closest("[data-cursor]");
     const plain = e.target.closest("a, button, .hook");
-    if (t && !document.body.classList.contains("curator-active")) {
+    if (t) {
       txt.textContent = t.dataset.cursor;
       box.classList.add("is-label");
       box.classList.remove("is-hover");
@@ -795,30 +772,29 @@ async function boot() {
     if (!target) return;
     e.preventDefault();
     toggleDrawer(true);
-    state.lenis ? state.lenis.scrollTo(target, { offset: id === "#top" ? 0 : -66, duration: 1.15 }) : target.scrollIntoView({ behavior: "smooth" });
+    const offset = id === "#top" || id === "#cover-anchor" ? 0 : -66;
+    state.lenis ? state.lenis.scrollTo(target, { offset, duration: 1.15 }) : target.scrollIntoView({ behavior: "smooth" });
   });
 
-  $("#introSkip").addEventListener("click", () => state.introTl?.progress(1));
-  $("#replayIntroBtn").addEventListener("click", () => playIntro());
-
-  initCurator({ state, rerender: rerenderAfterUpload, showToast });
   initScroll();
 
   const initialHash = window.location.hash;
   if (initialHash && initialHash !== "#top" && document.querySelector(initialHash)) {
-    $("#intro").style.display = "none";
-    document.body.classList.remove("is-locked");
+    document.body.classList.remove("at-ocean-intro");
     showStatic();
     requestAnimationFrame(() => {
       const target = document.querySelector(initialHash);
       ScrollTrigger?.refresh();
       if (target) {
-        const y = target.getBoundingClientRect().top + window.scrollY - 66;
+        const offset = initialHash === "#cover-anchor" ? 0 : -66;
+        const y = target.getBoundingClientRect().top + window.scrollY + offset;
         window.scrollTo({ top: Math.max(0, y), behavior: "instant" });
+        ScrollTrigger?.update();
       }
     });
   } else {
-    playIntro();
+    window.scrollTo(0, 0);
+    ScrollTrigger?.refresh();
   }
 }
 

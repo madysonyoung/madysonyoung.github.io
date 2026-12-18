@@ -14,25 +14,11 @@
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
-<body>
+<body class="at-ocean-intro">
   <div class="grain" aria-hidden="true"></div>
   <div class="cursor-box" id="cursorBox" aria-hidden="true"><span id="cursorText"></span></div>
 
-  <!-- ================= INTRO ================= -->
-  <div class="intro" id="intro" aria-label="Opening">
-    <div class="intro-veil"></div>
-    <div class="sparkle-field" data-sparkles="14" aria-hidden="true"></div>
-    <div class="intro-inner">
-      <div class="intro-script" id="introScript">portfolio</div>
-      <div class="intro-mask">
-        <div class="intro-name" id="introName">Madyson <span class="leopard-fill">Young</span></div>
-      </div>
-      <div class="intro-beam-track"><div class="intro-beam" id="introBeam"></div></div>
-    </div>
-    <button class="intro-skip" id="introSkip" type="button">SKIP</button>
-  </div>
-
-  <!-- ================= NAV (contact · about | NAME | resume) ================= -->
+  <!-- ================= NAV (about · work | NAME | resume · contact) ================= -->
   <header class="nav" id="nav">
     <div class="container nav-inner">
       <nav class="nav-side nav-side--left" aria-label="Sections">
@@ -82,28 +68,52 @@
   </div>
 
   <main>
-    <!-- ================= COVER ================= -->
-    <section class="cover" id="top">
-      <div class="cover-media" id="coverMedia"></div>
-      <div class="cover-shade" aria-hidden="true"></div>
-      <div class="sparkle-field" data-sparkles="16" data-zone="edges" aria-hidden="true"></div>
+    <!-- ================= SCROLLABLE OPENING STAGE (OCEAN INTRO -> MAIN COVER) ================= -->
+    <section class="opening-stage" id="top" aria-label="Opening">
+      <div class="opening-sticky">
+        <!-- Main Cover (revealed as you scroll down) -->
+        <div class="cover" id="cover">
+          <div class="cover-media" id="coverMedia"></div>
+          <div class="cover-shade" aria-hidden="true"></div>
+          <div class="sparkle-field" data-sparkles="16" data-zone="edges" aria-hidden="true"></div>
 
-      <div class="container cover-inner">
-        <div class="cover-row">
-          <div class="cover-script" id="coverScript">portfolio</div>
-          <div class="cover-caps" id="coverCaps"></div>
+          <div class="container cover-inner">
+            <div class="cover-row">
+              <div class="cover-script" id="coverScript">portfolio</div>
+              <div class="cover-caps" id="coverCaps"></div>
+            </div>
+
+            <h1 class="hero-title">
+              <span class="hero-title-mask"><span class="hero-title-l1" id="heroL1"></span></span>
+              <span class="hero-title-mask"><span class="hero-title-l2" id="heroL2"></span></span>
+            </h1>
+
+            <div class="cover-foot">
+              <span class="cover-kicker" id="coverKicker"></span>
+              <a href="#about" class="cover-scroll" data-cursor="ENTER">SCROLL <span aria-hidden="true">↓</span></a>
+            </div>
+          </div>
         </div>
 
-        <h1 class="hero-title">
-          <span class="hero-title-mask"><span class="hero-title-l1" id="heroL1"></span></span>
-          <span class="hero-title-mask"><span class="hero-title-l2" id="heroL2"></span></span>
-        </h1>
-
-        <div class="cover-foot">
-          <span class="cover-kicker" id="coverKicker"></span>
-          <a href="#about" class="cover-scroll" data-cursor="ENTER">SCROLL <span aria-hidden="true">↓</span></a>
+        <!-- Sparkling Ocean Intro Curtain (still frame at y = 0; lifts smoothly on scroll) -->
+        <div class="intro" id="intro" aria-label="Madyson Young Portfolio Opening">
+          <div class="intro-bg" aria-hidden="true"></div>
+          <div class="intro-veil" aria-hidden="true"></div>
+          <div class="sparkle-field" data-sparkles="16" aria-hidden="true"></div>
+          <div class="intro-inner">
+            <div class="intro-script" id="introScript">portfolio</div>
+            <div class="intro-mask">
+              <div class="intro-name" id="introName">Madyson <span class="leopard-fill">Young</span></div>
+            </div>
+            <div class="intro-beam-track"><div class="intro-beam" id="introBeam"></div></div>
+          </div>
+          <a href="#cover-anchor" class="intro-scroll-cue" id="introScrollCue" data-cursor="SCROLL">
+            <span>SCROLL TO ENTER</span>
+            <span class="intro-scroll-arrow" aria-hidden="true">↓</span>
+          </a>
         </div>
       </div>
+      <div class="cover-anchor" id="cover-anchor" aria-hidden="true"></div>
     </section>
 
     <!-- ================= ABOUT ME (Sheer Iridescent Silk) ================= -->
@@ -300,22 +310,6 @@
     </div>
   </div>
 
-  <div class="curator-dock is-hidden" id="curatorDock">
-    <button class="curator-btn" id="toggleCuratorBtn" type="button">
-      <i data-lucide="sliders-horizontal" style="width:13px;height:13px;"></i>
-      <span>CURATOR</span>
-    </button>
-    <button class="curator-btn curator-btn--save" id="saveCuratorBtn" type="button">
-      <i data-lucide="save" style="width:13px;height:13px;"></i>
-      <span>SAVE</span>
-    </button>
-    <button class="curator-btn" id="replayIntroBtn" type="button" title="Replay intro">
-      <i data-lucide="play" style="width:13px;height:13px;"></i>
-      <span>INTRO</span>
-    </button>
-  </div>
-
-  <input type="file" id="hiddenFileInput" accept="image/*,video/*" hidden />
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
