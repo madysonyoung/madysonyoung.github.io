@@ -1,5 +1,6 @@
 /* =========================================================
-   MADYSON YOUNG · CAMPAIGN CASE STUDY INTERACTIVITY
+   MADYSON YOUNG · CAMPAIGN WORLDS INTERACTIVITY
+   Strategy Dossier Tabs · Interactive 12-Door Bloom Advent
    Fullscreen Creative Lightbox · Tap-to-Copy Hex Swatches
    Mobile Drawer · Chic Cursor + Ocean Sun-Glint Sparkles
    ========================================================= */
@@ -38,6 +39,70 @@ function initDrawer() {
   });
 }
 
+/* ---------------- Condensed Strategy Dossier Tabs ---------------- */
+function initDossierTabs() {
+  $$("[data-dossier]").forEach((group) => {
+    const tabs = $$("[data-tab-target]", group);
+    const panels = $$("[data-tab-panel]", group);
+    if (!tabs.length || !panels.length) return;
+
+    const activate = (id) => {
+      tabs.forEach((btn) => {
+        const active = btn.dataset.tabTarget === id;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-selected", String(active));
+      });
+      panels.forEach((panel) => {
+        const active = panel.dataset.tabPanel === id;
+        panel.classList.toggle("is-active", active);
+        panel.hidden = !active;
+      });
+    };
+
+    tabs.forEach((btn) => {
+      btn.addEventListener("click", () => activate(btn.dataset.tabTarget));
+    });
+  });
+}
+
+/* ---------------- Bloom Interactive 12-Door Advent Calendar ---------------- */
+function initBloomAdvent() {
+  const doors = $$("[data-advent-door]");
+  if (!doors.length) return;
+
+  const setDoor = (btn, open) => {
+    btn.classList.toggle("is-open", open);
+    btn.setAttribute("aria-expanded", String(open));
+  };
+
+  doors.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      setDoor(btn, !btn.classList.contains("is-open"));
+    });
+  });
+
+  const openAllBtn = $("#adventOpenAll");
+  const exclusivesBtn = $("#adventExclusivesOnly");
+
+  const setModeActive = (activeBtn) => {
+    [openAllBtn, exclusivesBtn].forEach((b) => {
+      if (b) b.classList.toggle("is-active", b === activeBtn);
+    });
+  };
+
+  openAllBtn?.addEventListener("click", () => {
+    doors.forEach((btn) => setDoor(btn, true));
+    setModeActive(openAllBtn);
+    showToast("All 12 Bloom doors opened");
+  });
+
+  exclusivesBtn?.addEventListener("click", () => {
+    doors.forEach((btn) => setDoor(btn, btn.classList.contains("is-gold")));
+    setModeActive(exclusivesBtn);
+    showToast("Showing 3 Holiday Exclusives (Doors 01, 06 & 12)");
+  });
+}
+
 /* ---------------- Tap-to-Copy Hex Palette Chips ---------------- */
 function initPaletteCopy() {
   $$("[data-copy-hex]").forEach((btn) => {
@@ -62,7 +127,6 @@ function initLightbox() {
   const triggers = $$("[data-lb-index]");
   if (!lb || !lbImg || !triggers.length) return;
 
-  // Deduplicate slides by index so hero preview & gallery share the same clean deck
   const slideMap = new Map();
   triggers.forEach((el) => {
     const idx = Number(el.dataset.lbIndex);
@@ -200,6 +264,8 @@ function initSunGlints() {
 
 document.addEventListener("DOMContentLoaded", () => {
   initDrawer();
+  initDossierTabs();
+  initBloomAdvent();
   initPaletteCopy();
   initLightbox();
   initCursor();
