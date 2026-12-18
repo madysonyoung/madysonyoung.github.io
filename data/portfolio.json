@@ -495,21 +495,9 @@
     "statement": "Building visual worlds, brand identities, and cultural momentum for creators, influencers, and modern founders.",
     "subcopy": "Creative projects, design help, social positioning, social media management, short-form editing, and live launch pages. Based in San Diego and Los Angeles starting January 2027.",
     "focal": {
-      "label": "EURO VINTAGE LACE · YOU",
-      "caption": "Swap in a photo of you in Curator Mode",
-      "src": "media/pasted/filet-lace-door.jpg",
-      "type": "image"
-    },
-    "swatch": {
-      "label": "SUNLIT SEA · 01",
-      "caption": "Golden-hour sparkle on the water",
-      "src": "media/pasted/sparkling-sea.jpg",
-      "type": "image"
-    },
-    "third": {
-      "label": "BEACH LACE · 02",
-      "caption": "Chiffon drifting in sunlit waves",
-      "src": "media/pasted/chiffon-sea.jpg",
+      "label": "MADYSON YOUNG",
+      "caption": "BRAND · SOCIAL · CREATIVE",
+      "src": "media/madyson-portrait.jpg",
       "type": "image"
     }
   },

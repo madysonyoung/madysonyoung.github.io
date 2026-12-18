@@ -85,19 +85,20 @@ function clipPhoto(item, path, hint, clipRot) {
   return `
     ${CLIP_SVG.replace('class="clip"', `class="clip" style="--clip-r:${clipRot}deg"`)}
     <div class="clip-media">
-      ${mediaTag(item.src, item.type, item.caption)}
+      ${mediaTag(item.src, item.type, item.label || "Madyson Young portrait")}
       ${uploadSlot(path, hint)}
     </div>
-    <figcaption class="plate-placard"><span>${item.label}</span><small>${item.caption}</small></figcaption>`;
+    <figcaption class="portrait-mat-cap"><span>${item.label || "MADYSON YOUNG"}</span><small>${item.caption || ""}</small></figcaption>`;
 }
 
 function renderAbout() {
   const a = state.data.about;
   $("#heroStatement").textContent = a.statement;
   $("#heroSub").textContent = a.subcopy;
-  $("#heroFocal").innerHTML = clipPhoto(a.focal, "about.focal", "Upload a portrait of you", -8);
-  $("#heroSwatch").innerHTML = clipPhoto(a.swatch, "about.swatch", "Upload an aesthetic photo", 10);
-  if (a.third) $("#heroThird").innerHTML = clipPhoto(a.third, "about.third", "Upload an aesthetic photo", -4);
+  const focal = $("#heroFocal");
+  if (focal && a.focal) {
+    focal.innerHTML = clipPhoto(a.focal, "about.focal", "Swap your portrait", -6);
+  }
 }
 
 function renderEthos() {
@@ -576,8 +577,8 @@ function initScroll() {
   gsap.to("#heroL1", { xPercent: -6, ease: "none", scrollTrigger: { trigger: ".cover", start: "top top", end: "bottom top", scrub: 1 } });
   gsap.to("#heroL2", { xPercent: 6, ease: "none", scrollTrigger: { trigger: ".cover", start: "top top", end: "bottom top", scrub: 1 } });
 
-  // About: diptych slides up, script writes in
-  gsap.from(".about .clip-photo", { y: 90, opacity: 0, rotation: (i) => [-10, 12, -8][i] || 0, duration: 1.1, stagger: 0.15, ease: "power3.out", scrollTrigger: { trigger: "#about", start: "top 75%", once: true } });
+  // About: single portrait print rises in, script writes in
+  gsap.from(".about .clip-photo", { y: 56, opacity: 0, rotation: -4.5, duration: 1.0, ease: "power3.out", scrollTrigger: { trigger: "#about", start: "top 75%", once: true } });
   gsap.from(".about-script", { clipPath: "inset(0 100% 0 0)", duration: 1.2, ease: "power2.inOut", scrollTrigger: { trigger: ".about-script", start: "top 85%", once: true } });
   gsap.from(".about .hero-left > *:not(.about-script)", { y: 24, opacity: 0, stagger: 0.08, duration: 0.7, ease: "power3.out", scrollTrigger: { trigger: ".about .hero-left", start: "top 80%", once: true } });
 
