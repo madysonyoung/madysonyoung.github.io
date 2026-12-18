@@ -3039,8 +3039,17 @@ body.curator-active [data-editable] {
 .room--silk .hero-sub { color: #362b28; text-shadow: 0 1px 12px rgba(255, 255, 255, 0.82); }
 .room--silk .hero-actions { margin-bottom: clamp(28px, 3.6vw, 40px); }
 .room--silk .hero-index { border-top-color: rgba(28, 20, 22, 0.22); }
-.room--silk .idx-k { color: #544640; }
-.room--silk .idx-v { color: #191114; text-shadow: 0 1px 10px rgba(255, 255, 255, 0.75); }
+.room--silk .idx-k {
+  color: #3a2d28;
+  font-weight: 600;
+  text-shadow: 0 1px 10px rgba(255, 255, 255, 0.85);
+}
+.room--silk .idx-v {
+  color: #140c0f;
+  font-weight: 600;
+  font-size: 11.8px;
+  text-shadow: 0 1px 12px rgba(255, 255, 255, 0.9);
+}
 
 .room--silk .arch-btn--solid {
   background: #2fb8c6;
@@ -3080,13 +3089,8 @@ body.curator-active [data-editable] {
 }
 
 .room--masthead-only {
-  padding: clamp(46px, 5.5vw, 76px) 0;
-}
-
-.editorial-masthead--solo {
+  padding: clamp(26px, 3.2vw, 42px) 0 clamp(24px, 3vw, 38px);
   border-bottom: 0;
-  padding-bottom: 0;
-  margin-bottom: 0;
 }
 
 .room--editorial .room-bar { border-bottom-color: rgba(17, 17, 19, 0.15); }
@@ -3100,6 +3104,12 @@ body.curator-active [data-editable] {
   border-bottom: 1px solid rgba(17, 17, 19, 0.18);
   padding-bottom: clamp(20px, 3vw, 34px);
   margin-bottom: clamp(28px, 4vw, 44px);
+}
+
+.editorial-masthead.editorial-masthead--solo {
+  border-bottom: 0;
+  padding-bottom: 0;
+  margin-bottom: 0;
 }
 
 .editorial-mast-meta {
@@ -4564,8 +4574,8 @@ body.curator-active [data-editable] {
   position: relative;
   padding: clamp(64px, 7.5vw, 102px) 0 36px;
   background:
-    linear-gradient(135deg, rgba(16, 26, 48, 0.94) 0%, rgba(18, 29, 51, 0.88) 54%, rgba(15, 24, 44, 0.96) 100%),
-    url("../media/pasted/greek-lampshades.jpg") center / cover;
+    linear-gradient(135deg, rgba(14, 26, 52, 0.83) 0%, rgba(18, 33, 64, 0.74) 52%, rgba(12, 22, 46, 0.85) 100%),
+    url("../media/silver-sequins-bg.jpg") center / cover no-repeat;
   color: #fff6f2;
   overflow: hidden;
   isolation: isolate;
