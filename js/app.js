@@ -154,33 +154,31 @@ function renderWork() {
   const [c1, c2, c3] = spreads;
 
   spread.innerHTML = `
-    <div class="book-static-half book-static-half--left" id="bookBaseLeft">
+    <div class="book-page book-page--left" id="bookPage1L">
       ${leftPageHtml(c1, 0)}
+      <div class="leaf-sheen" aria-hidden="true"></div>
     </div>
-    <div class="book-static-half book-static-half--right" id="bookBaseRight">
+    <div class="book-page book-page--right" id="bookPage1R">
+      ${rightPageHtml(c1, 0)}
+      <div class="leaf-sheen" aria-hidden="true"></div>
+    </div>
+    <div class="book-page book-page--left" id="bookPage2L">
+      ${leftPageHtml(c2, 1)}
+      <div class="leaf-sheen" aria-hidden="true"></div>
+    </div>
+    <div class="book-page book-page--right" id="bookPage2R">
+      ${rightPageHtml(c2, 1)}
+      <div class="leaf-sheen" aria-hidden="true"></div>
+    </div>
+    <div class="book-page book-page--left" id="bookPage3L">
+      ${leftPageHtml(c3, 2)}
+      <div class="leaf-sheen" aria-hidden="true"></div>
+    </div>
+    <div class="book-page book-page--right" id="bookPage3R">
       ${rightPageHtml(c3, 2)}
+      <div class="leaf-sheen" aria-hidden="true"></div>
     </div>
-    <div class="book-flip-shadow" id="bookFlipShadow" aria-hidden="true"></div>
-    <div class="book-leaf book-leaf--2" id="bookLeaf2">
-      <div class="leaf-face leaf-face--front" id="leaf2Front">
-        ${rightPageHtml(c2, 1)}
-        <div class="leaf-sheen" id="leaf2FrontSheen" aria-hidden="true"></div>
-      </div>
-      <div class="leaf-face leaf-face--back" id="leaf2Back">
-        ${leftPageHtml(c3, 2)}
-        <div class="leaf-sheen" id="leaf2BackSheen" aria-hidden="true"></div>
-      </div>
-    </div>
-    <div class="book-leaf book-leaf--1" id="bookLeaf1">
-      <div class="leaf-face leaf-face--front" id="leaf1Front">
-        ${rightPageHtml(c1, 0)}
-        <div class="leaf-sheen" id="leaf1FrontSheen" aria-hidden="true"></div>
-      </div>
-      <div class="leaf-face leaf-face--back" id="leaf1Back">
-        ${leftPageHtml(c2, 1)}
-        <div class="leaf-sheen" id="leaf1BackSheen" aria-hidden="true"></div>
-      </div>
-    </div>`;
+    <div class="book-flip-shadow" id="bookFlipShadow" aria-hidden="true"></div>`;
 
   // Sync hover state across both left and right pages of the same campaign spread
   $$(".spread-page-link", spread).forEach((link) => {
@@ -611,75 +609,93 @@ function initScroll() {
   gsap.from(".about-script", { clipPath: "inset(0 100% 0 0)", duration: 1.2, ease: "power2.inOut", scrollTrigger: { trigger: ".about-script", start: "top 85%", once: true } });
   gsap.from(".about .hero-left > *:not(.about-script)", { y: 24, opacity: 0, stagger: 0.08, duration: 0.7, ease: "power3.out", scrollTrigger: { trigger: ".about .hero-left", start: "top 80%", once: true } });
 
-  // Mock Campaigns: Realistic alternating 2-boot step-up + 3D Scroll-Flipping Book
+  // Mock Campaigns: Realistic alternating 2-boot step-up + Zero-preserve-3d Half-Flap Page Flipper
   const bookRoom = $("#work");
-  const leaf1 = $("#bookLeaf1");
-  const leaf2 = $("#bookLeaf2");
+  const p1L = $("#bookPage1L");
+  const p1R = $("#bookPage1R");
+  const p2L = $("#bookPage2L");
+  const p2R = $("#bookPage2R");
+  const p3L = $("#bookPage3L");
+  const p3R = $("#bookPage3R");
   const bootLeft = $("#bootLeft");
   const bootRight = $("#bootRight");
   const flipShadow = $("#bookFlipShadow");
   const chapterBtns = $$("[data-book-chapter]");
 
-  if (bookRoom && leaf1 && leaf2) {
-    const baseLeft = $("#bookBaseLeft");
-    const baseRight = $("#bookBaseRight");
-    const leaf1Front = $("#leaf1Front");
-    const leaf1Back = $("#leaf1Back");
-    const leaf2Front = $("#leaf2Front");
-    const leaf2Back = $("#leaf2Back");
-    const l1f = $("#leaf1FrontSheen");
-    const l1b = $("#leaf1BackSheen");
-    const l2f = $("#leaf2FrontSheen");
-    const l2b = $("#leaf2BackSheen");
-
-    const setFaceVisible = (el, visible) => {
-      if (!el) return;
-      el.style.visibility = visible ? "visible" : "hidden";
-      el.style.opacity = visible ? "1" : "0";
+  if (bookRoom && p1L && p1R && p2L && p2R && p3L && p3R) {
+    const allPages = [p1L, p1R, p2L, p2R, p3L, p3R];
+    const setSheen = (el, val) => {
+      const s = $(".leaf-sheen", el);
+      if (s) s.style.opacity = String(val);
+    };
+    const hidePage = (el) => {
+      el.style.display = "none";
+      el.style.transform = "none";
+      el.style.zIndex = "2";
+      el.classList.remove("is-turning");
+      setSheen(el, "0");
+    };
+    const showFlat = (el) => {
+      el.style.display = "block";
+      el.style.transform = "none";
+      el.style.zIndex = "2";
+      el.classList.remove("is-turning");
+      setSheen(el, "0");
+    };
+    const showTurning = (el, deg, sheen) => {
+      el.style.display = "block";
+      el.style.zIndex = "5";
+      el.style.transform = `perspective(2200px) rotateY(${deg.toFixed(3)}deg)`;
+      el.classList.add("is-turning");
+      setSheen(el, sheen.toFixed(3));
     };
 
     const syncBookState = (flip1Prog, flip2Prog) => {
-      const f1 = Math.max(0, Math.min(1, flip1Prog));
-      const f2 = Math.max(0, Math.min(1, flip2Prog));
+      let f1 = Math.max(0, Math.min(1, flip1Prog));
+      let f2 = Math.max(0, Math.min(1, flip2Prog));
+      if (f2 > 0.001) f1 = 1;
+      else if (f1 < 0.999) f2 = 0;
 
-      // Lock 3D leaf rotation and face visibility to the exact same frame
-      leaf1.style.transform = `rotateY(${(-180 * f1).toFixed(3)}deg)`;
-      leaf2.style.transform = `rotateY(${(-180 * f2).toFixed(3)}deg)`;
+      // Single-sided 0deg–90deg half-flaps: zero preserve-3d, zero backface-visibility,
+      // inactive pages removed from render tree via display:none so bleed/mirroring is impossible
+      allPages.forEach(hidePage);
 
-      // Explicitly hide back-facing faces at the exact -90deg (0.5) crossing
-      // and hide fully covered underlying pages so mirrored text can never bleed through
-      setFaceVisible(leaf1Front, f1 < 0.5);
-      setFaceVisible(leaf1Back, f1 >= 0.5 && f2 < 0.99);
-      setFaceVisible(leaf2Front, f1 > 0.001 && f2 < 0.5);
-      setFaceVisible(leaf2Back, f2 >= 0.5);
-      if (baseLeft) baseLeft.style.visibility = f1 < 0.99 ? "visible" : "hidden";
-      if (baseRight) baseRight.style.visibility = f2 > 0.001 ? "visible" : "hidden";
-
-      // Physically accurate z-index stacking on spine pass (-90deg)
-      const activeIdx = f2 >= 0.5 ? 2 : f1 >= 0.5 ? 1 : 0;
-      if (activeIdx === 0) {
-        leaf1.style.zIndex = "5";
-        leaf2.style.zIndex = "3";
-      } else if (activeIdx === 1) {
-        leaf1.style.zIndex = "4";
-        leaf2.style.zIndex = "5";
+      if (f1 <= 0.001 && f2 <= 0.001) {
+        showFlat(p1L);
+        showFlat(p1R);
+      } else if (f1 > 0.001 && f1 < 0.5) {
+        showFlat(p1L);
+        showFlat(p2R);
+        showTurning(p1R, -180 * f1, Math.sin(f1 * Math.PI) * 0.72);
+      } else if (f1 >= 0.5 && f1 < 0.999) {
+        showFlat(p1L);
+        showFlat(p2R);
+        showTurning(p2L, 180 * (1 - f1), Math.sin(f1 * Math.PI) * 0.72);
+      } else if (f1 >= 0.999 && f2 <= 0.001) {
+        showFlat(p2L);
+        showFlat(p2R);
+      } else if (f2 > 0.001 && f2 < 0.5) {
+        showFlat(p2L);
+        showFlat(p3R);
+        showTurning(p2R, -180 * f2, Math.sin(f2 * Math.PI) * 0.72);
+      } else if (f2 >= 0.5 && f2 < 0.999) {
+        showFlat(p2L);
+        showFlat(p3R);
+        showTurning(p3L, 180 * (1 - f2), Math.sin(f2 * Math.PI) * 0.72);
       } else {
-        leaf1.style.zIndex = "3";
-        leaf2.style.zIndex = "6";
+        showFlat(p3L);
+        showFlat(p3R);
       }
+
+      const activeIdx = f2 >= 0.5 ? 2 : f1 >= 0.5 ? 1 : 0;
 
       // Only active spread accepts clicks so underneath pages never intercept clicks
       $$(".spread-page-link", bookRoom).forEach((link) => {
         link.style.pointerEvents = Number(link.dataset.spreadIdx) === activeIdx ? "auto" : "none";
       });
 
-      // Dynamic realistic paper-turn sheen & cast spine shadow
       const s1 = Math.sin(f1 * Math.PI);
       const s2 = Math.sin(f2 * Math.PI);
-      if (l1f) l1f.style.opacity = String((f1 < 0.5 ? s1 * 0.72 : 0).toFixed(3));
-      if (l1b) l1b.style.opacity = String((f1 >= 0.5 ? s1 * 0.72 : 0).toFixed(3));
-      if (l2f) l2f.style.opacity = String((f2 < 0.5 ? s2 * 0.72 : 0).toFixed(3));
-      if (l2b) l2b.style.opacity = String((f2 >= 0.5 ? s2 * 0.72 : 0).toFixed(3));
       if (flipShadow) flipShadow.style.opacity = String((Math.max(s1, s2) * 0.85).toFixed(3));
 
       chapterBtns.forEach((b) => b.classList.toggle("is-active", Number(b.dataset.bookChapter) === activeIdx));

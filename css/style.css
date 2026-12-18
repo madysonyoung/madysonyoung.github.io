@@ -3990,46 +3990,22 @@ body.drawer-open .drawer { transform: translateY(0); pointer-events: auto; }
 .book-boot--left { transform-origin: 42% 96%; }
 .book-boot--right { transform-origin: 59% 96%; }
 
-/* 3D Page-Flipping Book Stage (Exact pixel alignment to open book paper in book-stage-noboot.jpg) */
+/* 3D Page-Flipping Book Stage (Zero preserve-3d / zero backface-visibility: 100% Safari & Chrome safe) */
 .book-3d {
   position: absolute;
   inset: 0;
   z-index: 4;
-  perspective: 2200px;
-  perspective-origin: 50% 45%;
-  transform-style: flat;
+  isolation: isolate;
 }
 
-/* Base static half-pages (S1-L on left, S3-R on right) */
-.book-static-half {
-  position: absolute;
-  top: 14.25%;
-  height: 61.55%;
-  width: 38.35%;
-  overflow: hidden;
-  z-index: 1;
-}
-
-.book-static-half--left {
-  left: 11.65%;
-  background: linear-gradient(270deg, #dcd7cd 0%, #ebe7df 7%, #f0ece4 50%, #ebe7df 100%);
-  box-shadow: inset -1px 0 0 rgba(36, 32, 26, 0.14);
-}
-
-.book-static-half--right {
-  left: 50.0%;
-  background: linear-gradient(90deg, #dbd6cc 0%, #eae6de 7%, #f0ece4 50%, #e9e5dd 100%);
-  box-shadow: inset 1px 0 0 rgba(36, 32, 26, 0.12);
-}
-
-/* Soft dynamic shadow cast on underlying pages while a leaf turns mid-air */
+/* Soft dynamic shadow cast on underlying pages while a flap turns mid-air */
 .book-flip-shadow {
   position: absolute;
   top: 14.25%;
   left: 11.65%;
   width: 76.7%;
   height: 61.55%;
-  z-index: 2;
+  z-index: 3;
   pointer-events: none;
   opacity: 0;
   background: linear-gradient(
@@ -4042,39 +4018,37 @@ body.drawer-open .drawer { transform: translateY(0); pointer-events: auto; }
   );
 }
 
-/* Turning 3D Paper Leaf pivoting cleanly on the 50% center spine */
-.book-leaf {
+/* Single-sided flat half-pages (only active 2 resting or 3 mid-flip pages are displayed) */
+.book-page {
   position: absolute;
   top: 14.25%;
-  left: 50.0%;
-  width: 38.35%;
   height: 61.55%;
-  transform-origin: left center;
-  -webkit-transform-style: preserve-3d;
-  transform-style: preserve-3d;
-}
-
-.book-leaf--1 { z-index: 5; }
-.book-leaf--2 { z-index: 3; }
-
-.leaf-face {
-  position: absolute;
-  inset: 0;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
+  width: 38.35%;
   overflow: hidden;
+  display: none;
+  z-index: 2;
 }
 
-.leaf-face--front {
-  transform: rotateY(0deg) translateZ(1px);
-  background: linear-gradient(90deg, #dbd6cc 0%, #eae6de 7%, #f0ece4 50%, #e9e5dd 100%);
-  box-shadow: inset 1px 0 0 rgba(36, 32, 26, 0.14), 1px 0 3px rgba(24, 21, 18, 0.08);
-}
-
-.leaf-face--back {
-  transform: rotateY(180deg) translateZ(1px);
+.book-page--left {
+  left: 11.65%;
+  transform-origin: right center;
   background: linear-gradient(270deg, #dcd7cd 0%, #ebe7df 7%, #f0ece4 50%, #ebe7df 100%);
-  box-shadow: inset -1px 0 0 rgba(36, 32, 26, 0.14), -1px 0 3px rgba(24, 21, 18, 0.08);
+  box-shadow: inset -1px 0 0 rgba(36, 32, 26, 0.14);
+}
+
+.book-page--right {
+  left: 50.0%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, #dbd6cc 0%, #eae6de 7%, #f0ece4 50%, #e9e5dd 100%);
+  box-shadow: inset 1px 0 0 rgba(36, 32, 26, 0.14);
+}
+
+.book-page--right.is-turning {
+  box-shadow: inset 1px 0 0 rgba(36, 32, 26, 0.16), 8px 6px 20px rgba(24, 21, 18, 0.16);
+}
+
+.book-page--left.is-turning {
+  box-shadow: inset -1px 0 0 rgba(36, 32, 26, 0.16), -8px 6px 20px rgba(24, 21, 18, 0.16);
 }
 
 .leaf-sheen {
@@ -4085,11 +4059,11 @@ body.drawer-open .drawer { transform: translateY(0); pointer-events: auto; }
   opacity: 0;
 }
 
-.leaf-face--front .leaf-sheen {
+.book-page--right .leaf-sheen {
   background: linear-gradient(90deg, rgba(20, 18, 15, 0.28) 0%, rgba(20, 18, 15, 0.08) 45%, rgba(255, 252, 245, 0.14) 100%);
 }
 
-.leaf-face--back .leaf-sheen {
+.book-page--left .leaf-sheen {
   background: linear-gradient(270deg, rgba(20, 18, 15, 0.28) 0%, rgba(20, 18, 15, 0.08) 45%, rgba(255, 252, 245, 0.14) 100%);
 }
 
