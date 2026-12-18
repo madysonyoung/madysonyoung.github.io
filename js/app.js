@@ -550,22 +550,22 @@ function initScroll() {
         scrub: 0.35,
         onUpdate: (self) => {
           document.body.classList.toggle("at-ocean-intro", self.progress < 0.72);
-          intro.style.pointerEvents = self.progress > 0.65 ? "none" : "auto";
+          intro.style.pointerEvents = self.progress > 0.55 ? "none" : "auto";
         },
       },
     });
 
     openingTl
-      .to(".intro-scroll-cue", { opacity: 0, y: 10, duration: 0.18, ease: "none" }, 0)
-      .to(".intro-bg", { scale: 1.07, yPercent: 5, duration: 0.72, ease: "none" }, 0)
-      .to("#introScript", { y: -34, opacity: 0, duration: 0.3, ease: "power1.in" }, 0.02)
-      .to("#introName", { y: -24, scale: 0.96, opacity: 0, duration: 0.32, ease: "power1.in" }, 0.05)
-      .to(intro, { yPercent: -100, duration: 0.72, ease: "power2.inOut" }, 0.06)
+      .to(".intro-scroll-cue", { opacity: 0, y: 8, duration: 0.16, ease: "none" }, 0)
+      .to(".intro-bg", { scale: 1.07, duration: 0.72, ease: "power1.out" }, 0)
+      .to("#introScript", { y: -14, opacity: 0, duration: 0.34, ease: "power1.inOut" }, 0.04)
+      .to("#introName", { scale: 1.03, opacity: 0, duration: 0.38, ease: "power1.inOut" }, 0.06)
+      .to(intro, { opacity: 0, duration: 0.62, ease: "power2.inOut" }, 0.14)
       .to(".cover-media img, .cover-media video", { scale: 1, duration: 0.68, ease: "power2.out" }, 0.16)
-      .to(".cover-script", { opacity: 1, x: 0, duration: 0.44, ease: "power2.out" }, 0.24)
-      .to(".cover-caps", { opacity: 1, x: 0, duration: 0.44, ease: "power2.out" }, 0.24)
-      .to(".hero-title-l1, .hero-title-l2", { yPercent: 0, opacity: 1, stagger: 0.08, duration: 0.46, ease: "power3.out" }, 0.28)
-      .to(".cover-foot", { opacity: 1, y: 0, duration: 0.32, ease: "power2.out" }, 0.48)
+      .to(".cover-script", { opacity: 1, x: 0, duration: 0.44, ease: "power2.out" }, 0.28)
+      .to(".cover-caps", { opacity: 1, x: 0, duration: 0.44, ease: "power2.out" }, 0.28)
+      .to(".hero-title-l1, .hero-title-l2", { yPercent: 0, opacity: 1, stagger: 0.08, duration: 0.46, ease: "power3.out" }, 0.32)
+      .to(".cover-foot", { opacity: 1, y: 0, duration: 0.32, ease: "power2.out" }, 0.52)
       .to({}, { duration: 0.1 });
   }
 

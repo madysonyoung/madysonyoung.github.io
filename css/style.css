@@ -145,8 +145,7 @@ em { font-style: normal; }
   display: grid;
   place-items: center;
   overflow: hidden;
-  will-change: transform;
-  box-shadow: 0 24px 60px rgba(7, 24, 32, 0.42);
+  will-change: opacity;
   --title-stroke: rgba(255, 250, 242, 0.92);
   --cheetah-stroke: rgba(255, 250, 242, 0.92);
 }
