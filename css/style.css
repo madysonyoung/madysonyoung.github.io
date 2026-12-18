@@ -2889,12 +2889,12 @@ body.curator-active [data-editable] {
 }
 
 /* =========================================================
-   ROOM 01 · PEARLY GLASS SILK WITH SHIMMER + BORA BORA BLUE
+   ROOM 01 · EURO VINTAGE FILET-CROCHET LACE + PEARLY SILK SHIMMER
    ========================================================= */
 .room--silk {
-  background: #e5e9ee;
+  background: #f3efe8;
   color: #1a1518;
-  border-bottom-color: rgba(26, 21, 24, 0.13);
+  border-bottom-color: rgba(26, 21, 24, 0.14);
   overflow: hidden;
   isolation: isolate;
 }
@@ -2902,10 +2902,10 @@ body.curator-active [data-editable] {
 .room--silk::before {
   content: "";
   position: absolute;
-  inset: -4%;
+  inset: -2%;
   z-index: -2;
-  background: url("../media/pearly-glass-silk.jpg") center / cover;
-  filter: contrast(1.08) brightness(1.01) saturate(1.08);
+  background: url("../media/euro-filet-lace-bg.jpg") center / cover;
+  filter: contrast(1.04) brightness(1.01) saturate(1.02);
   pointer-events: none;
 }
 
@@ -2915,26 +2915,24 @@ body.curator-active [data-editable] {
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(ellipse at 20% 22%, rgba(164, 236, 246, 0.24) 0%, transparent 48%),
-    radial-gradient(ellipse at 78% 28%, rgba(253, 224, 238, 0.24) 0%, transparent 46%),
-    radial-gradient(ellipse at 64% 80%, rgba(226, 234, 255, 0.22) 0%, transparent 48%),
-    linear-gradient(125deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.42) 34%, rgba(210, 240, 248, 0.14) 56%, rgba(255, 236, 246, 0.22) 74%, rgba(255, 255, 255, 0.1) 100%);
-  mix-blend-mode: soft-light;
+    radial-gradient(ellipse at 18% 20%, rgba(164, 236, 246, 0.22) 0%, transparent 48%),
+    radial-gradient(ellipse at 82% 26%, rgba(253, 224, 238, 0.24) 0%, transparent 48%),
+    linear-gradient(95deg, rgba(255, 253, 248, 0.14) 0%, rgba(255, 253, 249, 0.34) 48%, rgba(255, 253, 250, 0.56) 100%);
   pointer-events: none;
 }
 
-.room--silk .room-bar { border-bottom-color: rgba(28, 20, 22, 0.16); }
-.room--silk .room-code { color: #39b5c2; text-shadow: 0 1px 10px rgba(255, 255, 255, 0.72); }
-.room--silk .room-coord { color: #544640; }
+.room--silk .room-bar { border-bottom-color: rgba(28, 20, 22, 0.18); }
+.room--silk .room-code { color: #1d9ba8; text-shadow: 0 1px 12px rgba(255, 255, 255, 0.9); }
+.room--silk .room-coord { color: #463a35; text-shadow: 0 1px 10px rgba(255, 255, 255, 0.78); }
 .room--silk .about-script {
-  color: #46c4d0;
-  text-shadow: 0 2px 18px rgba(255, 255, 255, 0.82), 0 1px 2px rgba(16, 72, 80, 0.18);
+  color: #2fb8c6;
+  text-shadow: 0 2px 20px rgba(255, 255, 255, 0.95), 0 1px 2px rgba(14, 68, 76, 0.22);
 }
-.room--silk .hero-statement { color: #1b1315; text-shadow: 0 1px 12px rgba(255, 255, 255, 0.52); }
-.room--silk .hero-sub { color: #433733; text-shadow: 0 1px 10px rgba(255, 255, 255, 0.48); }
-.room--silk .hero-index { border-top-color: rgba(28, 20, 22, 0.18); }
-.room--silk .idx-k { color: #5e4f49; }
-.room--silk .idx-v { color: #1b1315; }
+.room--silk .hero-statement { color: #191114; text-shadow: 0 1px 14px rgba(255, 255, 255, 0.85); }
+.room--silk .hero-sub { color: #362b28; text-shadow: 0 1px 12px rgba(255, 255, 255, 0.82); }
+.room--silk .hero-index { border-top-color: rgba(28, 20, 22, 0.22); }
+.room--silk .idx-k { color: #544640; }
+.room--silk .idx-v { color: #191114; text-shadow: 0 1px 10px rgba(255, 255, 255, 0.75); }
 
 .room--silk .arch-btn--solid {
   background: #1c1416;
