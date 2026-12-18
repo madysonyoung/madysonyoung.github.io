@@ -2980,6 +2980,16 @@ body.curator-active [data-editable] {
   --cheetah-stroke: #111113;
 }
 
+.room--masthead-only {
+  padding: clamp(46px, 5.5vw, 76px) 0;
+}
+
+.editorial-masthead--solo {
+  border-bottom: 0;
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+
 .room--editorial .room-bar { border-bottom-color: rgba(17, 17, 19, 0.15); }
 .room--editorial .room-code { color: #111113; }
 .room--editorial .room-coord { color: #5b5a5f; }
