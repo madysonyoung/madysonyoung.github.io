@@ -355,12 +355,13 @@ em { font-style: normal; }
   background: var(--glass);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  transition: background-color 0.45s ease, border-color 0.45s ease;
+  transition: transform 0.48s var(--ease), opacity 0.38s ease, background-color 0.45s ease, border-color 0.45s ease;
 }
 
-body.at-ocean-intro .nav {
-  background: rgba(10, 44, 56, 0.28);
-  border-bottom-color: rgba(255, 250, 242, 0.16);
+body.at-ocean-intro:not(.drawer-open) .nav {
+  transform: translateY(-105%);
+  opacity: 0;
+  pointer-events: none;
 }
 
 .nav-inner {

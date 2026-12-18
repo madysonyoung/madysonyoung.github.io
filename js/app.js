@@ -549,7 +549,7 @@ function initScroll() {
         end: "bottom bottom",
         scrub: 0.35,
         onUpdate: (self) => {
-          document.body.classList.toggle("at-ocean-intro", self.progress < 0.32);
+          document.body.classList.toggle("at-ocean-intro", self.progress < 0.72);
           intro.style.pointerEvents = self.progress > 0.65 ? "none" : "auto";
         },
       },
