@@ -76,6 +76,76 @@
       }
     ]
   },
+  "campaignSpreads": [
+    {
+      "id": "ugg-levis",
+      "num": "01",
+      "brand": "UGG × Levi's",
+      "category": "BRAND COLLABORATION",
+      "season": "FALL CAPSULE",
+      "headline": "California Born. Built to Live In.",
+      "page": "campaign-ugg-levis.html",
+      "cursor": "OPEN UGG × LEVI'S",
+      "left": {
+        "src": "media/campaigns/ugg-levis-boot-hero.jpg",
+        "alt": "UGG x Levi's 501 Concho Platform Boots",
+        "objectPosition": "center 82%",
+        "caption": "501® CONCHO BOOTS · $250"
+      },
+      "right": {
+        "src": "media/campaigns/ugg-levis-slippers-hero.jpg",
+        "alt": "UGG x Levi's 501 Denim Platform Slippers",
+        "objectPosition": "center 86%",
+        "caption": "501® DENIM SLIPPERS · $165"
+      }
+    },
+    {
+      "id": "rhode",
+      "num": "02",
+      "brand": "rhode yacht club",
+      "category": "PRODUCT LAUNCH",
+      "season": "SUMMER DROP",
+      "headline": "Glazed at Sea.",
+      "page": "campaign-rhode.html",
+      "cursor": "OPEN RHODE",
+      "left": {
+        "src": "media/campaigns/rhode-mask-hero.jpg",
+        "alt": "rhode Peptide Glazing Face Mask",
+        "objectPosition": "center 22%",
+        "caption": "PEPTIDE GLAZING MASK · $28"
+      },
+      "right": {
+        "src": "media/campaigns/rhode-spf-ledge.jpg",
+        "alt": "rhode Glazing Mist SPF 50",
+        "objectPosition": "center 53%",
+        "scale": 1.15,
+        "transformOrigin": "center 62%",
+        "caption": "GLAZING MIST SPF 50 · $34"
+      }
+    },
+    {
+      "id": "bloom",
+      "num": "03",
+      "brand": "12 Days of Bloom",
+      "category": "HOLIDAY ADVENT",
+      "season": "WINTER LAUNCH",
+      "headline": "12 Full-Size Days of Bloom.",
+      "page": "campaign-bloom.html",
+      "cursor": "OPEN BLOOM",
+      "left": {
+        "src": "media/campaigns/bloom-carousel-hero.jpg",
+        "alt": "12 Days of Bloom Holiday Advent Calendar",
+        "objectPosition": "center 58%",
+        "caption": "2-TIER CAROUSEL · $39.99"
+      },
+      "right": {
+        "src": "media/campaigns/bloom-cans-snow.jpg",
+        "alt": "Bloom 3 Exclusive Holiday Cans",
+        "objectPosition": "center 58%",
+        "caption": "3 EXCLUSIVE HOLIDAY FLAVORS"
+      }
+    }
+  ],
   "campaignBook": {
     "left": [
       {

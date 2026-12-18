@@ -131,45 +131,80 @@ function updateGalleryIndicator(idx) {
 
 function renderWork() {
   const spread = $("#campaignBookSpread");
-  const book = state.data.campaignBook;
-  if (!spread || !book) return;
+  const chapterNav = $("#bookChapterNav");
+  const spreads = state.data.campaignSpreads;
+  if (!spread || !spreads || spreads.length < 3) return;
 
-  const renderPage = (items, side) => `
-    <div class="book-page book-page--${side}">
-      ${items
-        .map(
-          (item) => `
-        <div class="book-entry" data-campaign-group="${item.group}">
-          <a href="${item.page}" class="book-cap" data-cursor="${item.cursor}" aria-label="Open ${item.alt} campaign">
-            ${item.lines.map((l) => `<span>${l}</span>`).join("")}
-          </a>
-          <a href="${item.page}" class="book-photo-link" data-cursor="${item.cursor}" aria-label="Open ${item.alt} full campaign">
-            <img src="${item.src}" alt="${item.alt}" style="object-position:${item.objectPosition || "center"};--img-scale:${item.scale || 1};transform-origin:${item.transformOrigin || "center"}" loading="lazy" />
-            <span class="book-open-cue">OPEN ↗</span>
-          </a>
-        </div>`
-        )
-        .join("")}
+  const imgHtml = (side) =>
+    `<img src="${side.src}" alt="${side.alt}" style="object-position:${side.objectPosition || "center"};--img-scale:${side.scale || 1};transform-origin:${side.transformOrigin || "center"}" loading="eager" />`;
+
+  const leftPageHtml = (c, idx) => `
+    <a href="${c.page}" class="spread-page-link spread-page-link--left" data-spread-idx="${idx}" data-cursor="${c.cursor}" aria-label="Open ${c.brand} full mock campaign">
+      <div class="folio-top"><strong>${c.num} / 03</strong><span>${c.category}</span></div>
+      <div class="spread-photo-frame">${imgHtml(c.left)}</div>
+      <div class="folio-foot"><span>${c.left.caption}</span><span>↗</span></div>
+    </a>`;
+
+  const rightPageHtml = (c, idx) => `
+    <a href="${c.page}" class="spread-page-link spread-page-link--right" data-spread-idx="${idx}" data-cursor="${c.cursor}" aria-label="Open ${c.brand} full mock campaign">
+      <div class="folio-top"><strong>${c.brand}</strong><span>${c.season}</span></div>
+      <div class="spread-photo-frame">${imgHtml(c.right)}</div>
+      <div class="spread-meta">
+        <div class="spread-headline">${c.headline}</div>
+        <div class="spread-cta-row"><span>${c.right.caption}</span><span>OPEN ↗</span></div>
+      </div>
+    </a>`;
+
+  const [c1, c2, c3] = spreads;
+
+  spread.innerHTML = `
+    <div class="book-static-half book-static-half--left" id="bookBaseLeft">
+      ${leftPageHtml(c1, 0)}
+    </div>
+    <div class="book-static-half book-static-half--right" id="bookBaseRight">
+      ${rightPageHtml(c3, 2)}
+    </div>
+    <div class="book-flip-shadow" id="bookFlipShadow" aria-hidden="true"></div>
+    <div class="book-leaf book-leaf--2" id="bookLeaf2">
+      <div class="leaf-face leaf-face--front">
+        ${rightPageHtml(c2, 1)}
+        <div class="leaf-sheen" id="leaf2FrontSheen" aria-hidden="true"></div>
+      </div>
+      <div class="leaf-face leaf-face--back">
+        ${leftPageHtml(c3, 2)}
+        <div class="leaf-sheen" id="leaf2BackSheen" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="book-leaf book-leaf--1" id="bookLeaf1">
+      <div class="leaf-face leaf-face--front">
+        ${rightPageHtml(c1, 0)}
+        <div class="leaf-sheen" id="leaf1FrontSheen" aria-hidden="true"></div>
+      </div>
+      <div class="leaf-face leaf-face--back">
+        ${leftPageHtml(c2, 1)}
+        <div class="leaf-sheen" id="leaf1BackSheen" aria-hidden="true"></div>
+      </div>
     </div>`;
 
-  spread.innerHTML = renderPage(book.left, "left") + renderPage(book.right, "right");
-
-  const setGroupHover = (group, active) => {
-    $$(`[data-campaign-group="${group}"]`, spread).forEach((el) => el.classList.toggle("is-group-hover", active));
-    $$(`[data-group-trigger="${group}"]`).forEach((el) => el.classList.toggle("is-group-hover", active));
-  };
-
-  $$("[data-campaign-group]", spread).forEach((entry) => {
-    const g = entry.dataset.campaignGroup;
-    entry.addEventListener("mouseenter", () => setGroupHover(g, true));
-    entry.addEventListener("mouseleave", () => setGroupHover(g, false));
+  // Sync hover state across both left and right pages of the same campaign spread
+  $$(".spread-page-link", spread).forEach((link) => {
+    const idx = link.dataset.spreadIdx;
+    const toggle = (on) =>
+      $$(`.spread-page-link[data-spread-idx="${idx}"]`, spread).forEach((el) => el.classList.toggle("is-spread-hover", on));
+    link.addEventListener("mouseenter", () => toggle(true));
+    link.addEventListener("mouseleave", () => toggle(false));
   });
 
-  $$("[data-group-trigger]").forEach((link) => {
-    const g = link.dataset.groupTrigger;
-    link.addEventListener("mouseenter", () => setGroupHover(g, true));
-    link.addEventListener("mouseleave", () => setGroupHover(g, false));
-  });
+  if (chapterNav) {
+    chapterNav.innerHTML = spreads
+      .map(
+        (c, i) => `
+      <button type="button" class="book-chapter-btn ${i === 0 ? "is-active" : ""}" data-book-chapter="${i}">
+        <span>${c.num}</span> ${c.brand}
+      </button>`
+      )
+      .join("");
+  }
 }
 
 function renderEditorial() {
@@ -580,6 +615,125 @@ function initScroll() {
   gsap.from(".about .clip-photo", { y: 56, opacity: 0, rotation: -4.5, duration: 1.0, ease: "power3.out", scrollTrigger: { trigger: "#about", start: "top 75%", once: true } });
   gsap.from(".about-script", { clipPath: "inset(0 100% 0 0)", duration: 1.2, ease: "power2.inOut", scrollTrigger: { trigger: ".about-script", start: "top 85%", once: true } });
   gsap.from(".about .hero-left > *:not(.about-script)", { y: 24, opacity: 0, stagger: 0.08, duration: 0.7, ease: "power3.out", scrollTrigger: { trigger: ".about .hero-left", start: "top 80%", once: true } });
+
+  // Mock Campaigns: Realistic alternating 2-boot step-up + 3D Scroll-Flipping Book
+  const bookRoom = $("#work");
+  const leaf1 = $("#bookLeaf1");
+  const leaf2 = $("#bookLeaf2");
+  const bootLeft = $("#bootLeft");
+  const bootRight = $("#bootRight");
+  const flipShadow = $("#bookFlipShadow");
+  const chapterBtns = $$("[data-book-chapter]");
+
+  if (bookRoom && leaf1 && leaf2) {
+    const syncBookState = (flip1Prog, flip2Prog) => {
+      const f1 = Math.max(0, Math.min(1, flip1Prog));
+      const f2 = Math.max(0, Math.min(1, flip2Prog));
+
+      // Physically accurate z-index stacking on spine pass (-90deg)
+      const activeIdx = f2 >= 0.5 ? 2 : f1 >= 0.5 ? 1 : 0;
+      if (activeIdx === 0) {
+        leaf1.style.zIndex = "5";
+        leaf2.style.zIndex = "3";
+      } else if (activeIdx === 1) {
+        leaf1.style.zIndex = "3";
+        leaf2.style.zIndex = "5";
+      } else {
+        leaf1.style.zIndex = "2";
+        leaf2.style.zIndex = "5";
+      }
+
+      // Only active spread accepts clicks so underneath pages never intercept clicks
+      $$(".spread-page-link", bookRoom).forEach((link) => {
+        link.style.pointerEvents = Number(link.dataset.spreadIdx) === activeIdx ? "auto" : "none";
+      });
+
+      // Dynamic realistic paper-turn sheen & cast spine shadow
+      const s1 = Math.sin(f1 * Math.PI);
+      const s2 = Math.sin(f2 * Math.PI);
+      const l1f = $("#leaf1FrontSheen");
+      const l1b = $("#leaf1BackSheen");
+      const l2f = $("#leaf2FrontSheen");
+      const l2b = $("#leaf2BackSheen");
+      if (l1f) l1f.style.opacity = String((f1 < 0.5 ? s1 * 0.72 : 0).toFixed(3));
+      if (l1b) l1b.style.opacity = String((f1 >= 0.5 ? s1 * 0.72 : 0).toFixed(3));
+      if (l2f) l2f.style.opacity = String((f2 < 0.5 ? s2 * 0.72 : 0).toFixed(3));
+      if (l2b) l2b.style.opacity = String((f2 >= 0.5 ? s2 * 0.72 : 0).toFixed(3));
+      if (flipShadow) flipShadow.style.opacity = String((Math.max(s1, s2) * 0.85).toFixed(3));
+
+      chapterBtns.forEach((b) => b.classList.toggle("is-active", Number(b.dataset.bookChapter) === activeIdx));
+    };
+
+    // Initial state: Spread 1 open & clickable
+    syncBookState(0, 0);
+
+    // 1. Realistic alternating two-boot step-up as you approach the book
+    if (bootLeft && bootRight) {
+      gsap.set(bootRight, { yPercent: 24, scale: 0.95, rotation: 2.6, opacity: 0.75 });
+      gsap.set(bootLeft, { yPercent: 30, scale: 0.93, rotation: -3.2, opacity: 0.65 });
+
+      const stepTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: bookRoom,
+          start: "top 72%",
+          end: "top top+=100",
+          scrub: 0.4,
+        },
+      });
+
+      // Right boot lifts gently & steps forward first, then plants solidly
+      stepTl
+        .to(bootRight, { yPercent: 10, scale: 1.04, rotation: -1.4, opacity: 1, duration: 0.34, ease: "power1.out" }, 0)
+        .to(bootRight, { yPercent: 0, scale: 1, rotation: 0, duration: 0.28, ease: "power2.inOut" }, 0.34)
+        // Left boot lifts smoothly mid-stride & steps up right beside it, then plants
+        .to(bootLeft, { yPercent: 13, scale: 1.04, rotation: 1.6, opacity: 1, duration: 0.36, ease: "power1.out" }, 0.32)
+        .to(bootLeft, { yPercent: 0, scale: 1, rotation: 0, duration: 0.32, ease: "power2.inOut" }, 0.68);
+    }
+
+    // 2. Scroll-scrubbed 3D page flips while paused on the book (Spread 1 -> Spread 2 -> Spread 3)
+    const flipState = { f1: 0, f2: 0 };
+    const bookTl = gsap.timeline({
+      scrollTrigger: {
+        trigger: bookRoom,
+        start: "top top+=66",
+        end: "bottom bottom",
+        scrub: 0.45,
+        onUpdate: () => syncBookState(flipState.f1, flipState.f2),
+      },
+    });
+
+    // Brief hold on Spread 1 (0.00 -> 0.14)
+    bookTl
+      .to({}, { duration: 0.14 }, 0)
+      // Page Flip 1: UGG x Levi's -> rhode yacht club (0.14 -> 0.44)
+      .to(leaf1, { rotationY: -180, duration: 0.3, ease: "power1.inOut" }, 0.14)
+      .to(flipState, { f1: 1, duration: 0.3, ease: "power1.inOut" }, 0.14)
+      // Subtle living weight shift in boots during Flip 1
+      .to(bootRight, { y: -2, rotation: -0.45, duration: 0.15, ease: "sine.inOut" }, 0.2)
+      .to(bootRight, { y: 0, rotation: 0, duration: 0.15, ease: "sine.inOut" }, 0.35)
+      // Breath on Spread 2 (0.44 -> 0.58)
+      .to({}, { duration: 0.14 }, 0.44)
+      // Page Flip 2: rhode yacht club -> 12 Days of Bloom (0.58 -> 0.88)
+      .to(leaf2, { rotationY: -180, duration: 0.3, ease: "power1.inOut" }, 0.58)
+      .to(flipState, { f2: 1, duration: 0.3, ease: "power1.inOut" }, 0.58)
+      // Subtle living weight shift in boots during Flip 2
+      .to(bootLeft, { y: -2, rotation: 0.45, duration: 0.15, ease: "sine.inOut" }, 0.64)
+      .to(bootLeft, { y: 0, rotation: 0, duration: 0.15, ease: "sine.inOut" }, 0.79)
+      // Breath on Spread 3 before unsticking down to masthead & Resume (0.88 -> 1.00)
+      .to({}, { duration: 0.12 }, 0.88);
+
+    // Chapter buttons smoothly jump straight to each spread's resting scroll position
+    const targetProgress = [0.06, 0.51, 0.94];
+    chapterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.bookChapter);
+        const st = bookTl.scrollTrigger;
+        if (!st) return;
+        const y = st.start + (st.end - st.start) * targetProgress[idx];
+        state.lenis ? state.lenis.scrollTo(y, { duration: 0.95 }) : window.scrollTo({ top: y, behavior: "smooth" });
+      });
+    });
+  }
 
   // Generic reveals
   $$(".reveal-up").forEach((el) =>

@@ -23,7 +23,7 @@
     <div class="container nav-inner">
       <nav class="nav-side nav-side--left" aria-label="Sections">
         <a href="#about" class="nav-link">About Me</a>
-        <a href="#work" class="nav-link">Work</a>
+        <a href="#work" class="nav-link">Mock Campaigns</a>
       </nav>
 
       <a href="#top" class="brand" data-cursor="TOP">
@@ -51,7 +51,7 @@
     <div class="drawer-kicker">MENU</div>
     <nav class="drawer-links" aria-label="Menu navigation">
       <a href="#about" class="drawer-link"><span>01</span> About Me <i class="drawer-arrow" aria-hidden="true">→</i></a>
-      <a href="#work" class="drawer-link"><span>02</span> Selected Work <i class="drawer-arrow" aria-hidden="true">→</i></a>
+      <a href="#work" class="drawer-link"><span>02</span> Mock Campaigns <i class="drawer-arrow" aria-hidden="true">→</i></a>
       <a href="#resume" class="drawer-link"><span>03</span> Resume <i class="drawer-arrow" aria-hidden="true">→</i></a>
       <a href="#contact" class="drawer-link"><span>04</span> Contact <i class="drawer-arrow" aria-hidden="true">→</i></a>
     </nav>
@@ -135,7 +135,7 @@
 
             <div class="hero-actions">
               <a href="#work" class="arch-btn arch-btn--solid" data-cursor="VIEW">
-                <span>SEE SELECTED WORK</span>
+                <span>SEE MOCK CAMPAIGNS</span>
                 <i data-lucide="arrow-down-right" style="width:15px;height:15px;"></i>
               </a>
             </div>
@@ -156,19 +156,25 @@
       <div class="dream-track" id="dreamTrack"></div>
     </div>
 
-    <!-- ================= SELECTED WORK (Single Open Editorial Book Photo) ================= -->
-    <section class="room campaign-book-room" id="work">
-      <div class="container">
-        <div class="book-room-bar">
-          <span class="room-code">02 · SELECTED WORK</span>
-          <span class="room-coord">CLICK ANY PRODUCT IN THE BOOK FOR FULL MOCK CAMPAIGN</span>
-        </div>
-
-        <div class="book-stage-wrap">
-          <div class="book-stage" id="campaignBookStage">
-            <img class="book-stage-bg" src="media/campaign-book-stage.jpg" alt="Open editorial campaign book resting on an antique silver tray on concrete" />
-            <div class="book-spread" id="campaignBookSpread"></div>
+    <!-- ================= MOCK CAMPAIGNS (Scroll-Flipping 3D Editorial Book + Stepping Boots) ================= -->
+    <section class="room campaign-book-room" id="work" aria-label="Mock Campaigns">
+      <div class="book-sticky-shell">
+        <div class="container book-shell-inner">
+          <div class="book-room-bar">
+            <span class="room-code">02 · MOCK CAMPAIGNS</span>
+            <span class="room-coord">SCROLL TO FLIP PAGES · CLICK ANY SPREAD FOR FULL CAMPAIGN</span>
           </div>
+
+          <div class="book-stage-wrap">
+            <div class="book-stage" id="campaignBookStage">
+              <img class="book-stage-bg" src="media/book-stage-noboot.jpg" alt="Open editorial mock campaigns book resting on an antique silver tray on concrete" />
+              <div class="book-3d" id="campaignBookSpread"></div>
+              <img class="book-boot book-boot--left" id="bootLeft" src="media/boot-left.png" alt="" aria-hidden="true" />
+              <img class="book-boot book-boot--right" id="bootRight" src="media/boot-right.png" alt="" aria-hidden="true" />
+            </div>
+          </div>
+
+          <nav class="book-chapter-nav" id="bookChapterNav" aria-label="Mock campaign spreads"></nav>
         </div>
       </div>
     </section>
