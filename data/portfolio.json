@@ -22,7 +22,7 @@
     ],
     "headlineLine1": "Madyson",
     "headlineLine2": "Young",
-    "kicker": "BRAND · SOCIAL · CREATIVE · LOS ANGELES 2027",
+    "kicker": "BRAND · SOCIAL · CREATOR MARKETING · LOS ANGELES",
     "cover": {
       "src": "media/pasted/closet-fur-red.jpg",
       "type": "image"
@@ -273,7 +273,7 @@
         "Conflict Vetting"
       ],
       "highlights": [
-        "Peptide Glazing Mask ($28/4) · Glazing Mist SPF 50 ($34) · Duo ($58)",
+        "Peptide Glazing Mask ($28/4) · Glazing Mist SPF 50 ($36) · Duo ($58)",
         "2 sculptural beach PR boxes (Ocean Scallop & Plush Terry Cabana)",
         "UV-camera marina pop-ups · dermatologist & conflict-free creator cast"
       ],
@@ -362,37 +362,37 @@
     {
       "num": "01",
       "preview": "media/pasted/zebra-turquoise.jpg",
-      "previewLabel": "AGENCY + STARTUP",
-      "title": "LA Agency & Startup Tested",
-      "desc": "Pitched an Edikted × Tinder pop-up in LA and led brand content & NYC B2B events at a startup."
+      "previewLabel": "AGENCY + BRAND",
+      "title": "LA Agency & Brand Ownership",
+      "desc": "Pitched an Edikted × Tinder pop-up at Full Picture LA and own brand content, AI workflows, and NYC event growth at View AI."
     },
     {
       "num": "02",
       "preview": "media/pasted/shoe-boxes.jpg",
-      "previewLabel": "DESIGN + AI SPEED",
-      "title": "Design & AI Execution Speed",
-      "desc": "Illustrator, Canva, pitch decks, packaging mockups, and AI tools to ship studio work fast."
+      "previewLabel": "AI + CREATIVE SPEED",
+      "title": "Studio-Grade AI & Design Speed",
+      "desc": "Adobe Illustrator, Canva, packaging mockups, and AI creative workflows to ship campaign-ready assets fast."
     },
     {
       "num": "03",
       "preview": "media/pasted/turquoise-umbrellas.jpg",
-      "previewLabel": "CREATIVE + DATA",
-      "title": "Creative + Business Rigor",
-      "desc": "3.87 BYU Marriott Marketing grad fluent in TikTok culture, influencer outreach, SQL, and Tableau."
+      "previewLabel": "CREATIVE + ANALYTICS",
+      "title": "Taste Backed by Business Rigor",
+      "desc": "3.87 BYU Marriott Marketing grad fluent in TikTok creator culture, influencer vetting, SQL, Tableau, and launch KPIs."
     },
     {
       "num": "04",
       "preview": "media/pasted/zebra-anthuriums.jpg",
-      "previewLabel": "COMMERCIAL TASTE",
-      "title": "Strategy + Taste in One",
-      "desc": "I connect cultural trends to real sell-through, pricing, and brand equity, not just moodboards."
+      "previewLabel": "COMMERCIAL GTM",
+      "title": "Pricing, Retail & Creator Strategy",
+      "desc": "I tie cultural taste to real sell-through, unit economics, Sephora/Target margin discipline, and brand-safe creator casting."
     },
     {
       "num": "05",
       "preview": "media/pasted/paris-cafe.jpg",
-      "previewLabel": "PROVEN METRICS",
-      "title": "Proven Organic Growth",
-      "desc": "Real results on the board: +98% page growth, +50% IG engagement, and +2,000 followers."
+      "previewLabel": "PROVEN GROWTH",
+      "title": "Verified Organic Growth",
+      "desc": "Real channel growth on the board: +98% page engagement, +50% IG engagement, +2,000 followers, and NYC B2B client wins."
     }
   ],
   "metrics": [
@@ -475,8 +475,8 @@
           "analytics"
         ],
         "bullets": [
-          "Managed brand design, visual content, and social media for a dental tech startup to help generate B2B leads",
-          "Created promotional graphics and marketing content using Canva and AI content generation tools",
+          "Managed brand identity, visual content, and social media for a dental tech startup to drive brand awareness and B2B lead generation",
+          "Produced promotional graphics and campaign assets using Canva and AI creative generation workflows",
           "Appeared on camera in View AI's promotional advertisement to represent the brand",
           "Represented View AI at a New York dental conference where multiple B2B clients were acquired"
         ]
@@ -492,7 +492,7 @@
           "events"
         ],
         "bullets": [
-          "Built a pitch deck and event plan for an Edikted x Tinder pop-up campaign and reached out to influencers and partners",
+          "Built an integrated pitch deck and experiential event plan for an Edikted × Tinder pop-up campaign, leading influencer and brand partner outreach",
           "Created vision boards, creative plans, and slide decks using Adobe Illustrator, Canva, TikTok, and Instagram for corporate parties, podcasts, pop-ups, and concerts",
           "Tracked daily media trends and pitched creative campaign ideas to leadership for client approval"
         ]
@@ -992,7 +992,15 @@
     "Bon Bon",
     "Target",
     "Urban Outfitters",
-    "e.l.f. Beauty"
+    "e.l.f. Beauty",
+    "Vuori",
+    "OUAI",
+    "Hourglass",
+    "Madhappy",
+    "Sweetgreen",
+    "Instacart",
+    "Red Bull",
+    "Cymbiotika"
   ],
   "socialIdeas": {
     "calendarBrand": "Summer Fridays · Holiday Edition",

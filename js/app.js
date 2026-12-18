@@ -330,8 +330,8 @@ function renderResume() {
 
   const r = state.data.resume;
   const shortTag = {
-    "View AI": "Brand design, on-camera promotional ad & New York B2B conference.",
-    "Full Picture Productions": "Edikted × Tinder pop-up pitch deck, influencer outreach & daily trend decks.",
+    "View AI": "Owned brand identity, AI-assisted content workflows, on-camera ad talent & NYC trade-show client acquisition.",
+    "Full Picture Productions": "Pitched Edikted × Tinder pop-up activation, led creator & partner outreach, and built LA client decks.",
     "Coast Property Management": "Social and website refresh lifting engagement by 25% plus owner outreach.",
     "Five Sushi Brothers": "Instagram strategy overhaul driving +50% engagement and 2,000+ new followers.",
     "Crisp Catering": "Daily content engine boosting engagement by 23% alongside client event coordination.",
@@ -340,12 +340,13 @@ function renderResume() {
 
   const highlightBullet = (text) => {
     const keyTerms = [
-      "B2B leads",
-      "Canva and AI content generation tools",
+      "brand awareness and B2B lead generation",
+      "AI creative generation workflows",
       "promotional advertisement",
       "New York dental conference",
       "multiple B2B clients",
-      "Edikted x Tinder pop-up campaign",
+      "Edikted × Tinder pop-up campaign",
+      "influencer and brand partner outreach",
       "Adobe Illustrator, Canva, TikTok, and Instagram",
       "daily media trends",
       "25%",
@@ -397,13 +398,13 @@ function renderResume() {
   const meta = $("#resumeMetaStrip");
   if (meta) {
     const coreTools = [
-      "Canva",
+      "TikTok & Reels Strategy",
+      "Creator & Influencer Ops",
+      "360° Launch & GTM",
+      "AI Creative Workflows",
       "Adobe Illustrator",
-      "TikTok & Instagram",
-      "AI Content Tools",
-      "Pitch Decks",
-      "Events & Outreach",
-      "Interactive Web",
+      "Canva",
+      "Brand Decks & Pop-Ups",
       "SQL · Tableau · Excel",
     ];
     meta.innerHTML = `
