@@ -4449,10 +4449,18 @@ body.curator-active [data-editable] {
 
 .lcd-desc {
   font-family: var(--font-sans);
-  font-size: clamp(8.5px, 1.98cqw, 12.8px);
-  line-height: 1.36;
+  font-size: clamp(7.5px, 1.92cqw, 12.6px);
+  line-height: 1.32;
   color: rgba(255, 248, 242, 0.92);
   text-shadow: 0 1px 8px rgba(0, 0, 0, 0.65);
+}
+
+@container (max-width: 420px) {
+  .lcd-ui { padding: 1.8cqw 2cqw; }
+  .lcd-kicker { display: none; }
+  .lcd-title { font-size: 3.1cqw; }
+  .lcd-desc { font-size: 2.25cqw; line-height: 1.25; }
+  .lcd-hud-top, .lcd-hud-foot { font-size: 1.65cqw; }
 }
 
 /* Interactive Chrome D-Pad Hotspots directly on camera body */
