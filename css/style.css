@@ -3006,9 +3006,15 @@ body.curator-active [data-editable] {
   position: absolute;
   inset: -1%;
   z-index: -2;
-  background: url("../media/euro-filet-lace-bg.jpg") center 76% / cover;
+  background: url("../media/euro-filet-lace-bg.jpg") 62% calc(100% + 72px) / 1460px auto repeat;
   filter: contrast(1.02) brightness(1.03) saturate(1.04);
   pointer-events: none;
+}
+
+@media (max-width: 960px) {
+  .room--silk::before {
+    background: url("../media/euro-filet-lace-bg.jpg") center bottom / 1180px auto repeat;
+  }
 }
 
 .room--silk::after {
@@ -4547,7 +4553,8 @@ body.curator-active [data-editable] {
 
 .res-entry-bullets li strong {
   font-weight: 600;
-  color: #c2980e;
+  color: #fbf1a4;
+  text-shadow: 0 0 1.2px rgba(74, 11, 18, 0.85), 0 1px 2.5px rgba(74, 11, 18, 0.45);
 }
 
 .res-entry-bullets li::before {
