@@ -2798,14 +2798,14 @@ body.curator-active [data-editable] {
   height: 100%;
   object-fit: cover;
   object-position: center 36%;
-  transform: scale(1.08);
-  transform-origin: 48% 46%;
+  transform: scale(1.16);
+  transform-origin: 44% 48%;
   transition: transform 0.9s var(--ease);
 }
 
 .about-portrait:hover .clip-media img,
 .about-portrait:hover .clip-media video {
-  transform: scale(1.11);
+  transform: scale(1.19);
 }
 
 .portrait-mat-cap {
@@ -4232,10 +4232,10 @@ body.curator-active [data-editable] {
 
 .res-side-text {
   font-family: "Jost", sans-serif;
-  font-weight: 400;
-  font-size: 13.5px;
+  font-weight: 500;
+  font-size: 14px;
   line-height: 1.48;
-  color: #4a2338;
+  color: #7c1444;
 }
 
 .res-side-text + .res-side-text { margin-top: 8px; }
@@ -4299,8 +4299,8 @@ body.curator-active [data-editable] {
 }
 
 .res-col-head span:last-child {
-  font-weight: 500;
-  color: #6b3850;
+  font-weight: 600;
+  color: #9e1a58;
   letter-spacing: 0.14em;
 }
 
@@ -4391,26 +4391,26 @@ body.curator-active [data-editable] {
 
 .res-entry-summary {
   font-family: "Jost", sans-serif;
-  font-weight: 400;
-  font-size: 13.8px;
+  font-weight: 500;
+  font-size: 14.5px;
   line-height: 1.48;
-  color: #4f283b;
+  color: #9e1a58;
 }
 
 .res-entry-details {
   display: none;
-  padding: 0 0 18px;
+  padding: 2px 0 18px;
 }
 
 .res-entry.is-open .res-entry-details { display: block; }
 
 .res-entry-sub {
   font-family: "Barlow Condensed", sans-serif;
-  font-weight: 600;
-  font-size: 12.5px;
+  font-weight: 700;
+  font-size: 13px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #8f3c60;
+  color: #9e1a58;
   margin-bottom: 8px;
 }
 
@@ -4425,10 +4425,10 @@ body.curator-active [data-editable] {
   position: relative;
   padding-left: 14px;
   font-family: "Jost", sans-serif;
-  font-weight: 400;
-  font-size: 13.8px;
+  font-weight: 500;
+  font-size: 14.5px;
   line-height: 1.5;
-  color: #3c182c;
+  color: #8f1650;
 }
 
 .res-entry-bullets li::before {
