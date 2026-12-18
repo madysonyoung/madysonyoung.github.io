@@ -3017,8 +3017,8 @@ body.drawer-open .drawer { transform: translateY(0); pointer-events: auto; }
 .room--silk .about-script {
   font-size: clamp(3.6rem, 6.2vw, 5.7rem);
   margin-bottom: clamp(24px, 3vw, 34px);
-  color: #2fb8c6;
-  text-shadow: 0 2px 20px rgba(255, 255, 255, 0.95), 0 1px 2px rgba(14, 68, 76, 0.22);
+  color: #26a8b8;
+  text-shadow: 0 2px 18px rgba(255, 253, 248, 0.98), 0 0 8px rgba(255, 253, 248, 0.88), 0 1px 2px rgba(14, 68, 76, 0.28);
 }
 .room--silk .hero-statement { color: #191114; text-shadow: 0 1px 14px rgba(255, 255, 255, 0.85); }
 .room--silk .hero-sub { color: #362b28; text-shadow: 0 1px 12px rgba(255, 255, 255, 0.82); }
@@ -4161,11 +4161,11 @@ body.drawer-open .drawer { transform: translateY(0); pointer-events: auto; }
   gap: 6px;
   padding-top: 1.5%;
   font-family: var(--font-mono);
-  font-size: clamp(5.5px, 1.15cqw, 8px);
+  font-size: clamp(6.5px, 1.35cqw, 8.2px);
   font-weight: 500;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: rgba(28, 26, 24, 0.78);
+  color: rgba(28, 26, 24, 0.82);
 }
 
 .spread-meta {
@@ -4179,7 +4179,7 @@ body.drawer-open .drawer { transform: translateY(0); pointer-events: auto; }
 .spread-headline {
   font-family: "Barlow Condensed", var(--font-display);
   font-weight: 700;
-  font-size: clamp(8.5px, 2.35cqw, 16px);
+  font-size: clamp(10px, 2.5cqw, 16px);
   line-height: 0.98;
   letter-spacing: 0.03em;
   text-transform: uppercase;
@@ -4192,12 +4192,12 @@ body.drawer-open .drawer { transform: translateY(0); pointer-events: auto; }
   align-items: center;
   gap: 6px;
   font-family: var(--font-mono);
-  font-size: clamp(5px, 1cqw, 7.2px);
+  font-size: clamp(6px, 1.2cqw, 7.6px);
   font-weight: 600;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   white-space: nowrap;
-  color: rgba(28, 26, 24, 0.68);
+  color: rgba(28, 26, 24, 0.72);
   transition: color 0.25s ease;
 }
 
@@ -4252,21 +4252,26 @@ body.drawer-open .drawer { transform: translateY(0); pointer-events: auto; }
 }
 
 @media (max-width: 740px) {
+  .book-sticky-shell .container {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
   .book-room-bar {
-    font-size: 8.2px;
+    font-size: 8.5px;
     margin-bottom: 8px;
   }
 
   .book-stage,
   .book-room-bar,
   .book-chapter-nav {
-    max-width: min(100%, calc(100svh - var(--nav-h) - 118px));
+    max-width: min(100%, calc(100svh - var(--nav-h) - 110px));
   }
 
   .book-chapter-btn {
     font-size: 10px;
-    letter-spacing: 0.06em;
-    padding: 9px 3px;
+    letter-spacing: 0.05em;
+    padding: 9px 2px;
     min-height: 38px;
   }
 }
