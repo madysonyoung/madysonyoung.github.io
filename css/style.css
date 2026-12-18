@@ -4547,9 +4547,7 @@ body.curator-active [data-editable] {
 
 .res-entry-bullets li strong {
   font-weight: 600;
-  color: #c8377c;
-  background: rgba(253, 224, 238, 0.78);
-  padding: 0 3px;
+  color: #c2980e;
 }
 
 .res-entry-bullets li::before {
