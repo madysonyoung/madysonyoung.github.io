@@ -116,7 +116,7 @@ em { font-style: normal; }
    ========================================================= */
 .opening-stage {
   position: relative;
-  height: 220svh;
+  height: 158svh;
   border-bottom: 1px solid var(--border);
 }
 
@@ -226,20 +226,6 @@ em { font-style: normal; }
     drop-shadow(-1.1px 0 0 var(--cheetah-stroke, var(--title-stroke)))
     drop-shadow(0 1.1px 0 var(--cheetah-stroke, var(--title-stroke)))
     drop-shadow(0 -1.1px 0 var(--cheetah-stroke, var(--title-stroke)));
-}
-
-.intro-beam-track {
-  width: min(360px, 70%);
-  height: 2px;
-  margin: 26px auto 0;
-  background: rgba(255, 250, 242, 0.3);
-  overflow: hidden;
-}
-
-.intro-beam {
-  width: 24%;
-  height: 100%;
-  background: #fbf1a4;
 }
 
 .intro-scroll-cue {

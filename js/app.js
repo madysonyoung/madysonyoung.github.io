@@ -547,28 +547,26 @@ function initScroll() {
         trigger: stage,
         start: "top top",
         end: "bottom bottom",
-        scrub: 0.55,
+        scrub: 0.35,
         onUpdate: (self) => {
-          document.body.classList.toggle("at-ocean-intro", self.progress < 0.35);
+          document.body.classList.toggle("at-ocean-intro", self.progress < 0.32);
           intro.style.pointerEvents = self.progress > 0.65 ? "none" : "auto";
         },
       },
     });
 
     openingTl
-      .to("#introBeam", { width: "100%", duration: 0.32, ease: "none" }, 0)
-      .to(".intro-scroll-cue", { opacity: 0, y: 12, duration: 0.2, ease: "none" }, 0)
-      .to(".intro-bg", { scale: 1.09, yPercent: 6, duration: 0.72, ease: "none" }, 0)
-      .to("#introScript", { y: -38, opacity: 0, duration: 0.34, ease: "power1.in" }, 0.06)
-      .to("#introName", { y: -28, scale: 0.96, opacity: 0, duration: 0.36, ease: "power1.in" }, 0.1)
-      .to(".intro-beam-track", { opacity: 0, duration: 0.2, ease: "none" }, 0.28)
-      .to(intro, { yPercent: -100, duration: 0.64, ease: "power2.inOut" }, 0.16)
-      .to(".cover-media img, .cover-media video", { scale: 1, duration: 0.68, ease: "power2.out" }, 0.24)
-      .to(".cover-script", { opacity: 1, x: 0, duration: 0.44, ease: "power2.out" }, 0.34)
-      .to(".cover-caps", { opacity: 1, x: 0, duration: 0.44, ease: "power2.out" }, 0.34)
-      .to(".hero-title-l1, .hero-title-l2", { yPercent: 0, opacity: 1, stagger: 0.08, duration: 0.46, ease: "power3.out" }, 0.38)
-      .to(".cover-foot", { opacity: 1, y: 0, duration: 0.32, ease: "power2.out" }, 0.56)
-      .to({}, { duration: 0.12 });
+      .to(".intro-scroll-cue", { opacity: 0, y: 10, duration: 0.18, ease: "none" }, 0)
+      .to(".intro-bg", { scale: 1.07, yPercent: 5, duration: 0.72, ease: "none" }, 0)
+      .to("#introScript", { y: -34, opacity: 0, duration: 0.3, ease: "power1.in" }, 0.02)
+      .to("#introName", { y: -24, scale: 0.96, opacity: 0, duration: 0.32, ease: "power1.in" }, 0.05)
+      .to(intro, { yPercent: -100, duration: 0.72, ease: "power2.inOut" }, 0.06)
+      .to(".cover-media img, .cover-media video", { scale: 1, duration: 0.68, ease: "power2.out" }, 0.16)
+      .to(".cover-script", { opacity: 1, x: 0, duration: 0.44, ease: "power2.out" }, 0.24)
+      .to(".cover-caps", { opacity: 1, x: 0, duration: 0.44, ease: "power2.out" }, 0.24)
+      .to(".hero-title-l1, .hero-title-l2", { yPercent: 0, opacity: 1, stagger: 0.08, duration: 0.46, ease: "power3.out" }, 0.28)
+      .to(".cover-foot", { opacity: 1, y: 0, duration: 0.32, ease: "power2.out" }, 0.48)
+      .to({}, { duration: 0.1 });
   }
 
   // Subtle parallax drift on cover photo as you scroll past into About Me
