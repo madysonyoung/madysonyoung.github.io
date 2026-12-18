@@ -4112,16 +4112,37 @@ body.curator-active [data-editable] {
 }
 
 .res-serif-title {
+  display: inline-flex;
+  flex-direction: column;
   font-family: var(--font-script);
   font-weight: 400;
-  font-size: clamp(3.1rem, 5.4vw, 4.9rem);
-  line-height: 0.98;
+  font-size: clamp(3.3rem, 5.5vw, 5.15rem);
+  line-height: 0.86;
   letter-spacing: 0;
   color: #fbf1a4;
+  transform: rotate(-6deg);
+  transform-origin: left center;
   text-shadow:
-    0 3px 22px rgba(108, 14, 58, 0.44),
-    0 1px 3px rgba(84, 10, 44, 0.34);
-  margin-bottom: 22px;
+    0 4px 22px rgba(108, 14, 58, 0.46),
+    0 1px 3px rgba(84, 10, 44, 0.36);
+  margin: 6px 0 32px;
+}
+
+.res-serif-title .res-t1 {
+  display: block;
+}
+
+.res-serif-title .res-t2 {
+  display: block;
+  padding-left: 0.42em;
+  margin-top: -0.06em;
+}
+
+.res-serif-title .res-amp {
+  display: inline-block;
+  font-size: 1.08em;
+  margin-right: 0.04em;
+  transform: rotate(7deg);
 }
 
 .res-pdf-btn {
@@ -4407,27 +4428,28 @@ body.curator-active [data-editable] {
 .res-entry-sub {
   font-family: "Barlow Condensed", sans-serif;
   font-weight: 700;
-  font-size: 13px;
+  font-size: 12px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: #9e1a58;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .res-entry-bullets {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 5px;
 }
 
 .res-entry-bullets li {
   position: relative;
-  padding-left: 14px;
+  padding-left: 12px;
   font-family: "Jost", sans-serif;
   font-weight: 500;
-  font-size: 14.5px;
-  line-height: 1.5;
+  font-size: 12.2px;
+  line-height: 1.42;
+  letter-spacing: -0.006em;
   color: #8f1650;
 }
 
@@ -4435,8 +4457,8 @@ body.curator-active [data-editable] {
   content: "";
   position: absolute;
   left: 0;
-  top: 10px;
-  width: 6px;
+  top: 8px;
+  width: 5px;
   height: 1.5px;
   background: #9e1a58;
 }
