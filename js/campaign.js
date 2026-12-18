@@ -1,7 +1,7 @@
 /* =========================================================
-   MADYSON YOUNG · CAMPAIGN WORLDS INTERACTIVITY
-   Strategy Dossier Tabs · Interactive 12-Door Bloom Advent
-   Fullscreen Creative Lightbox · Tap-to-Copy Hex Swatches
+   MADYSON YOUNG · FLIP-CARD CAMPAIGN INTERACTIVITY
+   3D Tap/Click Flip Cards + Flip All Toggle
+   Fullscreen Lightbox · Bloom 12-Door Countdown
    Mobile Drawer · Chic Cursor + Ocean Sun-Glint Sparkles
    ========================================================= */
 
@@ -17,7 +17,7 @@ function showToast(msg) {
   toastEl.textContent = msg;
   toastEl.classList.add("is-show");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toastEl.classList.remove("is-show"), 2600);
+  toastTimer = setTimeout(() => toastEl.classList.remove("is-show"), 2400);
 }
 
 /* ---------------- Mobile Drawer ---------------- */
@@ -39,33 +39,48 @@ function initDrawer() {
   });
 }
 
-/* ---------------- Condensed Strategy Dossier Tabs ---------------- */
-function initDossierTabs() {
-  $$("[data-dossier]").forEach((group) => {
-    const tabs = $$("[data-tab-target]", group);
-    const panels = $$("[data-tab-panel]", group);
-    if (!tabs.length || !panels.length) return;
+/* ---------------- 3D Flip-Card Creatives (Desktop + Mobile Touch) ---------------- */
+function initFlipCards() {
+  const cards = $$("[data-flip-card]");
+  if (!cards.length) return;
 
-    const activate = (id) => {
-      tabs.forEach((btn) => {
-        const active = btn.dataset.tabTarget === id;
-        btn.classList.toggle("is-active", active);
-        btn.setAttribute("aria-selected", String(active));
-      });
-      panels.forEach((panel) => {
-        const active = panel.dataset.tabPanel === id;
-        panel.classList.toggle("is-active", active);
-        panel.hidden = !active;
-      });
-    };
+  const toggleCard = (card, force) => {
+    const next = typeof force === "boolean" ? force : !card.classList.contains("is-flipped");
+    card.classList.toggle("is-flipped", next);
+    card.setAttribute("aria-pressed", String(next));
+    syncFlipAllBtn();
+  };
 
-    tabs.forEach((btn) => {
-      btn.addEventListener("click", () => activate(btn.dataset.tabTarget));
+  cards.forEach((card) => {
+    card.addEventListener("click", (e) => {
+      // Allow zoom buttons inside back face to open lightbox without flipping
+      if (e.target.closest("[data-lb-index]")) return;
+      toggleCard(card);
     });
+
+    card.addEventListener("keydown", (e) => {
+      if (e.target.closest("button, a")) return;
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        toggleCard(card);
+      }
+    });
+  });
+
+  const flipAllBtn = $("#flipAllBtn");
+  function syncFlipAllBtn() {
+    if (!flipAllBtn) return;
+    const allFlipped = cards.every((c) => c.classList.contains("is-flipped"));
+    flipAllBtn.textContent = allFlipped ? "↻ Show All Photos" : "↻ Flip All Cards";
+  }
+
+  flipAllBtn?.addEventListener("click", () => {
+    const allFlipped = cards.every((c) => c.classList.contains("is-flipped"));
+    cards.forEach((c) => toggleCard(c, !allFlipped));
   });
 }
 
-/* ---------------- Bloom Interactive 12-Door Advent Calendar ---------------- */
+/* ---------------- Bloom Interactive 12-Door Countdown ---------------- */
 function initBloomAdvent() {
   const doors = $$("[data-advent-door]");
   if (!doors.length) return;
@@ -76,9 +91,7 @@ function initBloomAdvent() {
   };
 
   doors.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      setDoor(btn, !btn.classList.contains("is-open"));
-    });
+    btn.addEventListener("click", () => setDoor(btn, !btn.classList.contains("is-open")));
   });
 
   const openAllBtn = $("#adventOpenAll");
@@ -93,27 +106,13 @@ function initBloomAdvent() {
   openAllBtn?.addEventListener("click", () => {
     doors.forEach((btn) => setDoor(btn, true));
     setModeActive(openAllBtn);
-    showToast("All 12 Bloom doors opened");
+    showToast("All 12 doors opened");
   });
 
   exclusivesBtn?.addEventListener("click", () => {
     doors.forEach((btn) => setDoor(btn, btn.classList.contains("is-gold")));
     setModeActive(exclusivesBtn);
-    showToast("Showing 3 Holiday Exclusives (Doors 01, 06 & 12)");
-  });
-}
-
-/* ---------------- Tap-to-Copy Hex Palette Chips ---------------- */
-function initPaletteCopy() {
-  $$("[data-copy-hex]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const hex = btn.dataset.copyHex;
-      const name = btn.dataset.copyName || "";
-      if (navigator.clipboard?.writeText) {
-        navigator.clipboard.writeText(hex).catch(() => {});
-      }
-      showToast(`Copied ${hex}${name ? ` · ${name}` : ""}`);
-    });
+    showToast("Showing 3 Holiday Exclusives");
   });
 }
 
@@ -152,7 +151,7 @@ function initLightbox() {
     if (lbTitle) lbTitle.textContent = s.title;
     if (lbDesc) lbDesc.textContent = s.desc;
     if (lbCounter) {
-      lbCounter.textContent = `CREATIVE ${String(current + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
+      lbCounter.textContent = `IMAGE ${String(current + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
     }
   };
 
@@ -170,15 +169,10 @@ function initLightbox() {
   };
 
   triggers.forEach((el) => {
-    el.addEventListener("click", () => open(Number(el.dataset.lbIndex)));
-    if (el.tagName !== "BUTTON" && el.tagName !== "A") {
-      el.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          open(Number(el.dataset.lbIndex));
-        }
-      });
-    }
+    el.addEventListener("click", (e) => {
+      e.stopPropagation();
+      open(Number(el.dataset.lbIndex));
+    });
   });
 
   $("#lbClose")?.addEventListener("click", close);
@@ -196,7 +190,7 @@ function initLightbox() {
   });
 }
 
-/* ---------------- Cursor + Sun-Glint Ocean Sparkles ---------------- */
+/* ---------------- Cursor + Ocean Sun-Glints ---------------- */
 function initCursor() {
   const box = $("#cursorBox");
   const txt = $("#cursorText");
@@ -264,9 +258,8 @@ function initSunGlints() {
 
 document.addEventListener("DOMContentLoaded", () => {
   initDrawer();
-  initDossierTabs();
+  initFlipCards();
   initBloomAdvent();
-  initPaletteCopy();
   initLightbox();
   initCursor();
   initSunGlints();

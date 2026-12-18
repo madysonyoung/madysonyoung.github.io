@@ -4264,9 +4264,10 @@ body.drawer-open .drawer { transform: translateY(0); pointer-events: auto; }
   }
 
   .book-chapter-btn {
-    font-size: 10.5px;
-    letter-spacing: 0.08em;
-    padding: 6px 2px;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    padding: 9px 3px;
+    min-height: 38px;
   }
 }
 
@@ -5013,10 +5014,10 @@ body.drawer-open .drawer { transform: translateY(0); pointer-events: auto; }
 }
 
 @container (max-width: 420px) {
-  .lcd-ui { padding: 1.7cqw 2cqw; }
-  .lcd-title { font-size: 4.1cqw; }
-  .lcd-desc { font-size: 2.55cqw; line-height: 1.24; }
-  .lcd-hud-top, .lcd-hud-foot { font-size: 1.65cqw; }
+  .lcd-ui { padding: 1.8cqw 2.2cqw; overflow-y: auto; }
+  .lcd-title { font-size: 4.2cqw; }
+  .lcd-desc { font-size: clamp(9.2px, 2.75cqw, 11.5px); line-height: 1.24; }
+  .lcd-hud-top, .lcd-hud-foot { font-size: 1.8cqw; }
 }
 
 /* Interactive Chrome D-Pad Hotspots directly on camera body */
@@ -5103,5 +5104,8 @@ body.drawer-open .drawer { transform: translateY(0); pointer-events: auto; }
   .exp-row-body { padding: 0 12px 16px 12px; }
   .resume-foot-strip { grid-template-columns: 1fr; }
   .inquiry-split--cam { grid-template-columns: 1fr; }
+  .inquiry--digicam .inquiry-actions { flex-wrap: wrap; gap: 10px; }
   .digicam-wrap { justify-self: start; max-width: 100%; }
+  .cam-ctrl-arrow,
+  .cam-ctrl-num { height: 36px; }
 }
