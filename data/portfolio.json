@@ -76,6 +76,93 @@
       }
     ]
   },
+  "campaignBook": {
+    "left": [
+      {
+        "id": "book-ugg-boot",
+        "group": "ugg-levis",
+        "cursor": "UGG × LEVI'S",
+        "page": "campaign-ugg-levis.html",
+        "src": "media/campaigns/ugg-levis-boot-hero.jpg",
+        "objectPosition": "center 88%",
+        "alt": "UGG x Levi's 501 Concho Platform Boot",
+        "lines": [
+          "[ 01 · UGG × LEVI'S ]",
+          "501® CONCHO BOOT",
+          "BRAND COLLAB"
+        ]
+      },
+      {
+        "id": "book-rhode-mask",
+        "group": "rhode",
+        "cursor": "RHODE",
+        "page": "campaign-rhode.html",
+        "src": "media/campaigns/rhode-mask-hero.jpg",
+        "objectPosition": "center 24%",
+        "alt": "rhode yacht club Peptide Glazing Mask",
+        "lines": [
+          "[ 02 · RHODE YACHT CLUB ]",
+          "PEPTIDE GLAZING MASK",
+          "SUMMER LAUNCH"
+        ]
+      },
+      {
+        "id": "book-bloom-carousel",
+        "group": "bloom",
+        "cursor": "BLOOM",
+        "page": "campaign-bloom.html",
+        "src": "media/campaigns/bloom-carousel-hero.jpg",
+        "objectPosition": "center 64%",
+        "alt": "12 Days of Bloom Aura-Festive 2-Tier Rotating Carousel",
+        "lines": [
+          "[ 03 · 12 DAYS OF BLOOM ]",
+          "ROTATING CAROUSEL",
+          "HOLIDAY ADVENT"
+        ]
+      }
+    ],
+    "right": [
+      {
+        "id": "book-ugg-pr",
+        "group": "ugg-levis",
+        "cursor": "UGG × LEVI'S",
+        "page": "campaign-ugg-levis.html",
+        "src": "media/campaigns/ugg-levis-pr-boots.jpg",
+        "objectPosition": "center 48%",
+        "alt": "UGG x Levi's Belted Cream Shearling PR Trunk",
+        "lines": [
+          "[ PR UNBOXING · LOT 501 ]",
+          "BELTED SHEARLING TRUNK"
+        ]
+      },
+      {
+        "id": "book-rhode-spf",
+        "group": "rhode",
+        "cursor": "RHODE",
+        "page": "campaign-rhode.html",
+        "src": "media/campaigns/rhode-spf-clothesline.jpg",
+        "objectPosition": "center 44%",
+        "alt": "rhode Glazing Mist SPF 50 on seaside bikini clothesline",
+        "lines": [
+          "[ 35MM EURO FILM ]",
+          "GLAZING MIST SPF 50"
+        ]
+      },
+      {
+        "id": "book-bloom-cans",
+        "group": "bloom",
+        "cursor": "BLOOM",
+        "page": "campaign-bloom.html",
+        "src": "media/campaigns/bloom-cans-snow.jpg",
+        "objectPosition": "center 62%",
+        "alt": "Bloom 3 Exclusive Holiday Cans in Snow",
+        "lines": [
+          "[ LIMITED HOLIDAY CANS ]",
+          "CRANBERRY · POM · FROST"
+        ]
+      }
+    ]
+  },
   "plates": [
     {
       "id": "plate-ugg-levis",

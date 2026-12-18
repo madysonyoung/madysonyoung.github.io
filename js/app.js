@@ -165,67 +165,46 @@ function updateGalleryIndicator(idx) {
 }
 
 function renderWork() {
-  const track = $("#galleryTrack");
-  track.innerHTML = state.data.plates
-    .map(
-      (p, i) => `
-      <article class="plate-card" data-accent="${p.accent}" data-caption="${p.caption || ""}" style="rotate:${i % 2 ? 1.4 : -1.2}deg">
-        <div class="plate-media is-clickable" data-cursor="OPEN CAMPAIGN" data-open-plate="${p.id}" role="link" tabindex="0" aria-label="Open ${p.title} full campaign">
-          ${mediaTag(p.src, p.type, p.title, p.objectPosition || "")}
-          ${uploadSlot(`plates.${i}`, "Drop your campaign hero visual")}
-          <span class="plate-num-tag">${p.number}</span>
-          <span class="plate-click-cue">OPEN CAMPAIGN ↗</span>
-        </div>
-        <div class="plate-info">
-          <div>
-            <div class="plate-cat">${p.category}</div>
-            <div class="plate-org">${p.org}</div>
-            <h3 class="plate-title">${p.title}</h3>
-            <p class="plate-summary">${p.summary}</p>
-            <ul class="plate-bullets">${p.highlights.map((h) => `<li>${h}</li>`).join("")}</ul>
-          </div>
-          <div>
-            <div class="tag-matrix">${p.tools.map((t) => `<span class="tag-sq">${t}</span>`).join("")}</div>
-            <div class="plate-actions">
-              ${
-                p.page
-                  ? `<a class="arch-btn arch-btn--fuchsia arch-btn--sm" href="${p.page}" data-cursor="OPEN">
-                      <span>EXPLORE FULL CAMPAIGN</span>
-                      <i data-lucide="arrow-up-right" style="width:13px;height:13px;"></i>
-                    </a>`
-                  : `<button class="arch-btn arch-btn--fuchsia arch-btn--sm" type="button" data-open-plate="${p.id}" data-cursor="OPEN">
-                      <span>OPEN COLLAB BRIEF</span>
-                      <i data-lucide="arrow-up-right" style="width:13px;height:13px;"></i>
-                    </button>`
-              }
-            </div>
-          </div>
-        </div>
-      </article>`
-    )
-    .join("");
+  const spread = $("#campaignBookSpread");
+  const book = state.data.campaignBook;
+  if (!spread || !book) return;
 
-  const handleOpenPlate = (el) => {
-    if (document.body.classList.contains("curator-active") && el.classList.contains("plate-media")) return;
-    const p = state.data.plates.find((x) => x.id === el.dataset.openPlate);
-    if (!p) return;
-    if (p.page) {
-      window.location.href = p.page;
-    } else {
-      openModal(p);
-    }
+  const renderPage = (items, side) => `
+    <div class="book-page book-page--${side}">
+      ${items
+        .map(
+          (item) => `
+        <div class="book-entry" data-campaign-group="${item.group}">
+          <a href="${item.page}" class="book-cap" data-cursor="${item.cursor}" aria-label="Open ${item.alt} campaign">
+            ${item.lines.map((l) => `<span>${l}</span>`).join("")}
+          </a>
+          <a href="${item.page}" class="book-photo-link" data-cursor="${item.cursor}" aria-label="Open ${item.alt} full campaign">
+            <img src="${item.src}" alt="${item.alt}" style="object-position:${item.objectPosition || "center"}" loading="lazy" />
+            <span class="book-open-cue">OPEN ↗</span>
+          </a>
+        </div>`
+        )
+        .join("")}
+    </div>`;
+
+  spread.innerHTML = renderPage(book.left, "left") + renderPage(book.right, "right");
+
+  const setGroupHover = (group, active) => {
+    $$(`[data-campaign-group="${group}"]`, spread).forEach((el) => el.classList.toggle("is-group-hover", active));
+    $$(`[data-group-trigger="${group}"]`).forEach((el) => el.classList.toggle("is-group-hover", active));
   };
 
-  $$("[data-open-plate]", track).forEach((el) => {
-    el.addEventListener("click", () => handleOpenPlate(el));
-    el.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        handleOpenPlate(el);
-      }
-    });
+  $$("[data-campaign-group]", spread).forEach((entry) => {
+    const g = entry.dataset.campaignGroup;
+    entry.addEventListener("mouseenter", () => setGroupHover(g, true));
+    entry.addEventListener("mouseleave", () => setGroupHover(g, false));
   });
-  updateGalleryIndicator(0);
+
+  $$("[data-group-trigger]").forEach((link) => {
+    const g = link.dataset.groupTrigger;
+    link.addEventListener("mouseenter", () => setGroupHover(g, true));
+    link.addEventListener("mouseleave", () => setGroupHover(g, false));
+  });
 }
 
 function renderEditorial() {
@@ -746,8 +725,8 @@ async function boot() {
     })
   );
 
-  $("#galPrev").addEventListener("click", () => stepGallery(-1));
-  $("#galNext").addEventListener("click", () => stepGallery(1));
+  $("#galPrev")?.addEventListener("click", () => stepGallery(-1));
+  $("#galNext")?.addEventListener("click", () => stepGallery(1));
 
   $$("#resumeFilters .tab-line").forEach((tab) =>
     tab.addEventListener("click", () => {

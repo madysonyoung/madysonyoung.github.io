@@ -3769,3 +3769,283 @@ body.curator-active [data-editable] {
   .impact-chart { grid-template-columns: repeat(2, 1fr); }
   .bring-desc { padding-left: 0; }
 }
+
+/* =========================================================
+   ROOM 03 · OPEN EDITORIAL CAMPAIGN BOOK (Concrete · Silver Tray · Vintage Plates)
+   ========================================================= */
+.campaign-book-room {
+  position: relative;
+  padding: clamp(54px, 6.5vw, 88px) 0 clamp(62px, 7.5vw, 98px);
+  background:
+    radial-gradient(ellipse at 50% 54%, #a8aba5 0%, #989c97 62%, #8b8f8b 100%);
+  color: #1a1918;
+  border-bottom: 1px solid rgba(26, 25, 24, 0.16);
+}
+
+.book-room-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  padding-bottom: 18px;
+  margin-bottom: clamp(22px, 3vw, 34px);
+  border-bottom: 1px solid rgba(26, 25, 24, 0.22);
+}
+
+.book-room-head .room-code {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: rgba(26, 25, 24, 0.72);
+  margin-bottom: 6px;
+}
+
+.book-room-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  font-size: clamp(1.75rem, 3.3vw, 2.75rem);
+  line-height: 0.96;
+  color: #161514;
+}
+
+.book-room-title em {
+  font-family: var(--font-script);
+  text-transform: none;
+  font-weight: 400;
+  font-size: 1.24em;
+  letter-spacing: 0;
+  color: #fbf1a4;
+  text-shadow: 0 2px 14px rgba(20, 20, 20, 0.35);
+}
+
+.book-quick-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.book-idx-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: 1px solid rgba(26, 25, 24, 0.36);
+  background: rgba(246, 244, 239, 0.56);
+  backdrop-filter: blur(6px);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #191817;
+  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.22s var(--ease);
+}
+
+.book-idx-link span { color: rgba(26, 25, 24, 0.55); }
+
+.book-idx-link:hover,
+.book-idx-link.is-group-hover {
+  background: #171615;
+  border-color: #171615;
+  color: #fbf1a4;
+  transform: translateY(-2px);
+}
+
+.book-idx-link:hover span,
+.book-idx-link.is-group-hover span { color: rgba(251, 241, 164, 0.72); }
+
+.book-stage-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.book-stage {
+  position: relative;
+  width: 100%;
+  max-width: 1040px;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  box-shadow: 0 28px 68px rgba(18, 20, 18, 0.28);
+  border: 1px solid rgba(26, 25, 24, 0.18);
+  background: #9fa39e;
+}
+
+.book-stage-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  pointer-events: none;
+}
+
+.book-spread {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.book-page {
+  position: absolute;
+  top: 14.4%;
+  bottom: 23.2%;
+  width: 31.1%;
+  display: grid;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 2.2%;
+}
+
+.book-page--left { left: 17.5%; }
+.book-page--right { left: 51.4%; }
+
+.book-entry {
+  display: grid;
+  grid-template-columns: 47% 53%;
+  align-items: stretch;
+  min-height: 0;
+}
+
+.book-cap {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 1px;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  padding: 2px 0 2px clamp(4px, 0.9vw, 12px);
+  font-family: var(--font-mono);
+  font-size: clamp(6px, 0.68vw, 8.2px);
+  line-height: 1.28;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(34, 32, 30, 0.72);
+  transition: color 0.25s ease;
+  overflow: hidden;
+}
+
+.book-page--right .book-cap {
+  padding-left: clamp(3px, 0.7vw, 9px);
+}
+
+.book-cap span:first-child {
+  font-weight: 500;
+  color: rgba(24, 22, 20, 0.92);
+}
+
+.book-entry:hover .book-cap,
+.book-entry.is-group-hover .book-cap {
+  color: #111010;
+}
+
+.book-photo-link {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: rgba(235, 232, 226, 0.45);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+
+.book-photo-link img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: multiply;
+  filter: contrast(0.94) saturate(0.84) brightness(0.99) sepia(0.06);
+  transition: transform 0.55s var(--ease), filter 0.35s ease;
+}
+
+.book-entry:hover .book-photo-link,
+.book-entry.is-group-hover .book-photo-link {
+  box-shadow: 0 0 0 1px rgba(20, 19, 18, 0.55), 0 8px 20px rgba(20, 19, 18, 0.16);
+}
+
+.book-entry:hover .book-photo-link img,
+.book-entry.is-group-hover .book-photo-link img {
+  filter: contrast(1.02) saturate(1.04) brightness(1.01) sepia(0);
+  transform: scale(1.028);
+}
+
+.book-open-cue {
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+  padding: 3px 6px;
+  background: rgba(18, 17, 16, 0.86);
+  color: #fbf1a4;
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  letter-spacing: 0.14em;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.22s ease, transform 0.22s var(--ease);
+  pointer-events: none;
+}
+
+.book-entry:hover .book-open-cue,
+.book-entry.is-group-hover .book-open-cue {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 740px) {
+  .book-stage {
+    aspect-ratio: auto;
+    overflow: visible;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .book-stage-bg {
+    display: none;
+  }
+
+  .book-spread {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .book-page {
+    position: static;
+    width: 100%;
+    background: #efede7;
+    padding: 18px 16px;
+    border: 1px solid rgba(26, 25, 24, 0.18);
+    box-shadow: 0 16px 36px rgba(18, 20, 18, 0.2);
+    grid-template-rows: auto;
+    gap: 18px;
+  }
+
+  .book-entry {
+    grid-template-columns: 78px 1fr;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .book-cap {
+    font-size: 8.5px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .book-photo-link {
+    aspect-ratio: 1 / 1.04;
+    height: auto;
+  }
+
+  .book-open-cue {
+    opacity: 0.92;
+    transform: none;
+    font-size: 8.5px;
+  }
+}
