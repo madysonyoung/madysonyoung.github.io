@@ -285,16 +285,16 @@ function renderResume() {
       { value: "+98%", label: "Page Growth", detail: "Community Youth Org", jobOrg: "Community Youth Organization" },
       { value: "+50%", label: "IG Lift · +2K", detail: "Five Sushi Brothers", jobOrg: "Five Sushi Brothers" },
       { value: "+25%", label: "Social & Web", detail: "Coast Property Mgmt", jobOrg: "Coast Property Management" },
-      { value: "3.87", label: "BYU Marriott", detail: "BS Marketing · Apr 2026", jobOrg: "View AI" },
+      { value: "3.87", label: "BYU Marriott", detail: "BS Marketing · 2026", jobOrg: "View AI" },
     ];
     chart.innerHTML = standout
       .map((m) => {
         const active = state.selectedMetricOrg && state.selectedMetricOrg === m.jobOrg;
         return `
-        <button class="impact-stat ${active ? "is-selected" : ""}" type="button" data-metric-org="${m.jobOrg}" data-cursor="VIEW">
-          <span class="impact-stat-val">${m.value}</span>
-          <span class="impact-stat-lbl">${m.label}</span>
-          <span class="impact-stat-det">${m.detail}</span>
+        <button class="res-stat-cell ${active ? "is-selected" : ""}" type="button" data-metric-org="${m.jobOrg}" data-cursor="VIEW">
+          <span class="res-stat-num">${m.value}</span>
+          <span class="res-stat-lbl">${m.label}</span>
+          <span class="res-stat-sub">${m.detail}</span>
         </button>`;
       })
       .join("");
@@ -311,39 +311,44 @@ function renderResume() {
 
   const r = state.data.resume;
   const shortTag = {
-    "View AI": "Brand design, on-camera ad & NY B2B conference",
-    "Full Picture Productions": "Edikted × Tinder pop-up deck & trend pitching",
-    "Coast Property Management": "+25% social/web lift & owner outreach",
-    "Five Sushi Brothers": "+50% IG engagement & +2,000 followers",
-    "Crisp Catering": "+23% daily social growth & event ops",
-    "Community Youth Organization": "+98% Instagram engagement launch",
+    "View AI": "Brand design, on-camera promotional ad & New York B2B conference.",
+    "Full Picture Productions": "Edikted × Tinder pop-up pitch deck, influencer outreach & daily trend decks.",
+    "Coast Property Management": "Social and website refresh lifting engagement by 25% plus owner outreach.",
+    "Five Sushi Brothers": "Instagram strategy overhaul driving +50% engagement and 2,000+ new followers.",
+    "Crisp Catering": "Daily content engine boosting engagement by 23% alongside client event coordination.",
+    "Community Youth Organization": "Founded and scaled an Instagram awareness channel with +98% engagement growth.",
   };
 
   $("#resumeExperience").innerHTML = r.experience
     .map((job, idx) => {
       const spotlit = state.selectedMetricOrg && state.selectedMetricOrg === job.org;
       return `
-      <article class="exp-row ${spotlit ? "is-spotlit is-open" : ""}" data-exp-idx="${idx}">
-        <button class="exp-row-btn" type="button" aria-expanded="${spotlit ? "true" : "false"}">
-          <span class="exp-row-date">${job.date}</span>
-          <span class="exp-row-main"><strong>${job.org}</strong> <em>· ${job.role}</em></span>
-          <span class="exp-row-win">${shortTag[job.org] || job.bullets[0]}</span>
-          <span class="exp-row-plus">${spotlit ? "−" : "+"}</span>
+      <article class="res-entry ${spotlit ? "is-spotlit is-open" : ""}" data-exp-idx="${idx}">
+        <button class="res-entry-head" type="button" aria-expanded="${spotlit ? "true" : "false"}">
+          <div class="res-entry-top">
+            <span class="res-entry-date">${job.date} · ${job.loc}</span>
+            <span class="res-entry-toggle">${spotlit ? "−" : "+"}</span>
+          </div>
+          <div class="res-entry-title">
+            <h3>${job.org}</h3>
+            <span class="res-entry-role">${job.role}</span>
+          </div>
+          <p class="res-entry-summary">${shortTag[job.org] || job.bullets[0]}</p>
         </button>
-        <div class="exp-row-body">
-          <div class="exp-row-loc">${job.loc}${job.orgSub ? ` · ${job.orgSub}` : ""}</div>
-          <ul class="exp-bullets">${job.bullets.map((b) => `<li>${b}</li>`).join("")}</ul>
+        <div class="res-entry-details">
+          ${job.orgSub ? `<div class="res-entry-sub">${job.orgSub}</div>` : ""}
+          <ul class="res-entry-bullets">${job.bullets.map((b) => `<li>${b}</li>`).join("")}</ul>
         </div>
       </article>`;
     })
     .join("");
 
-  $$(".exp-row-btn", $("#resumeExperience")).forEach((btn) =>
+  $$(".res-entry-head", $("#resumeExperience")).forEach((btn) =>
     btn.addEventListener("click", () => {
-      const row = btn.closest(".exp-row");
-      const open = row.classList.toggle("is-open");
+      const entry = btn.closest(".res-entry");
+      const open = entry.classList.toggle("is-open");
       btn.setAttribute("aria-expanded", String(open));
-      btn.querySelector(".exp-row-plus").textContent = open ? "−" : "+";
+      btn.querySelector(".res-entry-toggle").textContent = open ? "−" : "+";
       ScrollTrigger?.refresh();
     })
   );
@@ -361,14 +366,14 @@ function renderResume() {
       "SQL · Tableau · Excel",
     ];
     meta.innerHTML = `
-      <div class="foot-strip-col">
-        <div class="meta-kicker">EDUCATION</div>
-        <p class="foot-edu-line"><strong>Brigham Young University, Marriott School of Business</strong> — BS Marketing (Apr 2026) · 3.87 GPA · Dean's List</p>
-        <p class="foot-edu-line"><strong>Europe Study Abroad</strong> — Analyzed marketing strategies across 9 companies in Italy, England &amp; France</p>
+      <div class="res-side-sec">
+        <div class="res-side-kicker">Education</div>
+        <p class="res-side-text"><strong>BYU Marriott School of Business</strong><br />BS Marketing · Apr 2026 · 3.87 GPA · Dean's List</p>
+        <p class="res-side-text"><strong>Europe Study Abroad</strong><br />Marketing strategy across 9 companies in Italy, England &amp; France</p>
       </div>
-      <div class="foot-strip-col">
-        <div class="meta-kicker">CORE TOOLKIT</div>
-        <div class="meta-pills">${coreTools.map((s) => `<span class="meta-pill">${s}</span>`).join("")}</div>
+      <div class="res-side-sec">
+        <div class="res-side-kicker">Toolkit</div>
+        <div class="res-tool-list">${coreTools.map((s) => `<span class="res-tool-chip">${s}</span>`).join("")}</div>
       </div>`;
   }
 }

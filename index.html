@@ -9,7 +9,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=Jost:wght@300;400;500&family=Manrope:wght@400;500;600;700&family=Pinyon+Script&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Mono:wght@400;500&family=Jost:wght@300;400;500&family=Manrope:wght@400;500;600;700&family=Pinyon+Script&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/style.css" />
@@ -182,31 +182,34 @@
       </div>
     </section>
 
-    <!-- ================= CONDENSED EDITORIAL RESUME ================= -->
-    <section class="room room--resume-clean provenance" id="resume">
+    <!-- ================= PURE-PINK AURA EDITORIAL RESUME ================= -->
+    <section class="room room--resume-pink provenance" id="resume">
       <div class="resume-zebra-rail" aria-hidden="true"></div>
       <div class="container">
-        <div class="room-bar">
-          <span class="room-code">03 · RESUME</span>
-          <span class="room-coord">TAP ANY ROLE TO EXPAND</span>
-        </div>
+        <div class="res-monograph">
+          <aside class="res-sidebar">
+            <div class="res-eyebrow">03 · Curriculum Vitae</div>
+            <h2 class="res-serif-title">Experience <em>&amp; Impact</em></h2>
+            <p class="res-lead">Marketing graduate blending cultural taste, brand storytelling, and measurable organic growth.</p>
 
-        <div class="resume-top-bar">
-          <div>
-            <div class="resume-script">the fine print</div>
-            <h2 class="room-title">Experience &amp; <em>Highlights.</em></h2>
+            <a href="media/Madyson_Young_Resume.pdf" download class="res-pdf-btn">
+              <span>Download Resume PDF</span>
+              <i data-lucide="download" style="width:14px;height:14px;"></i>
+            </a>
+
+            <div class="res-stats-grid" id="impactChart" aria-label="Career highlight numbers"></div>
+
+            <div class="res-edu-block" id="resumeMetaStrip"></div>
+          </aside>
+
+          <div class="res-timeline-col">
+            <div class="res-col-head">
+              <span>Selected Experience</span>
+              <span>Tap any role for details</span>
+            </div>
+            <div class="res-timeline" id="resumeExperience"></div>
           </div>
-          <a href="media/Madyson_Young_Resume.pdf" download class="arch-btn arch-btn--solid">
-            <span>DOWNLOAD RESUME PDF</span>
-            <i data-lucide="download" style="width:14px;height:14px;"></i>
-          </a>
         </div>
-
-        <div class="impact-strip" id="impactChart" aria-label="Career highlight numbers"></div>
-
-        <div class="exp-compact-list" id="resumeExperience"></div>
-
-        <div class="resume-foot-strip" id="resumeMetaStrip"></div>
       </div>
     </section>
 
