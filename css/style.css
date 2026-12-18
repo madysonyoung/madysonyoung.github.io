@@ -2892,7 +2892,7 @@ body.curator-active [data-editable] {
    ROOM 01 · EURO VINTAGE FILET-CROCHET LACE + PEARLY SILK SHIMMER
    ========================================================= */
 .room--silk {
-  background: #f3efe8;
+  background: #f2eadc;
   color: #1a1518;
   border-bottom-color: rgba(26, 21, 24, 0.14);
   overflow: hidden;
@@ -2902,10 +2902,10 @@ body.curator-active [data-editable] {
 .room--silk::before {
   content: "";
   position: absolute;
-  inset: -2%;
+  inset: -1%;
   z-index: -2;
   background: url("../media/euro-filet-lace-bg.jpg") center / cover;
-  filter: contrast(1.04) brightness(1.01) saturate(1.02);
+  filter: contrast(1.02) brightness(1.03) saturate(1.06);
   pointer-events: none;
 }
 
@@ -2915,9 +2915,9 @@ body.curator-active [data-editable] {
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(ellipse at 18% 20%, rgba(164, 236, 246, 0.22) 0%, transparent 48%),
-    radial-gradient(ellipse at 82% 26%, rgba(253, 224, 238, 0.24) 0%, transparent 48%),
-    linear-gradient(95deg, rgba(255, 253, 248, 0.14) 0%, rgba(255, 253, 249, 0.34) 48%, rgba(255, 253, 250, 0.56) 100%);
+    radial-gradient(ellipse at 18% 20%, rgba(186, 238, 244, 0.16) 0%, transparent 48%),
+    radial-gradient(ellipse at 82% 24%, rgba(253, 232, 240, 0.18) 0%, transparent 48%),
+    linear-gradient(95deg, rgba(252, 246, 235, 0.14) 0%, rgba(252, 246, 235, 0.36) 46%, rgba(253, 248, 239, 0.62) 100%);
   pointer-events: none;
 }
 
